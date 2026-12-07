@@ -1,6 +1,6 @@
 const ultimas = document.querySelector("[data-ultimas-tarjetas]");
 const listado = document.querySelector("[data-catalogo]");
-const tarjetasBase = ultimas ? fetch(new URL("../articulos/index.html", document.currentScript.src)).then(async respuesta => {
+const tarjetasBase = ultimas ? fetch(new URL("../articulos/index.html", import.meta.url)).then(async respuesta => {
         if (!respuesta.ok) throw new Error("Catálogo no disponible");
         const catalogo = new DOMParser().parseFromString(await respuesta.text(), "text/html");
         const tarjetas = [...catalogo.querySelectorAll("[data-catalogo] .tarjeta-articulo")];
