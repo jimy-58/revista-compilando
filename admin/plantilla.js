@@ -6,7 +6,8 @@ export const lecturas = [
     ["003", "Método ACIN"],
     ["004", "Ciclo de vida del software (SDLC)"],
     ["005", "Servidor SMTP"],
-    ["006", "Bombas contra incendios: el corazón oculto de la seguridad"]
+    ["006", "Bombas contra incendios: el corazón oculto de la seguridad"],
+    ["007", "Sistemas de bombeo contra incendios: criterios esenciales de diseño, selección y normativa"]
 ];
 
 export function leerPlantilla(contenido) {
