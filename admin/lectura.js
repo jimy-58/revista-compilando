@@ -2,6 +2,7 @@ import { doc, getDocFromServer, getFirestore } from "https://www.gstatic.com/fir
 import { conectarFirebase, mostrarArticulo } from "./firebase.js";
 
 import { mostrarBanner } from "../js/banners.js";
+import { mostrarLecturas } from "../js/lecturas.js";
 
 const id = new URLSearchParams(location.search).get("id") ?? "";
 const estado = document.getElementById("estado-lectura");
@@ -13,6 +14,7 @@ if (/^[A-Za-z0-9]{20}$/.test(id)) {
         const contenido = resultado.data();
         if (!contenido) throw new Error("No disponible");
         mostrarArticulo(articulo, contenido);
+        mostrarLecturas(articulo, id);
         mostrarBanner(articulo.querySelector(".banner-publicitario"), id);
         articulo.hidden = false;
         estado.hidden = true;

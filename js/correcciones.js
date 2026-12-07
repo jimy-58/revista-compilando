@@ -1,6 +1,8 @@
 import { doc, getDocFromServer, getFirestore } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
 import { conectarFirebase } from "../admin/firebase.js";
 
+import { mostrarLecturas } from "./lecturas.js";
+
 export function fragmentosArticulo(articulo) {
     const recorrido = articulo.ownerDocument.createTreeWalker(articulo, NodeFilter.SHOW_TEXT, {
         acceptNode(nodo) {
@@ -18,6 +20,7 @@ export function fragmentosArticulo(articulo) {
 
 const articulo = document.querySelector("article.articulo-detalle[data-articulo]");
 if (articulo) {
+    mostrarLecturas(articulo, articulo.dataset.articulo);
     const fragmentos = fragmentosArticulo(articulo);
     const db = getFirestore(conectarFirebase("correcciones-compilando"));
     getDocFromServer(doc(db, "correcciones_editoriales", articulo.dataset.articulo)).then(snapshot => {
