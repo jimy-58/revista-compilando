@@ -52,32 +52,26 @@
         actions.className = "acciones-articulo";
         actions.innerHTML = `
             <button class="boton-articulo" type="button" data-compartir>Compartir artículo</button>
-            <button class="boton-articulo" type="button" data-estado-whatsapp>Copiar para Estado de WhatsApp</button>
             <input class="enlace-articulo" aria-label="Enlace al artículo" readonly hidden>
             <span class="estado-articulo" role="status"></span>`;
         const field = actions.querySelector("input");
         const status = actions.querySelector('[role="status"]');
         field.value = publicUrl.href;
 
-        async function copiar(enlaceParaEstado) {
+        async function copiar() {
             status.textContent = "";
             field.hidden = true;
             try {
                 await navigator.clipboard.writeText(field.value);
-                status.textContent = enlaceParaEstado
-                    ? "Enlace copiado. En WhatsApp, abre Novedades, crea un estado de texto y pégalo."
-                    : "Enlace copiado.";
+                status.textContent = "Enlace copiado.";
             } catch {
                 field.hidden = false;
                 field.focus();
                 field.select();
-                status.textContent = enlaceParaEstado
-                    ? "Copia el enlace seleccionado y pégalo en un estado de texto de WhatsApp."
-                    : "Copia el enlace seleccionado.";
+                status.textContent = "Copia el enlace seleccionado.";
             }
         }
 
-        actions.querySelector("[data-estado-whatsapp]").onclick = () => copiar(true);
         actions.querySelector("[data-compartir]").onclick = async () => {
             status.textContent = "";
             if (typeof navigator.share === "function") {
@@ -88,7 +82,7 @@
                     if (error.name === "AbortError") return;
                 }
             }
-            await copiar(false);
+            await copiar();
         };
         if (articleHeader) {
             const actionsContainer = articleHeader.querySelector(".texto-portada-articulo") ?? articleHeader;
