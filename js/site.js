@@ -1,0 +1,147 @@
+(() => {
+    const base = new URL('../', document.currentScript.src);
+    const header = document.querySelector(".site-header");
+    const footer = document.querySelector("[data-site-footer]");
+    const articleHeader = document.querySelector(".articulo-detalle .cabecera-articulo");
+    const catalog = document.querySelector("[data-catalogo]");
+
+    if (header) {
+        const button = header.querySelector(".menu-toggle");
+        const menu = header.querySelector(".menu-links");
+        const search = document.createElement("form");
+        search.className = "buscador-revista";
+        search.setAttribute("role", "search");
+        search.action = new URL("articulos/index.html", base);
+        search.innerHTML = `
+            <input type="search" name="q" aria-label="Buscar artículos" placeholder="Buscar artículos" maxlength="120">
+            <button type="submit">Buscar</button>`;
+        menu.before(search);
+
+        function setMenuOpen(isOpen) {
+            menu.classList.toggle("active", isOpen);
+            button.setAttribute("aria-expanded", String(isOpen));
+            button.setAttribute("aria-label", isOpen ? "Cerrar menú de navegación" : "Abrir menú de navegación");
+        }
+
+        button.hidden = false;
+        header.classList.add("menu-enhanced");
+        button.addEventListener("click", () => {
+            setMenuOpen(button.getAttribute("aria-expanded") === "false");
+        });
+        header.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
+                setMenuOpen(false);
+                button.focus();
+            }
+        });
+    }
+
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (articleHeader && canonical?.getAttribute("href")?.startsWith("https://")) {
+        const actions = document.createElement("div");
+        actions.className = "acciones-articulo";
+        actions.innerHTML = `
+            <button class="boton-articulo" type="button">Compartir artículo</button>
+            <input class="enlace-articulo" aria-label="Enlace al artículo" readonly hidden>
+            <span class="estado-articulo" role="status"></span>`;
+        const button = actions.querySelector("button");
+        const field = actions.querySelector("input");
+        const status = actions.querySelector('[role="status"]');
+        const share = { title: articleHeader.querySelector("h1").textContent.trim(), url: canonical.href };
+        field.value = share.url;
+        button.addEventListener("click", async () => {
+            status.textContent = "";
+            if (typeof navigator.share === "function") {
+                try {
+                    await navigator.share(share);
+                    return;
+                } catch (error) {
+                    if (error.name === "AbortError") return;
+                }
+            }
+            try {
+                await navigator.clipboard.writeText(share.url);
+                status.textContent = "Enlace copiado.";
+            } catch {
+                field.hidden = false;
+                field.focus();
+                field.select();
+                status.textContent = "Copia el enlace seleccionado.";
+            }
+        });
+        const actionsContainer = articleHeader.querySelector(".texto-portada-articulo") ?? articleHeader;
+        actionsContainer.append(actions);
+    }
+
+    if (catalog) {
+        const search = header.querySelector(".buscador-revista");
+        const query = search.elements.q;
+        const url = new URL(location.href);
+        query.value = (url.searchParams.get("q") ?? "").slice(0, query.maxLength);
+        const normalize = value => value.normalize("NFD").replace(/\p{M}/gu, "").toLocaleLowerCase("es");
+        const explorer = document.querySelector("[data-explorar-temas]");
+        const filters = explorer.querySelector(".filtros-catalogo");
+        const status = explorer.querySelector("[role=status]");
+
+        let cards = [];
+        let selected = "";
+        function actualizarFiltros() {
+            cards = [...catalog.querySelectorAll(".tarjeta-articulo")].map(card => ({
+                card,
+                topic: card.querySelector(".etiqueta").textContent.trim(),
+                text: normalize(card.textContent)
+            }));
+            const temas = [...new Set(cards.map(entry => entry.topic))].sort((a, b) => a.localeCompare(b, "es"));
+            if (!temas.includes(selected)) selected = "";
+            filters.replaceChildren(...["", ...temas].map(topic => {
+                const button = document.createElement("button");
+                button.className = "boton-articulo";
+                button.type = "button";
+                button.textContent = topic || "Todos";
+                button.dataset.tema = topic;
+                button.onclick = () => { selected = topic; filter(); };
+                return button;
+            }));
+            filter();
+        }
+        function filter() {
+            const words = normalize(query.value.trim()).split(/\s+/).filter(Boolean);
+            for (const button of filters.children) button.setAttribute("aria-pressed", String(button.dataset.tema === selected));
+            let visible = 0;
+            for (const { card, topic, text } of cards) {
+                card.hidden = (selected !== "" && topic !== selected)
+                    || !words.every(word => text.includes(word));
+                if (!card.hidden) visible++;
+            }
+            status.textContent = visible === 0 ? "No se encontraron artículos. Cambia la búsqueda o el tema."
+                : visible === 1 ? "1 artículo" : `${visible} artículos`;
+        }
+
+        query.addEventListener("input", filter);
+        search.addEventListener("submit", event => {
+            event.preventDefault();
+            if (query.value.trim()) url.searchParams.set("q", query.value.trim());
+            else url.searchParams.delete("q");
+            history.replaceState(null, "", url);
+            filter();
+        });
+        catalog.addEventListener("catalogo-actualizado", actualizarFiltros);
+        explorer.hidden = false;
+        actualizarFiltros();
+    }
+
+    if (footer) {
+        footer.innerHTML = `
+            <div class="site-footer-inner">
+                <p><strong>Compilando</strong> · Ingeniería, tecnología y aprendizaje aplicado.</p>
+                <nav class="enlaces-pie-revista" aria-label="Información de la revista">
+                    <a href="${base}informacion-revista.html#contacto">Contacto</a>
+                    <a href="${base}informacion-revista.html#privacidad">Aviso de privacidad</a>
+                    <a href="${base}informacion-revista.html#politica-editorial">Política editorial</a>
+                </nav>
+                <p>© 2026 Jaime Hernández Hernández. Contenido bajo
+                    <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">CC BY-NC-SA 4.0</a>.
+                </p>
+            </div>`;
+    }
+})();

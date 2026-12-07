@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artículos | Compilando</title>
+    <meta name="author" content="Jaime Hernández Hernández">
+    <meta name="description" content="Biblioteca de artículos, guías y casos prácticos de ingeniería.">
+    <link rel="canonical" href="https://revistacompilando.com/articulos/">
+    <link rel="icon" type="image/png" sizes="192x192" href="../img/compilando-icono-192.png">
+    <link rel="apple-touch-icon" href="../img/compilando-icono-192.png">
+    <link rel="manifest" href="../site.webmanifest?v=compilando-1">
+    <meta name="theme-color" content="#0f172a">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Compilando">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:title" content="Artículos | Compilando">
+    <meta property="og:description" content="Guías y recursos educativos de ingeniería y tecnología.">
+    <meta property="og:url" content="https://revistacompilando.com/articulos/">
+    <meta property="og:image" content="https://revistacompilando.com/img/compilando-logo.png">
+    <link rel="stylesheet" href="../css/style.css?v=info-1">
+    <script defer src="../js/site.js?v=catalogo-1"></script>
+    <script type="module" src="../js/explorar-articulos.js?v=catalogo-1"></script>
+</head>
+<body>
+<header class="site-header">
+    <nav class="menu" aria-label="Navegación principal">
+        <div class="menu-container">
+            <a class="logo-text" href="../index.html"><img src="../img/compilando-logo.png" alt="Compilando · JHH" width="980" height="204"></a>
+            <button hidden class="menu-toggle" type="button" aria-label="Abrir menú de navegación" aria-controls="menuLinks" aria-expanded="false">☰</button>
+            <div class="menu-links" id="menuLinks">
+                <a href="../index.html">Inicio</a>
+                <a href="../articulos/index.html" aria-current="page">Artículos</a>
+                <a href="../sobre-el-autor.html">Sobre la revista</a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="container biblioteca-editorial">
+    <header class="apertura-biblioteca">
+        <h1>Artículos</h1>
+        <p class="apertura-bajada">Guías, casos prácticos y experiencias profesionales en ingeniería.</p>
+    </header>
+
+    <section class="explorar-temas" data-explorar-temas aria-labelledby="titulo-temas" hidden>
+        <h2 id="titulo-temas">Explorar por tema</h2>
+        <div class="filtros-catalogo" role="group" aria-labelledby="titulo-temas"></div>
+        <p class="estado-catalogo" role="status"></p>
+    </section>
+    <section class="tarjetas-articulos" id="listado-articulos" data-catalogo aria-label="Listado de artículos">
+        <article class="tarjeta-articulo">
+            <span class="etiqueta">Comunicaciones</span>
+            <h2><a href="articulo-005.html">Servidor SMTP: qué es, cómo funciona y para qué sirve</a></h2>
+            <p>El protocolo de envío de correo, sus puertos, diferencias con POP3 e IMAP y prácticas de seguridad.</p>
+            <p class="article-meta"><span>Ing. Jaime Hernández Hernández</span> · <time datetime="2026-08-26">26 ago 2026</time> · 7 min de lectura</p>
+        </article>
+        <article class="tarjeta-articulo">
+            <span class="etiqueta">Ingeniería de software</span>
+            <h2><a href="articulo-004.html">Ciclo de vida del software (SDLC)</a></h2>
+            <p>Las etapas del desarrollo de software, desde la planificación hasta la mejora continua.</p>
+            <p class="article-meta"><span>Ing. Jaime Hernández Hernández</span> · <time datetime="2026-08-26">26 ago 2026</time> · 6 min de lectura</p>
+        </article>
+        <article class="tarjeta-articulo">
+            <span class="etiqueta">Automatización</span>
+            <h2><a href="articulo-002.html">Usos de PowerShell para tareas diarias</a></h2>
+            <p>Comandos para diagnosticar la batería y el almacenamiento en Windows, usar DiskPart y comprobar licencias de Office.</p>
+            <p class="article-meta"><span>Ing. Jaime Hernández Hernández</span> · <time datetime="2026-01-14">14 ene 2026</time> · 6 min de lectura</p>
+        </article>
+        <article class="tarjeta-articulo">
+            <span class="etiqueta">Ingeniería de sistemas</span>
+            <h2><a href="articulo-001.html">Introducción a la Ingeniería en Sistemas Computacionales</a></h2>
+            <p>Una visión general del rol del ingeniero de sistemas, su impacto y sus áreas de aplicación.</p>
+            <p class="article-meta"><span>Ing. Jaime Hernández Hernández</span> · <time datetime="2026-01-02">2 ene 2026</time> · 5 min de lectura</p>
+        </article>
+        <article class="tarjeta-articulo">
+            <span class="etiqueta">Inteligencia artificial</span>
+            <h2><a href="articulo-003.html">Método ACIN: guía para crear prompts optimizados</a></h2>
+            <p>Una estructura práctica para mejorar las instrucciones al trabajar con inteligencia artificial.</p>
+            <p class="article-meta"><span>Ing. Jaime Hernández Hernández</span> · <time datetime="2025-11-30">30 nov 2025</time> · 8 min de lectura</p>
+        </article>
+    </section>
+</main>
+
+<footer class="site-footer" data-site-footer></footer>
+</body>
+</html>

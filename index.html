@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compilando | Ingeniería y tecnología</title>
+    <meta name="author" content="Jaime Hernández Hernández">
+    <meta name="description" content="Artículos, guías y experiencias profesionales de distintas ramas de la ingeniería.">
+    <link rel="canonical" href="https://revistacompilando.com/">
+    <link rel="icon" type="image/png" sizes="192x192" href="./img/compilando-icono-192.png">
+    <link rel="apple-touch-icon" href="./img/compilando-icono-192.png">
+    <link rel="manifest" href="site.webmanifest?v=compilando-1">
+    <meta name="theme-color" content="#0f172a">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Compilando">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:title" content="Compilando | Ingeniería y tecnología">
+    <meta property="og:description" content="Artículos y guías en español de distintas ramas de la ingeniería.">
+    <meta property="og:url" content="https://revistacompilando.com/">
+    <meta property="og:image" content="https://revistacompilando.com/img/compilando-logo.png">
+    <link rel="stylesheet" href="css/style.css?v=info-1">
+    <script defer src="js/site.js?v=info-1"></script>
+</head>
+<body>
+<header class="site-header">
+    <nav class="menu" aria-label="Navegación principal">
+        <div class="menu-container">
+            <a class="logo-text" href="./index.html"><img src="./img/compilando-logo.png" alt="Compilando · JHH" width="980" height="204"></a>
+            <button hidden class="menu-toggle" type="button" aria-label="Abrir menú de navegación" aria-controls="menuLinks" aria-expanded="false">☰</button>
+            <div class="menu-links" id="menuLinks">
+                <a href="./index.html" aria-current="page">Inicio</a>
+                <a href="./articulos/index.html">Artículos</a>
+                <a href="./sobre-el-autor.html">Sobre la revista</a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="container portada-editorial">
+    <section class="apertura-portada" aria-labelledby="titulo-portada">
+        <div class="apertura-texto">
+            <p class="etiqueta">Ingeniería y tecnología</p>
+            <h1 id="titulo-portada">Distintas ingenierías, conocimiento en común</h1>
+            <p class="apertura-bajada">Artículos, guías y experiencias profesionales en español. Una revista abierta a colegas de distintas ramas de la ingeniería.</p>
+            <a class="boton-editorial" href="articulos/index.html">Explorar la biblioteca</a>
+            <a class="enlace-colaboracion" href="#colabora">Colabora con la revista</a>
+        </div>
+        <article class="lectura-portada">
+            <img class="imagen-lectura-portada" src="articulos/imagenes/portada-flujo-sdlc.jpg" width="2172" height="724" alt="Las siete etapas del desarrollo de software sobre una estación de trabajo" fetchpriority="high">
+            <div class="texto-lectura-portada">
+                <p class="etiqueta">Lectura destacada · Ingeniería de software</p>
+                <h2><a href="articulos/articulo-004.html">Ciclo de vida del software (SDLC)</a></h2>
+                <p>Siete etapas para llevar una idea del análisis a producción y seguir mejorándola.</p>
+                <p class="article-meta"><span>Ing. Jaime Hernández Hernández</span> · <time datetime="2026-08-26">26 ago 2026</time> · 6 min de lectura</p>
+            </div>
+        </article>
+    </section>
+
+    <section class="seccion-portada" data-ultimas-publicaciones aria-labelledby="titulo-ultimas">
+        <div class="encabezado-seccion">
+            <h2 id="titulo-ultimas">Últimas publicaciones</h2>
+            <a href="articulos/index.html">Ver catálogo</a>
+        </div>
+        <div class="tarjetas-articulos" data-ultimas-tarjetas></div>
+    </section>
+    <script type="module" src="./js/explorar-articulos.js?v=catalogo-1"></script>
+
+    <section class="seccion-portada" aria-labelledby="destacados-title">
+        <div class="encabezado-seccion">
+            <h2 id="destacados-title">Selección editorial</h2>
+        </div>
+        <div class="tarjetas-articulos">
+            <article class="tarjeta-articulo">
+                <span class="etiqueta">Ingeniería de sistemas</span>
+                <h3><a href="articulos/articulo-001.html">Introducción a la Ingeniería en Sistemas Computacionales</a></h3>
+                <p>Qué se estudia, en qué se trabaja y cómo se distingue de otras carreras tecnológicas.</p>
+                <p class="article-meta"><span>Ing. Jaime Hernández Hernández</span> · <time datetime="2026-01-02">2 ene 2026</time> · 5 min de lectura</p>
+            </article>
+            <article class="tarjeta-articulo">
+                <span class="etiqueta">Inteligencia artificial</span>
+                <h3><a href="articulos/articulo-003.html">Método ACIN para crear mejores prompts</a></h3>
+                <p>Una estructura práctica para formular instrucciones al trabajar con inteligencia artificial.</p>
+                <p class="article-meta"><span>Ing. Jaime Hernández Hernández</span> · <time datetime="2025-11-30">30 nov 2025</time> · 8 min de lectura</p>
+            </article>
+        </div>
+    </section>
+    <aside class="banner-publicitario" aria-label="Publicidad" data-banner="inicio">
+        <span class="banner-publicitario-etiqueta">Publicidad</span>
+        <div data-banner-contenido><strong>Espacio publicitario de muestra</strong><br>Vista previa en el entorno de pruebas.</div>
+    </aside>
+    <script type="module" src="./js/banners.js"></script>
+
+    <section class="seccion-portada seccion-colaboracion" id="colabora" aria-labelledby="titulo-colaboracion">
+        <div class="encabezado-seccion">
+            <h2 id="titulo-colaboracion">Colabora con la revista</h2>
+        </div>
+        <p>Invitamos a colegas de todas las ramas de la ingeniería a compartir en español lo que han aprendido en su práctica profesional.</p>
+        <div class="tarjetas-articulos">
+            <div class="tarjeta-articulo">
+                <h3>Qué puedes publicar</h3>
+                <ul>
+                    <li>Artículos que expliquen un concepto, método o herramienta de tu especialidad.</li>
+                    <li>Casos prácticos que describan un problema, las decisiones que tomaste y sus resultados.</li>
+                    <li>Guías, experiencias de campo o lecciones aprendidas que otros colegas puedan aplicar.</li>
+                </ul>
+            </div>
+            <div class="tarjeta-articulo">
+                <h3>Cómo enviar tu artículo</h3>
+                <ol>
+                    <li>Prepara un borrador en Word o comparte un enlace de Google Docs con permiso de lectura.</li>
+                    <li>Incluye el título, la rama de ingeniería, un resumen breve, las fuentes y tu nombre tal como quieres que aparezca en la firma.</li>
+                    <li>Envíalo a Jaime Hernández Hernández por el mismo medio en que recibiste la invitación, con el asunto «Colaboración para Compilando».</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer" data-site-footer></footer>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servidor SMTP: qué es y cómo funciona | Compilando</title>
+    <meta name="author" content="Ing. Jaime Hernández Hernández">
+    <meta name="description" content="Conoce qué es un servidor SMTP, cómo envía correos electrónicos, qué puertos utiliza y cuáles son sus principales medidas de seguridad.">
+    <link rel="canonical" href="https://revistacompilando.com/articulos/articulo-005.html">
+    <link rel="icon" type="image/png" sizes="192x192" href="../img/compilando-icono-192.png">
+    <link rel="apple-touch-icon" href="../img/compilando-icono-192.png">
+    <link rel="manifest" href="../site.webmanifest?v=compilando-1">
+    <meta name="theme-color" content="#0f172a">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Compilando">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:title" content="Servidor SMTP: qué es y cómo funciona">
+    <meta property="og:description" content="Cómo se envía el correo electrónico, qué puertos utiliza SMTP y cómo proteger su configuración.">
+    <meta property="og:url" content="https://revistacompilando.com/articulos/articulo-005.html">
+    <meta property="og:image" content="https://revistacompilando.com/articulos/imagenes/portada-smtp.jpg">
+    <meta property="og:image:alt" content="Monitor con el símbolo de SMTP en una estación de trabajo de un centro de datos">
+    <link rel="stylesheet" href="../css/style.css?v=smtp-editorial-2">
+    <script defer src="../js/site.js?v=info-1"></script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Article","headline":"Servidor SMTP: qué es, cómo funciona y para qué sirve","datePublished":"2026-08-26","author":{"@type":"Person","name":"Jaime Hernández Hernández"},"mainEntityOfPage":"https://revistacompilando.com/articulos/articulo-005.html"}
+    </script>
+<script type="module" src="../js/correcciones.js"></script>
+</head>
+<body>
+<header class="site-header">
+    <nav class="menu" aria-label="Navegación principal">
+        <div class="menu-container">
+            <a class="logo-text" href="../index.html"><img src="../img/compilando-logo.png" alt="Compilando · JHH" width="980" height="204"></a>
+            <button hidden class="menu-toggle" type="button" aria-label="Abrir menú de navegación" aria-controls="menuLinks" aria-expanded="false">☰</button>
+            <div class="menu-links" id="menuLinks">
+                <a href="../index.html">Inicio</a>
+                <a href="../articulos/index.html" aria-current="location">Artículos</a>
+                <a href="../sobre-el-autor.html">Sobre la revista</a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="pagina-con-portada">
+<article class="articulo-detalle" data-articulo="articulo-005">
+    <header class="cabecera-articulo cabecera-con-portada">
+        <img class="imagen-portada-articulo" src="imagenes/portada-smtp.jpg" width="1659" height="948" alt="Monitor con el símbolo de SMTP en una estación de trabajo de un centro de datos" fetchpriority="high">
+        <div class="texto-portada-articulo">
+            <span class="etiqueta">Comunicaciones</span>
+            <h1>Servidor SMTP: qué es, cómo funciona y para qué sirve</h1>
+            <h2 class="bajada-articulo">Sigue el recorrido de un correo y aprende a elegir el puerto y proteger el envío en tus aplicaciones.</h2>
+            <div class="meta-publicacion">
+                <span>Ing. Jaime Hernández Hernández</span>
+                <span><time datetime="2026-08-26">26 ago 2026</time></span>
+                <span>7 min de lectura</span>
+            </div>
+        </div>
+    </header>
+
+    <p class="lead-smtp">Tu aplicación acaba de enviar un correo de recuperación de contraseña. Entre ese clic y la bandeja de entrada, varios sistemas cooperan para autorizar el envío, localizar el servidor de destino y entregar el mensaje. SMTP coordina ese recorrido. Si el destino no está disponible, la entrega puede quedar en cola para un nuevo intento.</p>
+
+    <nav class="indice-articulo indice-guia" aria-labelledby="titulo-indice">
+        <p id="titulo-indice">En este artículo</p>
+        <ol>
+            <li><a href="#para-que-sirve">Qué es un servidor SMTP</a></li>
+            <li><a href="#como-funciona">Cómo se envía un correo</a></li>
+            <li><a href="#titulo-infografia-smtp">Infografía de servidor SMTP</a></li>
+            <li><a href="#smtp-pop3-imap">SMTP, POP3 e IMAP</a></li>
+            <li><a href="#puertos-smtp">Qué puerto utilizar</a></li>
+            <li><a href="#seguridad">TLS, SPF, DKIM y DMARC</a></li>
+            <li><a href="#configuracion">Ejemplo de configuración</a></li>
+            <li><a href="#conclusion">Conclusión y conversación</a></li>
+        </ol>
+    </nav>
+
+    <h2 id="para-que-sirve">Qué es un servidor SMTP y para qué sirve</h2>
+    <p><strong>SMTP</strong> significa <em>Simple Mail Transfer Protocol</em> (Protocolo Simple de Transferencia de Correo). Un servidor SMTP es el servicio que acepta correo saliente y lo entrega a otro servidor o al sistema de correo de destino. Las aplicaciones lo usan para enviar notificaciones, recibos y enlaces de recuperación de cuentas.</p>
+    <p>Piensa en una oficina de correos. Recibe la carta, lee la dirección y la transfiere a la oficina que atiende el destino. Si la entrega falla de forma temporal, el servidor puede conservar el mensaje en una cola y volver a intentarlo.</p>
+
+    <h2 id="como-funciona">Cómo se envía un correo paso a paso</h2>
+    <ol>
+        <li><strong>Conexión.</strong> El cliente o la aplicación se conecta al servicio de envío configurado.</li>
+        <li><strong>Saludo y autenticación.</strong> Con <code>EHLO</code>, el cliente abre la conversación y descubre las extensiones que admite el servidor. El cifrado y la autenticación se gestionan aparte. En el puerto 587, el cliente solicita STARTTLS antes de enviar credenciales. En el 465, TLS se establece antes del saludo SMTP.</li>
+        <li><strong>Consulta DNS.</strong> El servidor emisor busca los registros <strong>MX</strong> del dominio del destinatario. Esos registros indican los nombres de los servidores que reciben su correo.</li>
+        <li><strong>Transferencia.</strong> Los servidores intercambian comandos como <code>MAIL FROM</code>, <code>RCPT TO</code> y <code>DATA</code> para indicar remitente, destinatario y contenido del mensaje.</li>
+        <li><strong>Entrega al buzón.</strong> El sistema receptor decide cómo procesar el mensaje. Una vez entregado al buzón, el destinatario puede consultarlo mediante IMAP, POP3 o el correo web de su proveedor.</li>
+    </ol>
+
+    <section class="recurso-infografia" aria-labelledby="titulo-infografia-smtp">
+        <h2 id="titulo-infografia-smtp">Infografía de servidor SMTP</h2>
+        <p>Consulta el recorrido del correo, los puertos más comunes y las prácticas de seguridad en una sola vista.</p>
+        <a class="vista-infografia" href="imagenes/servidor-smtp.png" data-abrir-infografia
+           aria-label="Ver infografía de servidor SMTP a tamaño completo">
+            <img src="imagenes/servidor-smtp.jpg" width="1536" height="1024" loading="lazy" decoding="async"
+                 alt="Infografía de servidor SMTP con el flujo de envío, puertos y comparación con POP3 e IMAP.">
+        </a>
+        <div class="acciones-articulo">
+            <a class="boton-articulo" href="imagenes/servidor-smtp.png" data-abrir-infografia>Ver a tamaño completo</a>
+            <a class="boton-articulo" href="imagenes/servidor-smtp.png" download="Servidor SMTP.png">Descargar PNG original</a>
+        </div>
+    </section>
+
+    <h2 id="smtp-pop3-imap">SMTP, POP3 e IMAP</h2>
+    <table class="tabla-carrera tabla-smtp">
+        <caption>Funciones de los protocolos de correo</caption>
+        <thead><tr><th scope="col">Protocolo</th><th scope="col">Función</th><th scope="col">Dónde queda el mensaje</th></tr></thead>
+        <tbody>
+            <tr><th scope="row">SMTP</th><td>Envía o transfiere mensajes.</td><td>Puede conservarlos en cola mientras intenta entregarlos.</td></tr>
+            <tr><th scope="row">POP3</th><td>Descarga mensajes al dispositivo.</td><td>La copia del servidor puede conservarse o eliminarse según la configuración.</td></tr>
+            <tr><th scope="row">IMAP</th><td>Consulta y sincroniza el buzón.</td><td>El servidor conserva los mensajes y sincroniza carpetas y estados entre dispositivos.</td></tr>
+        </tbody>
+    </table>
+
+    <h2 id="puertos-smtp">Qué puerto SMTP utilizar</h2>
+    <ul>
+        <li><strong>25.</strong> Se usa principalmente para transferir correo entre servidores. Algunas redes bloquean las conexiones salientes a este puerto.</li>
+        <li><strong>587.</strong> Puerto de envío para clientes y aplicaciones. Configura el cliente para exigir STARTTLS y seguir el método de autenticación del proveedor.</li>
+        <li><strong>465.</strong> Puerto de envío con TLS implícito. La conexión se cifra desde el inicio.</li>
+        <li><strong>2525.</strong> Alternativa ofrecida por algunos proveedores, como SendGrid. Úsala solo si tu proveedor la admite e indica cómo configurar TLS.</li>
+    </ul>
+
+    <aside class="banner-publicitario" aria-label="Publicidad" data-banner="smtp">
+        <span class="banner-publicitario-etiqueta">Publicidad</span>
+        <div data-banner-contenido><strong>Espacio publicitario de muestra</strong><br>Vista previa en el entorno de pruebas.</div>
+    </aside>
+    <script type="module" src="../js/banners.js"></script>
+
+    <h2 id="seguridad">Seguridad y buenas prácticas</h2>
+    <ul>
+        <li><strong>TLS</strong> protege las credenciales y el contenido durante el tramo de conexión que cifra.</li>
+        <li><strong>SPF</strong> permite comprobar en DNS si el servidor que envía el correo está autorizado por el dominio del remitente del sobre SMTP.</li>
+        <li><strong>DKIM</strong> permite verificar la firma del dominio firmante y detectar cambios en las partes firmadas del mensaje.</li>
+        <li><strong>DMARC</strong> comprueba que al menos una validación de SPF o DKIM sea correcta y que el dominio validado esté alineado con el del campo visible <code>From</code>. También permite expresar qué hacer con los mensajes que fallen y solicitar informes.</li>
+    </ul>
+    <p>Antes de aplicar una política DMARC restrictiva, revisa los informes y verifica que tus servicios legítimos estén alineados. La entrega a la bandeja de entrada también depende de la reputación y de los filtros del destinatario.</p>
+
+    <h2 id="configuracion">Ejemplo de configuración</h2>
+    <p>Supón que tu aplicación envía confirmaciones de registro y tu proveedor indica el puerto <strong>587 con STARTTLS</strong>. Copia el nombre del servidor de su panel, exige STARTTLS y configura la credencial autorizada mediante una variable de entorno o un gestor de secretos.</p>
+    <p>Envía un mensaje a un buzón que controles. Si falla, revisa primero que el puerto y el modo TLS coincidan. Si el servidor acepta el envío pero el mensaje llega a correo no deseado, consulta el registro de entrega y revisa los resultados de SPF, DKIM y DMARC en los encabezados.</p>
+
+    <h2 id="conclusion">Conclusión y conversación</h2>
+    <p>Para configurar SMTP, empieza por los datos de tu proveedor, exige el cifrado adecuado y verifica un envío completo antes de ponerlo en producción. Si usas tu propio dominio, comprueba también la autenticación del remitente.</p>
+    <p><strong>Para conversar:</strong> ¿Qué te ha dado más problemas al configurar correo en una aplicación, la autenticación, el cifrado o la entrega? Comparte tu experiencia desde el botón «Comentarios» de la cabecera.</p>
+    <section class="lecturas-relacionadas" aria-labelledby="titulo-relacionadas">
+        <h2 id="titulo-relacionadas">Lecturas relacionadas</h2>
+        <ul>
+            <li><a href="articulo-002.html">Usos de PowerShell para tareas diarias</a></li>
+            <li><a href="articulo-004.html">Ciclo de vida del software (SDLC)</a></li>
+        </ul>
+    </section>
+
+    <nav class="navegacion-articulos" aria-label="Navegación entre artículos">
+        <a href="articulo-004.html">Anterior: Ciclo de vida del software</a>
+        <a href="index.html">Volver al listado</a>
+    </nav>
+    <div class="enlace-catalogo">
+        <a href="index.html" class="boton-catalogo">Ver todos los artículos</a>
+    </div>
+</article>
+</main>
+<footer class="site-footer" data-site-footer></footer>
+<dialog class="visor-infografia" aria-labelledby="titulo-visor-smtp">
+    <div class="controles-infografia">
+        <h2 id="titulo-visor-smtp">Infografía de servidor SMTP</h2>
+        <div class="zoom-infografia" role="group" aria-label="Zoom de la infografía">
+            <button type="button" class="boton-articulo" data-zoom-menos aria-label="Reducir zoom">−</button>
+            <button type="button" class="boton-articulo" data-zoom-mas aria-label="Aumentar zoom">+</button>
+            <button type="button" class="boton-articulo" data-zoom-ajustar>Ajustar</button>
+            <output role="status" data-nivel-zoom></output>
+        </div>
+        <form method="dialog">
+            <button class="boton-articulo" autofocus>Cerrar</button>
+        </form>
+    </div>
+    <div class="lienzo-infografia" tabindex="0" role="region" aria-label="Imagen ampliable. Desplázate para recorrerla.">
+        <img width="1536" height="1024" alt="Infografía completa de servidor SMTP.">
+    </div>
+</dialog>
+<script src="../js/visor-infografia.js" defer></script>
+<script type="module" src="../js/participacion.js?v=3"></script>
+</body>
+</html>
