@@ -37,40 +37,65 @@
     }
 
     const canonical = document.querySelector('link[rel="canonical"]');
+    const shareHeader = articleHeader ?? document.querySelector(".panel-lectura .articulo-vista");
+    const editorialId = new URLSearchParams(location.search).get("id") ?? "";
+    const publicUrl = new URL("https://revistacompilando.com/");
     if (articleHeader && canonical?.getAttribute("href")?.startsWith("https://")) {
+        publicUrl.pathname = new URL(canonical.href).pathname;
+    } else if (shareHeader && /^[A-Za-z0-9]{20}$/.test(editorialId)) {
+        publicUrl.pathname = "/admin/lectura.html";
+        publicUrl.searchParams.set("id", editorialId);
+    }
+
+    if (shareHeader && publicUrl.pathname !== "/") {
         const actions = document.createElement("div");
         actions.className = "acciones-articulo";
         actions.innerHTML = `
-            <button class="boton-articulo" type="button">Compartir artículo</button>
+            <button class="boton-articulo" type="button" data-compartir>Compartir artículo</button>
+            <button class="boton-articulo" type="button" data-estado-whatsapp>Copiar para Estado de WhatsApp</button>
             <input class="enlace-articulo" aria-label="Enlace al artículo" readonly hidden>
             <span class="estado-articulo" role="status"></span>`;
-        const button = actions.querySelector("button");
         const field = actions.querySelector("input");
         const status = actions.querySelector('[role="status"]');
-        const share = { title: articleHeader.querySelector("h1").textContent.trim(), url: canonical.href };
-        field.value = share.url;
-        button.addEventListener("click", async () => {
+        field.value = publicUrl.href;
+
+        async function copiar(enlaceParaEstado) {
+            status.textContent = "";
+            field.hidden = true;
+            try {
+                await navigator.clipboard.writeText(field.value);
+                status.textContent = enlaceParaEstado
+                    ? "Enlace copiado. En WhatsApp, abre Novedades, crea un estado de texto y pégalo."
+                    : "Enlace copiado.";
+            } catch {
+                field.hidden = false;
+                field.focus();
+                field.select();
+                status.textContent = enlaceParaEstado
+                    ? "Copia el enlace seleccionado y pégalo en un estado de texto de WhatsApp."
+                    : "Copia el enlace seleccionado.";
+            }
+        }
+
+        actions.querySelector("[data-estado-whatsapp]").onclick = () => copiar(true);
+        actions.querySelector("[data-compartir]").onclick = async () => {
             status.textContent = "";
             if (typeof navigator.share === "function") {
                 try {
-                    await navigator.share(share);
+                    await navigator.share({ title: shareHeader.querySelector("h1").textContent.trim(), url: field.value });
                     return;
                 } catch (error) {
                     if (error.name === "AbortError") return;
                 }
             }
-            try {
-                await navigator.clipboard.writeText(share.url);
-                status.textContent = "Enlace copiado.";
-            } catch {
-                field.hidden = false;
-                field.focus();
-                field.select();
-                status.textContent = "Copia el enlace seleccionado.";
-            }
-        });
-        const actionsContainer = articleHeader.querySelector(".texto-portada-articulo") ?? articleHeader;
-        actionsContainer.append(actions);
+            await copiar(false);
+        };
+        if (articleHeader) {
+            const actionsContainer = articleHeader.querySelector(".texto-portada-articulo") ?? articleHeader;
+            actionsContainer.append(actions);
+        } else {
+            shareHeader.querySelector("[data-meta-editorial]").after(actions);
+        }
     }
 
     if (catalog) {
@@ -139,7 +164,7 @@
                     <a href="${base}informacion-revista.html#privacidad">Aviso de privacidad</a>
                     <a href="${base}informacion-revista.html#politica-editorial">Política editorial</a>
                 </nav>
-                <p>© 2026 Jaime Hernández Hernández. Contenido bajo
+                <p>© 2026 Jaime Hernández Hernández · Revista Compilando. Contenido bajo
                     <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">CC BY-NC-SA 4.0</a>.
                 </p>
             </div>`;
