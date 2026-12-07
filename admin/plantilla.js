@@ -5,7 +5,8 @@ export const lecturas = [
     ["002", "Usos de PowerShell para tareas diarias"],
     ["003", "Método ACIN"],
     ["004", "Ciclo de vida del software (SDLC)"],
-    ["005", "Servidor SMTP"]
+    ["005", "Servidor SMTP"],
+    ["006", "Bombas contra incendios: el corazón oculto de la seguridad"]
 ];
 
 export function leerPlantilla(contenido) {
