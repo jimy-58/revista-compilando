@@ -42,13 +42,67 @@ export function calendario(fecha) {
     };
 }
 
+const poses = [
+    { archivo: "gato-programador.png", descripcion: "Gatito ingeniero con una llave y una computadora portátil", actividad: "Programando" },
+    { archivo: "gato-idea.png", descripcion: "Gatito ingeniero que sostiene una bombilla encendida", actividad: "Explorando una idea" },
+    { archivo: "gato-lector.png", descripcion: "Gatito ingeniero con un libro abierto y un lápiz", actividad: "Leyendo" }
+];
+
+function iniciarMascota() {
+    const mascota = document.querySelector(".mascota-revista");
+    if (!mascota) return;
+    const imagen = mascota.querySelector("img");
+    const estado = mascota.querySelector("[data-actividad-mascota]");
+    const boton = mascota.querySelector("button");
+    let poseActual = 0;
+
+    boton.hidden = false;
+    boton.onclick = () => {
+        poseActual = (poseActual + 1) % poses.length;
+        const pose = poses[poseActual];
+        imagen.src = new URL("../img/" + pose.archivo, import.meta.url);
+        imagen.alt = pose.descripcion;
+        estado.textContent = pose.actividad;
+        imagen.getAnimations().forEach(animacion => animacion.cancel());
+        if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+            const gestos = [
+                "translateY(-3px)",
+                "translateY(-6px) rotate(-4deg)",
+                "translateY(-2px) rotate(3deg)"
+            ];
+            imagen.animate([
+                { transform: "none" },
+                { transform: gestos[poseActual] },
+                { transform: "none" }
+            ], { duration: 520, easing: "ease-in-out" });
+        }
+    };
+}
+
+function crearNieve() {
+    const nieve = document.createElement("div");
+    nieve.className = "nieve-revista";
+    nieve.setAttribute("aria-hidden", "true");
+    for (let i = 0; i < 12; i++) {
+        const copo = document.createElement("span");
+        copo.textContent = i % 3 === 0 ? "❄" : "❅";
+        copo.style.setProperty("--x", `${(i * 29 + 4) % 96}%`);
+        copo.style.setProperty("--tamano", `${0.65 + (i % 5) * 0.24}rem`);
+        copo.style.setProperty("--duracion", `${17 + (i * 5) % 13}s`);
+        copo.style.setProperty("--demora", `-${(i * 7 + 3) % 23}s`);
+        nieve.append(copo);
+    }
+    return nieve;
+}
+
+
 export function iniciarTemporada() {
     const cabecera = document.querySelector(".site-header");
     const lectura = document.querySelector(".panel-lectura");
     if (!cabecera && !lectura) return;
     const css = document.createElement("link");
     css.rel = "stylesheet";
-    css.href = new URL("../css/temporada.css?v=2", import.meta.url);
+    css.href = new URL("../css/temporada.css?v=3", import.meta.url);
     document.head.append(css);
 
     const franja = document.createElement("div");
@@ -60,12 +114,21 @@ export function iniciarTemporada() {
     if (cabecera) cabecera.after(franja);
     else lectura.querySelector(".logo-text").after(franja);
 
+    iniciarMascota();
+    let nieve;
     let diaActual;
     function actualizar() {
         const dia = calendario(new Date());
         if (diaActual === dia.iso) return;
         diaActual = dia.iso;
         document.body.dataset.mesRevista = dia.mes;
+        if (dia.mes === "12" && !nieve) {
+            nieve = crearNieve();
+            document.body.prepend(nieve);
+        } else if (dia.mes !== "12" && nieve) {
+            nieve.remove();
+            nieve = null;
+        }
         fecha.dateTime = dia.iso;
         fecha.textContent = dia.fecha;
         celebracion.textContent = dia.celebracion;
