@@ -1,3 +1,5 @@
+import { mostrarDestacada } from "./lectura-destacada.js?v=1";
+
 const ultimas = document.querySelector("[data-ultimas-tarjetas]");
 const listado = document.querySelector("[data-catalogo]");
 const tarjetasBase = ultimas ? fetch(new URL("../articulos/index.html", import.meta.url)).then(async respuesta => {
@@ -28,9 +30,10 @@ function mostrarUltimas(base, nuevas = []) {
 if (ultimas) tarjetasBase.then(base => mostrarUltimas(base));
 
 if (ultimas || listado) {
-    import("./catalogo-editorial.js").then(async ({ leerPublicaciones, tarjetaEditorial }) => {
+    import("./catalogo-editorial.js?v=destacada-1").then(async ({ leerPublicaciones, tarjetaEditorial, portadaEditorial }) => {
         const base = await tarjetasBase;
         let anterior;
+        let nuevas = [];
         let consultando = false;
         async function actualizar() {
             if (document.hidden || consultando) return;
@@ -40,7 +43,7 @@ if (ultimas || listado) {
                 const firma = JSON.stringify(fichas);
                 if (firma === anterior) return;
                 anterior = firma;
-                const nuevas = fichas.map(ficha => tarjetaEditorial(ficha, ultimas ? "h3" : "h2"));
+                nuevas = fichas.map(ficha => tarjetaEditorial(ficha, ultimas ? "h3" : "h2"));
                 if (ultimas) mostrarUltimas(base, nuevas);
                 if (listado) {
                     listado.querySelectorAll("[data-ficha-editorial]").forEach(tarjeta => tarjeta.remove());
@@ -53,10 +56,19 @@ if (ultimas || listado) {
                 console.warn("No se pudieron consultar las publicaciones programadas.", error.code);
             } finally {
                 consultando = false;
+                if (ultimas) mostrarDestacada(base, nuevas, portadaEditorial);
             }
         }
         await actualizar();
         setInterval(actualizar, 15000);
         document.addEventListener("visibilitychange", actualizar);
-    }).catch(error => console.warn("Catálogo editorial no disponible.", error.code));
+    }).catch(async error => {
+        console.warn("Catálogo editorial no disponible.", error.code);
+        if (!ultimas) return;
+        const base = await tarjetasBase;
+        const actualizar = () => mostrarDestacada(base);
+        actualizar();
+        setInterval(actualizar, 15000);
+        document.addEventListener("visibilitychange", actualizar);
+    });
 }

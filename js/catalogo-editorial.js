@@ -1,5 +1,5 @@
 import {
-    collection, getDocsFromServer, getFirestore, limit, orderBy, query, Timestamp, where
+    collection, doc, getDocFromServer, getDocsFromServer, getFirestore, limit, orderBy, query, Timestamp, where
 } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
 import { conectarFirebase } from "../admin/firebase.js";
 
@@ -46,4 +46,10 @@ export function tarjetaEditorial(dato, nivel) {
     meta.append(dato.autor, " · ", tiempo);
     tarjeta.append(tema, titulo, resumen, meta);
     return tarjeta;
+}
+
+export async function portadaEditorial(id) {
+    const foto = (await getDocFromServer(doc(db, "articulos_editoriales", id))).data()?.portada;
+    return typeof foto === "string" && foto.startsWith("data:image/jpeg;base64,")
+        ? { src: foto, alt: "" } : null;
 }
