@@ -1,0 +1,77 @@
+const zona = "America/Mexico_City";
+const formatoIso = new Intl.DateTimeFormat("en-CA", {
+    timeZone: zona, year: "numeric", month: "2-digit", day: "2-digit"
+});
+const formatoVisible = new Intl.DateTimeFormat("es-MX", {
+    timeZone: zona, dateStyle: "full"
+});
+const conmemoraciones = new Map([
+    ["01-01", "Año Nuevo"],
+    ["01-06", "Día de Reyes"],
+    ["02-05", "Día de la Constitución"],
+    ["02-14", "Día del Amor y la Amistad"],
+    ["03-08", "Día Internacional de la Mujer"],
+    ["03-21", "Natalicio de Benito Juárez"],
+    ["04-22", "Día de la Tierra"],
+    ["04-30", "Día de la Niñez"],
+    ["05-01", "Día del Trabajo"],
+    ["05-10", "Día de las Madres"],
+    ["05-15", "Día del Maestro"],
+    ["06-05", "Día Mundial del Medio Ambiente"],
+    ["07-01", "Día de la Ingeniera y el Ingeniero en México"],
+    ["09-15", "Aniversario del Grito de Independencia"],
+    ["09-16", "Día de la Independencia de México"],
+    ["10-31", "Halloween"],
+    ["11-01", "Día de Todos los Santos"],
+    ["11-02", "Día de Muertos"],
+    ["11-20", "Aniversario de la Revolución Mexicana"],
+    ["12-12", "Día de la Virgen de Guadalupe"],
+    ["12-24", "Nochebuena"],
+    ["12-25", "Navidad"],
+    ["12-31", "Nochevieja"]
+]);
+
+export function calendario(fecha) {
+    const partes = Object.fromEntries(formatoIso.formatToParts(fecha).map(({ type, value }) => [type, value]));
+    const { year, month, day } = partes;
+    return {
+        iso: `${year}-${month}-${day}`,
+        mes: month,
+        fecha: formatoVisible.format(fecha),
+        celebracion: conmemoraciones.get(`${month}-${day}`) ?? ""
+    };
+}
+
+export function iniciarTemporada() {
+    const cabecera = document.querySelector(".site-header");
+    const lectura = document.querySelector(".panel-lectura");
+    if (!cabecera && !lectura) return;
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = new URL("../css/temporada.css?v=1", import.meta.url);
+    document.head.append(css);
+
+    const franja = document.createElement("div");
+    franja.className = "fecha-revista";
+    const fecha = document.createElement("time");
+    const celebracion = document.createElement("span");
+    celebracion.className = "fecha-revista-celebracion";
+    franja.append(fecha, celebracion);
+    if (cabecera) cabecera.before(franja);
+    else lectura.prepend(franja);
+
+    let diaActual;
+    function actualizar() {
+        const dia = calendario(new Date());
+        if (diaActual === dia.iso) return;
+        diaActual = dia.iso;
+        document.body.dataset.mesRevista = dia.mes;
+        fecha.dateTime = dia.iso;
+        fecha.textContent = dia.fecha;
+        celebracion.textContent = dia.celebracion;
+        celebracion.hidden = !dia.celebracion;
+    }
+    actualizar();
+    setInterval(actualizar, 15000);
+    document.addEventListener("visibilitychange", actualizar);
+}

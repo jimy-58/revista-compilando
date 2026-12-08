@@ -1,6 +1,12 @@
 (() => {
     const base = new URL('../', document.currentScript.src);
     const header = document.querySelector(".site-header");
+    if (header || document.querySelector(".panel-lectura")) {
+        import(new URL("./temporada.js?v=1", document.currentScript.src))
+            .then(({ iniciarTemporada }) => iniciarTemporada())
+            .catch(error => console.warn("No se pudo cargar la temporada de la revista.", error));
+    }
+
     const footer = document.querySelector("[data-site-footer]");
     const articleHeader = document.querySelector(".articulo-detalle .cabecera-articulo");
     const catalog = document.querySelector("[data-catalogo]");

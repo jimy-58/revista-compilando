@@ -1,0 +1,144 @@
+body[data-mes-revista] {
+    position: relative;
+    isolation: isolate;
+}
+
+body[data-mes-revista]::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background-image: radial-gradient(ellipse at top right, var(--tinte-mes), transparent 60%), var(--trama-mes);
+    background-size: 100% 100%, var(--escala-mes, 56px 56px);
+}
+
+body[data-mes-revista="01"] {
+    --tinte-mes: #315b9338;
+    --trama-mes: radial-gradient(circle, #9ddcff20 1px, transparent 2px), radial-gradient(circle, #b5d8ff18 2px, transparent 3px);
+    --escala-mes: 76px 76px, 127px 127px;
+}
+
+body[data-mes-revista="02"] {
+    --tinte-mes: #8d3e6940;
+    --trama-mes: repeating-linear-gradient(35deg, transparent 0 26px, #fb99bc13 26px 28px, transparent 28px 54px),
+        repeating-linear-gradient(145deg, transparent 0 26px, #fb99bc13 26px 28px, transparent 28px 54px);
+    --escala-mes: auto, auto;
+}
+
+body[data-mes-revista="03"] {
+    --tinte-mes: #32735f42;
+    --trama-mes: radial-gradient(ellipse 25% 41% at 28% 70%, #77e7aa1c 95%, transparent),
+        radial-gradient(ellipse 25% 41% at 72% 30%, #77e7aa16 95%, transparent);
+    --escala-mes: 88px 60px, 88px 60px;
+}
+
+body[data-mes-revista="04"] {
+    --tinte-mes: #61784440;
+    --trama-mes: repeating-radial-gradient(ellipse at top left, transparent 0 17px, #c1e65819 18px 19px, transparent 20px 29px);
+    --escala-mes: 140px 95px;
+}
+
+body[data-mes-revista="05"] {
+    --tinte-mes: #674c8844;
+    --trama-mes: radial-gradient(circle at 50% 35%, #e5a8ff1f 0 5px, transparent 6px),
+        radial-gradient(circle at 37% 54%, #e5a8ff1f 0 5px, transparent 6px),
+        radial-gradient(circle at 63% 54%, #e5a8ff1f 0 5px, transparent 6px);
+    --escala-mes: 68px 68px, 68px 68px, 68px 68px;
+}
+
+body[data-mes-revista="06"] {
+    --tinte-mes: #285a804d;
+    --trama-mes: repeating-linear-gradient(115deg, transparent 0 27px, #7cc9ff19 27px 29px, transparent 29px 42px);
+    --escala-mes: auto;
+}
+
+body[data-mes-revista="07"] {
+    --tinte-mes: #75632d46;
+    --trama-mes: linear-gradient(#f4c66b16 1px, transparent 1px),
+        linear-gradient(90deg, #f4c66b16 1px, transparent 1px), radial-gradient(circle at 1px 1px, #f4c66b38 2px, transparent 3px);
+    --escala-mes: 24px 24px, 24px 24px, 96px 96px;
+}
+
+body[data-mes-revista="08"] {
+    --tinte-mes: #a16a3040;
+    --trama-mes: repeating-conic-gradient(from 10deg, transparent 0deg 21deg, #ffc27416 22deg 24deg, transparent 25deg 45deg);
+    --escala-mes: 104px 104px;
+}
+
+body[data-mes-revista="09"] {
+    --tinte-mes: #28755140;
+    --trama-mes: repeating-linear-gradient(135deg, #2bd68a1b 0 2px, transparent 2px 7px, #e7ebdf14 7px 9px, transparent 9px 14px, #ff70701d 14px 16px, transparent 16px 72px);
+    --escala-mes: auto;
+}
+
+body[data-mes-revista="10"] {
+    --tinte-mes: #a54f2246;
+    --trama-mes: radial-gradient(ellipse at 50% 52%, #ff9a4930 0 7px, transparent 8px),
+        radial-gradient(ellipse at 45% 50%, #ff9a4920 0 11px, transparent 12px),
+        radial-gradient(ellipse at 55% 50%, #ff9a4920 0 11px, transparent 12px);
+    --escala-mes: 93px 74px, 93px 74px, 93px 74px;
+}
+
+body[data-mes-revista="11"] {
+    --tinte-mes: #73397348;
+    --trama-mes: repeating-conic-gradient(from 15deg, #ffb24b22 0deg 7deg, transparent 8deg 33deg, #ffb24b22 34deg 45deg);
+    --escala-mes: 74px 74px;
+}
+
+body[data-mes-revista="12"] {
+    --tinte-mes: #265d644d;
+    --trama-mes: radial-gradient(circle at 50% 50%, #f6d4812b 0 2px, transparent 3px),
+        repeating-linear-gradient(45deg, transparent 0 36px, #b5e6ed14 36px 37px, transparent 37px 73px),
+        repeating-linear-gradient(-45deg, transparent 0 36px, #b5e6ed14 36px 37px, transparent 37px 73px);
+    --escala-mes: 68px 68px, auto, auto;
+}
+
+.fecha-revista {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: 0 0.75rem;
+    padding: 0.35rem 1rem;
+    border-bottom: 1px solid #354256;
+    background: #131d2f;
+    color: #d9e3f3;
+    text-align: center;
+    font-size: 0.8rem;
+}
+
+.fecha-revista time::first-letter {
+    text-transform: uppercase;
+}
+
+.fecha-revista-celebracion {
+    color: #f7cd86;
+    font-weight: 700;
+}
+
+.mascota-revista {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 1.1rem 0 0;
+    color: #d9e3f3;
+    font-size: 0.8rem;
+}
+
+.mascota-revista img {
+    width: min(31vw, 125px);
+    height: auto;
+    border-radius: 0.65rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .mascota-revista img {
+        animation: saludo-mascota 650ms ease-out both;
+    }
+}
+
+@keyframes saludo-mascota {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
