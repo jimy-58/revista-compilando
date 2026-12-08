@@ -1524,3 +1524,19 @@ html:has(.panel-comentarios[open], .visor-infografia[open]) {
     background-color: #00c3ff;
     color: #000;
 }
+
+.lectura-portada .imagen-lectura-portada {
+    aspect-ratio: 3 / 1;
+    object-fit: cover;
+    background: #101a2b;
+}
+
+.lectura-portada[data-cargando] .imagen-lectura-portada,
+.lectura-portada[data-sin-portada] .imagen-lectura-portada,
+.mascota-revista[data-cargando] {
+    visibility: hidden;
+}
+
+.mascota-revista[data-cargando] {
+    min-height: clamp(5.6rem, 14vw, 7.75rem);
+}

@@ -1,8 +1,8 @@
-import { mostrarDestacada } from "./lectura-destacada.js?v=1";
+import { mostrarDestacada } from "./lectura-destacada.js?v=2";
 
 const ultimas = document.querySelector("[data-ultimas-tarjetas]");
 const listado = document.querySelector("[data-catalogo]");
-const tarjetasBase = ultimas ? fetch(new URL("../articulos/index.html", import.meta.url)).then(async respuesta => {
+const tarjetasBase = ultimas ? fetch(new URL("../articulos/index.html", import.meta.url), { cache: "no-cache" }).then(async respuesta => {
         if (!respuesta.ok) throw new Error("Catálogo no disponible");
         const catalogo = new DOMParser().parseFromString(await respuesta.text(), "text/html");
         const tarjetas = [...catalogo.querySelectorAll("[data-catalogo] .tarjeta-articulo")];
@@ -62,6 +62,7 @@ if (ultimas || listado) {
         await actualizar();
         setInterval(actualizar, 15000);
         document.addEventListener("visibilitychange", actualizar);
+        window.addEventListener("pageshow", actualizar);
     }).catch(async error => {
         console.warn("Catálogo editorial no disponible.", error.code);
         if (!ultimas) return;
@@ -70,5 +71,6 @@ if (ultimas || listado) {
         actualizar();
         setInterval(actualizar, 15000);
         document.addEventListener("visibilitychange", actualizar);
+        window.addEventListener("pageshow", actualizar);
     });
 }

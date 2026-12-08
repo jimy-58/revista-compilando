@@ -42,7 +42,7 @@ let vigente;
 let version = 0;
 
 async function portadaOriginal(url) {
-    const respuesta = await fetch(url);
+    const respuesta = await fetch(url, { cache: "no-cache" });
     if (!respuesta.ok) return null;
     const html = new DOMParser().parseFromString(await respuesta.text(), "text/html");
     const obtener = atributo => html.querySelector(`meta[property="og:image${atributo}"]`)?.content;
@@ -72,17 +72,22 @@ export async function mostrarDestacada(base, nuevas = [], portadaEditorial) {
     titulo.textContent = enlace.textContent;
     portada.querySelector(".texto-lectura-portada > p:not(.etiqueta):not(.article-meta)").textContent = tarjeta.querySelector("p:not(.article-meta)").textContent;
     portada.querySelector(".article-meta").replaceWith(tarjeta.querySelector(".article-meta").cloneNode(true));
-    imagen.style.objectFit = "contain";
-    imagen.src = logo;
-    imagen.alt = "";
+    portada.dataset.cargando = "";
     try {
         const foto = await (idEditorial ? portadaEditorial(idEditorial) : portadaOriginal(enlace.href));
-        if (foto && solicitud === version) {
+        if (foto) {
+            const precarga = new Image();
+            precarga.src = foto.src;
+            await precarga.decode();
+            if (solicitud !== version) return;
             imagen.style.objectFit = new URL(foto.src, logo).href === logo ? "contain" : "";
             imagen.src = foto.src;
             imagen.alt = foto.alt;
-        }
+            delete portada.dataset.sinPortada;
+        } else if (solicitud === version) portada.dataset.sinPortada = "";
     } catch {
-        // El logotipo queda como alternativa si no se puede recuperar la portada.
+        if (solicitud === version) portada.dataset.sinPortada = "";
+    } finally {
+        if (solicitud === version) delete portada.dataset.cargando;
     }
 }

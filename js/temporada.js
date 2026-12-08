@@ -69,11 +69,21 @@ function prepararMascota() {
     const estado = mascota.querySelector("[data-actividad-mascota]");
     let anterior;
 
-    return fecha => {
+    return async fecha => {
         const pose = poseDeLaHora(fecha);
         if (pose === anterior) return;
         anterior = pose;
-        imagen.src = new URL("../img/" + pose.archivo, import.meta.url);
+        const foto = new Image();
+        foto.src = new URL("../img/" + pose.archivo, import.meta.url);
+        try {
+            await foto.decode();
+        } catch {
+            if (anterior === pose) anterior = null;
+            return;
+        }
+        if (anterior !== pose) return;
+        imagen.src = foto.src;
+        delete mascota.dataset.cargando;
         imagen.alt = pose.descripcion;
         estado.textContent = pose.actividad;
         mascota.dataset.movimiento = pose === poseNavidena || poses.indexOf(pose) % 2 === 0 ? "flotante" : "lateral";
@@ -140,4 +150,5 @@ export function iniciarTemporada() {
     actualizar();
     setInterval(actualizar, 15000);
     document.addEventListener("visibilitychange", actualizar);
+    window.addEventListener("pageshow", actualizar);
 }

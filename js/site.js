@@ -2,7 +2,7 @@
     const base = new URL('../', document.currentScript.src);
     const header = document.querySelector(".site-header");
     if (header || document.querySelector(".panel-lectura")) {
-        import(new URL("./temporada.js?v=7", document.currentScript.src))
+        import(new URL("./temporada.js?v=8", document.currentScript.src))
             .then(({ iniciarTemporada }) => iniciarTemporada())
             .catch(error => console.warn("No se pudo cargar la temporada de la revista.", error));
     }
