@@ -43,39 +43,32 @@ export function calendario(fecha) {
 }
 
 const poses = [
-    { archivo: "gato-programador.png", descripcion: "Gatito ingeniero con una llave y una computadora portátil", actividad: "Programando" },
-    { archivo: "gato-idea.png", descripcion: "Gatito ingeniero que sostiene una bombilla encendida", actividad: "Explorando una idea" },
-    { archivo: "gato-lector.png", descripcion: "Gatito ingeniero con un libro abierto y un lápiz", actividad: "Leyendo" }
+    { archivo: "gato-programador.png", descripcion: "Gatito con una llave y una computadora portátil", actividad: "Programando" },
+    { archivo: "gato-idea.png", descripcion: "Gatito con una bombilla encendida", actividad: "Explorando una idea" },
+    { archivo: "gato-lector.png", descripcion: "Gatito con un libro abierto y un lápiz", actividad: "Leyendo" },
+    { archivo: "gato-celebrando.png", descripcion: "Gatito que levanta una pata y sostiene un plano", actividad: "Celebrando un logro" },
+    { archivo: "gato-ingeniero.png", descripcion: "Gatito con casco y herramientas en una estación de trabajo", actividad: "En el taller" }
 ];
 
-function iniciarMascota() {
+export function poseDeLaHora(fecha) {
+    return poses[Math.floor(fecha.getTime() / 3600000) % poses.length];
+}
+
+function prepararMascota() {
     const mascota = document.querySelector(".mascota-revista");
-    if (!mascota) return;
+    if (!mascota) return null;
     const imagen = mascota.querySelector("img");
     const estado = mascota.querySelector("[data-actividad-mascota]");
-    const boton = mascota.querySelector("button");
-    let poseActual = 0;
+    let anterior;
 
-    boton.hidden = false;
-    boton.onclick = () => {
-        poseActual = (poseActual + 1) % poses.length;
-        const pose = poses[poseActual];
+    return fecha => {
+        const pose = poseDeLaHora(fecha);
+        if (pose === anterior) return;
+        anterior = pose;
         imagen.src = new URL("../img/" + pose.archivo, import.meta.url);
         imagen.alt = pose.descripcion;
         estado.textContent = pose.actividad;
-        imagen.getAnimations().forEach(animacion => animacion.cancel());
-        if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
-            const gestos = [
-                "translateY(-3px)",
-                "translateY(-6px) rotate(-4deg)",
-                "translateY(-2px) rotate(3deg)"
-            ];
-            imagen.animate([
-                { transform: "none" },
-                { transform: gestos[poseActual] },
-                { transform: "none" }
-            ], { duration: 520, easing: "ease-in-out" });
-        }
+        mascota.dataset.movimiento = poses.indexOf(pose) % 2 === 0 ? "flotante" : "lateral";
     };
 }
 
@@ -102,7 +95,7 @@ export function iniciarTemporada() {
     if (!cabecera && !lectura) return;
     const css = document.createElement("link");
     css.rel = "stylesheet";
-    css.href = new URL("../css/temporada.css?v=3", import.meta.url);
+    css.href = new URL("../css/temporada.css?v=4", import.meta.url);
     document.head.append(css);
 
     const franja = document.createElement("div");
@@ -114,11 +107,13 @@ export function iniciarTemporada() {
     if (cabecera) cabecera.after(franja);
     else lectura.querySelector(".logo-text").after(franja);
 
-    iniciarMascota();
+    const actualizarMascota = prepararMascota();
     let nieve;
     let diaActual;
     function actualizar() {
-        const dia = calendario(new Date());
+        const ahora = new Date();
+        actualizarMascota?.(ahora);
+        const dia = calendario(ahora);
         if (diaActual === dia.iso) return;
         diaActual = dia.iso;
         document.body.dataset.mesRevista = dia.mes;

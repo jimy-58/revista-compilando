@@ -160,9 +160,25 @@ body[data-mes-revista="12"]::after {
     gap: 0.3rem;
 }
 
-.mascota-revista button {
-    font-size: 0.8rem;
-    padding: 0.3rem 0.55rem;
+@media (prefers-reduced-motion: no-preference) {
+    .mascota-revista[data-movimiento="flotante"] img {
+        animation: mascota-flotante 3.8s ease-in-out;
+    }
+
+    .mascota-revista[data-movimiento="lateral"] img {
+        animation: mascota-lateral 3.8s ease-in-out;
+    }
+}
+
+@keyframes mascota-flotante {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes mascota-lateral {
+    0%, 100% { transform: translateX(0); }
+    30% { transform: translateX(-5px); }
+    65% { transform: translateX(7px); }
 }
 
 .nieve-revista {
