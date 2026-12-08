@@ -95,7 +95,7 @@ export function iniciarTemporada() {
     if (!cabecera && !lectura) return;
     const css = document.createElement("link");
     css.rel = "stylesheet";
-    css.href = new URL("../css/temporada.css?v=4", import.meta.url);
+    css.href = new URL("../css/temporada.css?v=5", import.meta.url);
     document.head.append(css);
 
     const franja = document.createElement("div");

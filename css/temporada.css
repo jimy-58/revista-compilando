@@ -162,11 +162,11 @@ body[data-mes-revista="12"]::after {
 
 @media (prefers-reduced-motion: no-preference) {
     .mascota-revista[data-movimiento="flotante"] img {
-        animation: mascota-flotante 3.8s ease-in-out;
+        animation: mascota-flotante 3.8s ease-in-out infinite;
     }
 
     .mascota-revista[data-movimiento="lateral"] img {
-        animation: mascota-lateral 3.8s ease-in-out;
+        animation: mascota-lateral 3.8s ease-in-out infinite;
     }
 }
 
