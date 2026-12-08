@@ -58,10 +58,7 @@ const poseNavidena = {
 
 export function poseDeLaHora(fecha) {
     const hora = Math.floor(fecha.getTime() / 3600000);
-    if (calendario(fecha).mes === "12") {
-        const indice = hora % (poses.length + 1);
-        return indice ? poses[indice - 1] : poseNavidena;
-    }
+    if (calendario(fecha).mes === "12") return poseNavidena;
     return poses[hora % poses.length];
 }
 
