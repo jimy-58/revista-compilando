@@ -46,12 +46,12 @@ const poses = [
     { archivo: "gato-programador.png", descripcion: "Gatito con una llave y una computadora portátil", actividad: "Programando" },
     { archivo: "gato-idea.png", descripcion: "Gatito con una bombilla encendida", actividad: "Explorando una idea" },
     { archivo: "gato-lector.png", descripcion: "Gatito con un libro abierto y un lápiz", actividad: "Leyendo" },
-    { archivo: "gato-celebrando.png", descripcion: "Gatito que levanta una pata y sostiene un plano", actividad: "Celebrando un logro" },
+    { archivo: "gato-celebrando-portada.png", descripcion: "Gatito que levanta una pata y sostiene un plano", actividad: "Celebrando un logro" },
     { archivo: "gato-ingeniero.png", descripcion: "Gatito con casco y herramientas en una estación de trabajo", actividad: "En el taller" }
 ];
 
 const poseNavidena = {
-    archivo: "gato-navidad.png",
+    archivo: "gato-navidad-portada.png",
     descripcion: "Gatito ingeniero con casco amarillo, gorro de Navidad y un plano envuelto con un lazo",
     actividad: "Celebrando la Navidad"
 };

@@ -1531,6 +1531,7 @@ html:has(.panel-comentarios[open], .visor-infografia[open]) {
     background: #101a2b;
 }
 
+.imagen-portada-articulo[data-portada-cargando],
 .lectura-portada[data-cargando] .imagen-lectura-portada,
 .lectura-portada[data-sin-portada] .imagen-lectura-portada,
 .mascota-revista[data-cargando] {

@@ -2,13 +2,21 @@
     const base = new URL('../', document.currentScript.src);
     const header = document.querySelector(".site-header");
     if (header || document.querySelector(".panel-lectura")) {
-        import(new URL("./temporada.js?v=8", document.currentScript.src))
+        import(new URL("./temporada.js?v=9", document.currentScript.src))
             .then(({ iniciarTemporada }) => iniciarTemporada())
             .catch(error => console.warn("No se pudo cargar la temporada de la revista.", error));
     }
 
     const footer = document.querySelector("[data-site-footer]");
     const articleHeader = document.querySelector(".articulo-detalle .cabecera-articulo");
+    const portadaArticulo = articleHeader?.querySelector(".imagen-portada-articulo[data-portada-cargando]");
+    if (portadaArticulo) {
+        portadaArticulo.decode().then(() => {
+            delete portadaArticulo.dataset.portadaCargando;
+        }).catch(() => {
+            portadaArticulo.alt = "";
+        });
+    }
     const catalog = document.querySelector("[data-catalogo]");
 
     if (header) {
