@@ -50,8 +50,19 @@ const poses = [
     { archivo: "gato-ingeniero.png", descripcion: "Gatito con casco y herramientas en una estación de trabajo", actividad: "En el taller" }
 ];
 
+const poseNavidena = {
+    archivo: "gato-navidad.png",
+    descripcion: "Gatito ingeniero con casco amarillo, gorro de Navidad y un plano envuelto con un lazo",
+    actividad: "Celebrando la Navidad"
+};
+
 export function poseDeLaHora(fecha) {
-    return poses[Math.floor(fecha.getTime() / 3600000) % poses.length];
+    const hora = Math.floor(fecha.getTime() / 3600000);
+    if (calendario(fecha).mes === "12") {
+        const indice = hora % (poses.length + 1);
+        return indice ? poses[indice - 1] : poseNavidena;
+    }
+    return poses[hora % poses.length];
 }
 
 function prepararMascota() {
@@ -68,7 +79,7 @@ function prepararMascota() {
         imagen.src = new URL("../img/" + pose.archivo, import.meta.url);
         imagen.alt = pose.descripcion;
         estado.textContent = pose.actividad;
-        mascota.dataset.movimiento = poses.indexOf(pose) % 2 === 0 ? "flotante" : "lateral";
+        mascota.dataset.movimiento = pose === poseNavidena || poses.indexOf(pose) % 2 === 0 ? "flotante" : "lateral";
     };
 }
 
