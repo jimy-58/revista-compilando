@@ -48,7 +48,7 @@ export function iniciarTemporada() {
     if (!cabecera && !lectura) return;
     const css = document.createElement("link");
     css.rel = "stylesheet";
-    css.href = new URL("../css/temporada.css?v=1", import.meta.url);
+    css.href = new URL("../css/temporada.css?v=2", import.meta.url);
     document.head.append(css);
 
     const franja = document.createElement("div");
@@ -57,8 +57,8 @@ export function iniciarTemporada() {
     const celebracion = document.createElement("span");
     celebracion.className = "fecha-revista-celebracion";
     franja.append(fecha, celebracion);
-    if (cabecera) cabecera.before(franja);
-    else lectura.prepend(franja);
+    if (cabecera) cabecera.after(franja);
+    else lectura.querySelector(".logo-text").after(franja);
 
     let diaActual;
     function actualizar() {

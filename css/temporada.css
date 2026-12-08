@@ -87,11 +87,32 @@ body[data-mes-revista="11"] {
 }
 
 body[data-mes-revista="12"] {
-    --tinte-mes: #265d644d;
-    --trama-mes: radial-gradient(circle at 50% 50%, #f6d4812b 0 2px, transparent 3px),
-        repeating-linear-gradient(45deg, transparent 0 36px, #b5e6ed14 36px 37px, transparent 37px 73px),
-        repeating-linear-gradient(-45deg, transparent 0 36px, #b5e6ed14 36px 37px, transparent 37px 73px);
-    --escala-mes: 68px 68px, auto, auto;
+    --tinte-mes: #45749345;
+    --trama-mes: radial-gradient(circle, #d7edff28 1px, transparent 2px);
+    --escala-mes: 76px 76px;
+}
+
+body[data-mes-revista="12"]::after {
+    content: "❄";
+    position: fixed;
+    top: 15vh;
+    left: 4vw;
+    z-index: -1;
+    pointer-events: none;
+    color: #d5eeff;
+    opacity: 0.29;
+    font: normal clamp(1.4rem, 4vw, 3.4rem)/1 "Segoe UI Symbol", sans-serif;
+    text-shadow:
+        16vw 17vh 0 #adc5dc88,
+        32vw -1vh 0 #adc5dc88,
+        50vw 24vh 0 #c8e6ff99,
+        69vw 1vh 0 #c8e6ffbb,
+        86vw 25vh 0 #adc5dccc,
+        6vw 43vh 0 #c8e6ffbb,
+        26vw 61vh 0 #adc5dccc,
+        48vw 53vh 0 #adc5dc88,
+        66vw 62vh 0 #c8e6ffcc,
+        84vw 55vh 0 #c8e6ffbb;
 }
 
 .fecha-revista {
@@ -141,4 +162,10 @@ body[data-mes-revista="12"] {
 @keyframes saludo-mascota {
     from { opacity: 0; transform: translateY(6px); }
     to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+    .site-header + .fecha-revista + main .articulo-detalle [id] {
+        scroll-margin-top: 145px;
+    }
 }
