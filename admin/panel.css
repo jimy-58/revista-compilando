@@ -198,3 +198,27 @@
     white-space: pre-wrap;
     overflow-wrap: anywhere;
 }
+
+
+#editor-series fieldset {
+    display: grid;
+    gap: 0.8rem;
+    min-inline-size: 0;
+}
+
+#editor-series ol {
+    margin-block: 0;
+    padding-inline-start: 1.75rem;
+}
+
+#editor-series li {
+    padding-block: 0.5rem;
+    overflow-wrap: anywhere;
+}
+
+#editor-series li div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.3rem;
+}

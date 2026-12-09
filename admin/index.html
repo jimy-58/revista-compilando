@@ -4,17 +4,17 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex,nofollow">
-    <title>Moderación editorial · Compilando</title>
+    <title>Panel editorial · Compilando</title>
     <link rel="icon" href="../img/compilando-icono-192.png">
     <link rel="stylesheet" href="../css/style.css?v=carga-2">
-    <link rel="stylesheet" href="./panel.css?v=moderacion-produccion-1">
-    <script type="module" src="./moderacion-produccion.js?v=1"></script>
+    <link rel="stylesheet" href="./panel.css?v=series-1">
+    <script type="module" src="./moderacion-produccion.js?v=series-1"></script>
 </head>
 <body>
 <main class="panel-editorial">
     <header>
         <a class="logo-text" href="../"><img src="../img/compilando-logo.png" alt="Compilando · JHH" width="980" height="204"></a>
-        <h1>Moderación editorial</h1>
+        <h1>Panel editorial</h1>
         <p>Producción · Revista pública</p>
     </header>
     <p id="estado" role="status">Comprobando la sesión…</p>
@@ -33,6 +33,22 @@
         <p role="status"></p>
         <ul data-comentarios-pendientes></ul>
     </section>
+    <details id="series-editoriales" hidden>
+        <summary>Administrar series</summary>
+        <form id="editor-series">
+            <fieldset disabled>
+                <legend>Serie y orden de lectura</legend>
+                <label>Serie <select name="serie"><option value="">Crear serie nueva</option></select></label>
+                <label>Título de la serie <input name="titulo" required maxlength="120"></label>
+                <label>Artículo para agregar <select name="articulo"></select></label>
+                <button type="button" class="boton-articulo" data-agregar-entrega>Agregar entrega</button>
+                <ol aria-label="Entregas en orden de lectura"></ol>
+                <button type="submit" class="boton-articulo">Guardar serie</button>
+            </fieldset>
+            <p role="status"></p>
+        </form>
+    </details>
+
 </main>
 </body>
 </html>
