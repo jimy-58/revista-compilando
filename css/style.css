@@ -372,8 +372,32 @@ button:focus-visible {
 }
 
 .apertura-biblioteca {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(0.5rem, 3vw, 2rem);
     padding-block: clamp(28px, 6vw, 70px) 36px;
     border-bottom: 1px solid #334155;
+}
+
+.apertura-biblioteca .mascota-revista {
+    display: grid;
+    grid-template-columns: clamp(4.25rem, 23vw, 7.8rem);
+    justify-items: center;
+    gap: 0.2rem;
+    margin: 0;
+}
+
+.apertura-biblioteca .mascota-revista img {
+    width: 100%;
+    height: clamp(4.5rem, 23vw, 7.75rem);
+    object-fit: contain;
+}
+
+.apertura-biblioteca .mascota-revista figcaption {
+    justify-items: center;
+    text-align: center;
+    font-size: 0.75rem;
 }
 
 .biblioteca-editorial .tarjetas-articulos {
