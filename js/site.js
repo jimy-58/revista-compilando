@@ -119,10 +119,9 @@
         let cards = [];
         let selected = url.searchParams.get("tema") ?? "";
         const autorActivo = url.searchParams.get("autor") ?? "";
-        const serieActiva = url.searchParams.get("serie") ?? "";
         const claveAutor = nombre => normalize(nombre.replace(/^Ing\.\s+/i, "")).trim().replace(/[^a-z0-9]+/g, "-");
 
-        if (autorActivo || serieActiva) {
+        if (autorActivo) {
             const enlace = document.createElement("a");
             const catalogoCompleto = new URL(url);
             catalogoCompleto.searchParams.delete("autor");
@@ -139,8 +138,6 @@
                     card,
                     topic: card.querySelector(".etiqueta").textContent.trim(),
                     autor: nombre ? claveAutor(nombre) : "",
-                    serie: card.dataset.serie ?? "",
-                    parte: Number(card.dataset.parteSerie),
                     text: normalize(card.textContent)
                 };
             });
@@ -160,22 +157,18 @@
         function filter(guardar = false) {
             const words = normalize(query.value.trim()).split(/\s+/).filter(Boolean);
             if (guardar) {
-                for (const [campo, valor] of [["q", query.value.trim()], ["tema", selected], ["autor", autorActivo], ["serie", serieActiva]]) {
+                for (const [campo, valor] of [["q", query.value.trim()], ["tema", selected], ["autor", autorActivo]]) {
                     if (valor) url.searchParams.set(campo, valor);
                     else url.searchParams.delete(campo);
                 }
                 history.replaceState(null, "", url);
             }
             for (const button of filters.children) button.setAttribute("aria-pressed", String(button.dataset.tema === selected));
-            const orden = serieActiva ? [...cards].sort((a, b) =>
-                Number(b.serie === serieActiva) - Number(a.serie === serieActiva) || (a.parte - b.parte || 0)
-            ) : cards;
             let visible = 0;
-            for (const entrada of orden) {
+            for (const entrada of cards) {
                 const { card, topic, text } = entrada;
                 card.hidden = Boolean((selected && topic !== selected)
                     || (autorActivo && entrada.autor !== autorActivo)
-                    || (serieActiva && entrada.serie !== serieActiva)
                     || !words.every(word => text.includes(word)));
                 catalog.append(card);
                 if (!card.hidden) visible++;

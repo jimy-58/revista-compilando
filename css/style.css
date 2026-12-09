@@ -1567,8 +1567,3 @@ html:has(.panel-comentarios[open], .visor-infografia[open]) {
     font: inherit;
     color-scheme: dark;
 }
-
-.parte-serie {
-    color: #f7cd86;
-    font-size: 0.86rem;
-}
