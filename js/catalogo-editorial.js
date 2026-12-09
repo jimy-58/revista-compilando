@@ -43,7 +43,10 @@ export function tarjetaEditorial(dato, nivel) {
     const tiempo = document.createElement("time");
     tiempo.dateTime = fecha.toISOString();
     tiempo.textContent = formato.format(fecha);
-    meta.append(dato.autor, " · ", tiempo);
+    const autor = document.createElement("span");
+    autor.dataset.autorCatalogo = "";
+    autor.textContent = dato.autor;
+    meta.append(autor, " · ", tiempo);
     tarjeta.append(tema, titulo, resumen, meta);
     return tarjeta;
 }

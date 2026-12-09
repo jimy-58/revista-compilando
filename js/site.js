@@ -116,47 +116,85 @@
         const filters = explorer.querySelector(".filtros-catalogo");
         const status = explorer.querySelector("[role=status]");
 
+        const autor = explorer.querySelector("[data-filtro-autor]");
+        const serie = explorer.querySelector("[data-filtro-serie]");
         let cards = [];
-        let selected = "";
+        let selected = url.searchParams.get("tema") ?? "";
+        let autorActivo = url.searchParams.get("autor") ?? "";
+        let serieActiva = url.searchParams.get("serie") ?? "";
+        const claveAutor = nombre => normalize(nombre.replace(/^Ing\.\s+/i, "")).trim().replace(/[^a-z0-9]+/g, "-");
+
+        function opciones(select, entradas, actual) {
+            const opciones = new Map(entradas.filter(([id]) => id));
+            select.options.length = 1;
+            for (const [id, etiqueta] of [...opciones].sort((a, b) => a[1].localeCompare(b[1], "es"))) {
+                select.add(new Option(etiqueta, id));
+            }
+            select.value = opciones.has(actual) ? actual : "";
+        }
+
         function actualizarFiltros() {
-            cards = [...catalog.querySelectorAll(".tarjeta-articulo")].map(card => ({
-                card,
-                topic: card.querySelector(".etiqueta").textContent.trim(),
-                text: normalize(card.textContent)
-            }));
+            cards = [...catalog.querySelectorAll(".tarjeta-articulo")].map(card => {
+                const nombre = card.querySelector("[data-autor-catalogo]")?.textContent.trim() ?? "";
+                return {
+                    card,
+                    topic: card.querySelector(".etiqueta").textContent.trim(),
+                    autor: nombre ? claveAutor(nombre) : "",
+                    nombre,
+                    serie: card.dataset.serie ?? "",
+                    tituloSerie: card.dataset.tituloSerie,
+                    parte: Number(card.dataset.parteSerie),
+                    text: normalize(card.textContent)
+                };
+            });
+            opciones(autor, cards.map(entry => [entry.autor, entry.nombre]), autorActivo);
+            opciones(serie, cards.map(entry => [entry.serie, entry.tituloSerie]), serieActiva);
             const temas = [...new Set(cards.map(entry => entry.topic))].sort((a, b) => a.localeCompare(b, "es"));
-            if (!temas.includes(selected)) selected = "";
             filters.replaceChildren(...["", ...temas].map(topic => {
                 const button = document.createElement("button");
                 button.className = "boton-articulo";
                 button.type = "button";
                 button.textContent = topic || "Todos";
                 button.dataset.tema = topic;
-                button.onclick = () => { selected = topic; filter(); };
+                button.onclick = () => { selected = topic; filter(true); };
                 return button;
             }));
             filter();
         }
-        function filter() {
+
+        function filter(guardar = false) {
             const words = normalize(query.value.trim()).split(/\s+/).filter(Boolean);
+            if (guardar) {
+                for (const [campo, valor] of [["q", query.value.trim()], ["tema", selected], ["autor", autorActivo], ["serie", serieActiva]]) {
+                    if (valor) url.searchParams.set(campo, valor);
+                    else url.searchParams.delete(campo);
+                }
+                history.replaceState(null, "", url);
+            }
             for (const button of filters.children) button.setAttribute("aria-pressed", String(button.dataset.tema === selected));
+            const orden = serieActiva ? [...cards].sort((a, b) =>
+                Number(b.serie === serieActiva) - Number(a.serie === serieActiva) || (a.parte - b.parte || 0)
+            ) : cards;
             let visible = 0;
-            for (const { card, topic, text } of cards) {
-                card.hidden = (selected !== "" && topic !== selected)
-                    || !words.every(word => text.includes(word));
+            for (const entrada of orden) {
+                const { card, topic, text } = entrada;
+                card.hidden = Boolean((selected && topic !== selected)
+                    || (autorActivo && entrada.autor !== autorActivo)
+                    || (serieActiva && entrada.serie !== serieActiva)
+                    || !words.every(word => text.includes(word)));
+                catalog.append(card);
                 if (!card.hidden) visible++;
             }
-            status.textContent = visible === 0 ? "No se encontraron artículos. Cambia la búsqueda o el tema."
+            status.textContent = visible === 0 ? "No se encontraron artículos. Ajusta la búsqueda o los filtros."
                 : visible === 1 ? "1 artículo" : `${visible} artículos`;
         }
 
-        query.addEventListener("input", filter);
+        autor.onchange = () => { autorActivo = autor.value; filter(true); };
+        serie.onchange = () => { serieActiva = serie.value; filter(true); };
+        query.addEventListener("input", () => filter());
         search.addEventListener("submit", event => {
             event.preventDefault();
-            if (query.value.trim()) url.searchParams.set("q", query.value.trim());
-            else url.searchParams.delete("q");
-            history.replaceState(null, "", url);
-            filter();
+            filter(true);
         });
         catalog.addEventListener("catalogo-actualizado", actualizarFiltros);
         explorer.hidden = false;

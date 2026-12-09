@@ -1541,3 +1541,34 @@ html:has(.panel-comentarios[open], .visor-infografia[open]) {
 .mascota-revista[data-cargando] {
     min-height: clamp(5.6rem, 14vw, 7.75rem);
 }
+
+.filtros-editoriales {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-block: 0.75rem;
+}
+
+.filtros-editoriales label {
+    display: grid;
+    flex: 1 1 13rem;
+    gap: 0.25rem;
+    min-width: 0;
+}
+
+.filtros-editoriales select {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.45rem;
+    border: 1px solid #64748b;
+    border-radius: 6px;
+    color: #e5e7eb;
+    background: #172235;
+    font: inherit;
+    color-scheme: dark;
+}
+
+.parte-serie {
+    color: #f7cd86;
+    font-size: 0.86rem;
+}

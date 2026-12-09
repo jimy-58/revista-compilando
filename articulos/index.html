@@ -17,9 +17,9 @@
     <meta property="og:description" content="Guías y recursos educativos de ingeniería y tecnología.">
     <meta property="og:url" content="https://revistacompilando.com/articulos/">
     <meta property="og:image" content="https://revistacompilando.com/img/compilando-logo.png">
-    <link rel="stylesheet" href="../css/style.css?v=info-1">
-    <script defer src="../js/site.js?v=temporada-4"></script>
-    <script type="module" src="../js/explorar-articulos.js?v=destacada-1"></script>
+    <link rel="stylesheet" href="../css/style.css?v=catalogo-editorial-2">
+    <script defer src="../js/site.js?v=catalogo-editorial-2"></script>
+    <script type="module" src="../js/explorar-articulos.js?v=catalogo-editorial-2"></script>
 </head>
 <body>
 <header class="site-header">
@@ -43,52 +43,58 @@
     </header>
 
     <section class="explorar-temas" data-explorar-temas aria-labelledby="titulo-temas" hidden>
-        <h2 id="titulo-temas">Explorar por tema</h2>
+        <h2 id="titulo-temas">Explorar por tema, autor o serie</h2>
         <div class="filtros-catalogo" role="group" aria-labelledby="titulo-temas"></div>
+        <div class="filtros-editoriales">
+            <label>Autor <select data-filtro-autor><option value="">Todos los autores</option></select></label>
+            <label>Serie <select data-filtro-serie><option value="">Todas las series</option></select></label>
+        </div>
         <p class="estado-catalogo" role="status"></p>
     </section>
     <section class="tarjetas-articulos" id="listado-articulos" data-catalogo aria-label="Listado de artículos">
-        <article class="tarjeta-articulo">
+        <article class="tarjeta-articulo" data-serie="bombeo-contra-incendios" data-titulo-serie="Bombeo contra incendios" data-parte-serie="2">
             <span class="etiqueta">Protección contra incendios</span>
             <h2><a href="articulo-007.html">Sistemas de bombeo contra incendios: criterios esenciales de diseño, selección y normativa</a></h2>
             <p>Cómo leer la curva de una bomba contra incendios y evaluar la succión, la alimentación eléctrica y las pruebas según NFPA y las NOM aplicables.</p>
-            <p class="article-meta"><span>Ing. Moises Ramírez Castillo</span> · <time datetime="2026-12-07">7 dic 2026</time> · 6 min de lectura</p>
+            <p class="parte-serie">Bombeo contra incendios · Parte 2</p>
+            <p class="article-meta"><span data-autor-catalogo>Ing. Moises Ramírez Castillo</span> · <time datetime="2026-12-07">7 dic 2026</time> · 6 min de lectura</p>
         </article>
-        <article class="tarjeta-articulo">
+        <article class="tarjeta-articulo" data-serie="bombeo-contra-incendios" data-titulo-serie="Bombeo contra incendios" data-parte-serie="1">
             <span class="etiqueta">Protección contra incendios</span>
             <h2><a href="articulo-006.html">Bombas contra incendios: el corazón oculto de la seguridad</a></h2>
             <p>Cómo funcionan las bombas contra incendios, qué equipos integran el cuarto de bombas y qué revisar en las pruebas de mantenimiento.</p>
-            <p class="article-meta"><span>Ing. Moises Ramírez Castillo</span> · <time datetime="2026-12-07">7 dic 2026</time> · 5 min de lectura</p>
+            <p class="parte-serie">Bombeo contra incendios · Parte 1</p>
+            <p class="article-meta"><span data-autor-catalogo>Ing. Moises Ramírez Castillo</span> · <time datetime="2026-12-07">7 dic 2026</time> · 5 min de lectura</p>
         </article>
         <article class="tarjeta-articulo">
             <span class="etiqueta">Comunicaciones</span>
             <h2><a href="articulo-005.html">Servidor SMTP: qué es, cómo funciona y para qué sirve</a></h2>
             <p>El protocolo de envío de correo, sus puertos, diferencias con POP3 e IMAP y prácticas de seguridad.</p>
-            <p class="article-meta"><span>Ing. Jaime Hernández Hernández</span> · <time datetime="2026-08-26">26 ago 2026</time> · 7 min de lectura</p>
+            <p class="article-meta"><span data-autor-catalogo>Ing. Jaime Hernández Hernández</span> · <time datetime="2026-08-26">26 ago 2026</time> · 7 min de lectura</p>
         </article>
         <article class="tarjeta-articulo">
             <span class="etiqueta">Ingeniería de software</span>
             <h2><a href="articulo-004.html">Ciclo de vida del software (SDLC)</a></h2>
             <p>Las etapas del desarrollo de software, desde la planificación hasta la mejora continua.</p>
-            <p class="article-meta"><span>Ing. Jaime Hernández Hernández</span> · <time datetime="2026-08-26">26 ago 2026</time> · 6 min de lectura</p>
+            <p class="article-meta"><span data-autor-catalogo>Ing. Jaime Hernández Hernández</span> · <time datetime="2026-08-26">26 ago 2026</time> · 6 min de lectura</p>
         </article>
         <article class="tarjeta-articulo">
             <span class="etiqueta">Automatización</span>
             <h2><a href="articulo-002.html">Usos de PowerShell para tareas diarias</a></h2>
             <p>Comandos para diagnosticar la batería y el almacenamiento en Windows, usar DiskPart y comprobar licencias de Office.</p>
-            <p class="article-meta"><span>Ing. Jaime Hernández Hernández</span> · <time datetime="2026-01-14">14 ene 2026</time> · 6 min de lectura</p>
+            <p class="article-meta"><span data-autor-catalogo>Ing. Jaime Hernández Hernández</span> · <time datetime="2026-01-14">14 ene 2026</time> · 6 min de lectura</p>
         </article>
         <article class="tarjeta-articulo">
             <span class="etiqueta">Ingeniería de sistemas</span>
             <h2><a href="articulo-001.html">Introducción a la Ingeniería en Sistemas Computacionales</a></h2>
             <p>Una visión general del rol del ingeniero de sistemas, su impacto y sus áreas de aplicación.</p>
-            <p class="article-meta"><span>Ing. Jaime Hernández Hernández</span> · <time datetime="2026-01-02">2 ene 2026</time> · 5 min de lectura</p>
+            <p class="article-meta"><span data-autor-catalogo>Ing. Jaime Hernández Hernández</span> · <time datetime="2026-01-02">2 ene 2026</time> · 5 min de lectura</p>
         </article>
         <article class="tarjeta-articulo">
             <span class="etiqueta">Inteligencia artificial</span>
             <h2><a href="articulo-003.html">Método ACIN: guía para crear prompts optimizados</a></h2>
             <p>Una estructura práctica para mejorar las instrucciones al trabajar con inteligencia artificial.</p>
-            <p class="article-meta"><span>Ing. Jaime Hernández Hernández</span> · <time datetime="2025-11-30">30 nov 2025</time> · 8 min de lectura</p>
+            <p class="article-meta"><span data-autor-catalogo>Ing. Jaime Hernández Hernández</span> · <time datetime="2025-11-30">30 nov 2025</time> · 8 min de lectura</p>
         </article>
     </section>
 </main>
