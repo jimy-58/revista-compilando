@@ -22,7 +22,6 @@ const tarjetasBase = ultimas ? fetch(new URL("../articulos/index.html", import.m
         return [];
     }) : Promise.resolve([]);
 
-const listadoSeries = document.querySelector("[data-series-portada]");
 const guardarSeries = new Map();
 
 async function asignarSeries(tarjetas) {
@@ -53,31 +52,6 @@ async function asignarSeries(tarjetas) {
     }));
 }
 
-function mostrarSeries(tarjetas) {
-    if (!listadoSeries) return;
-    const series = new Map();
-    for (const { dataset } of tarjetas) {
-        if (!dataset.serie) continue;
-        const ficha = series.get(dataset.serie) ?? { titulo: dataset.tituloSerie, cantidad: 0 };
-        ficha.cantidad++;
-        series.set(dataset.serie, ficha);
-    }
-    listadoSeries.replaceChildren(...[...series].sort((a, b) => a[1].titulo.localeCompare(b[1].titulo, "es")).map(([id, ficha]) => {
-        const tarjeta = document.createElement("article");
-        tarjeta.className = "tarjeta-articulo";
-        const titulo = document.createElement("h3");
-        const enlace = document.createElement("a");
-        enlace.href = "/articulos/index.html?serie=" + encodeURIComponent(id);
-        enlace.textContent = ficha.titulo;
-        titulo.append(enlace);
-        const cantidad = document.createElement("p");
-        cantidad.textContent = ficha.cantidad === 1 ? "1 entrega disponible" : ficha.cantidad + " entregas disponibles";
-        tarjeta.append(titulo, cantidad);
-        return tarjeta;
-    }));
-    listadoSeries.closest("section").hidden = !series.size;
-}
-
 const fecha = tarjeta => tarjeta.querySelector("time").dateTime;
 function mostrarUltimas(base, nuevas = []) {
     const orden = [...base, ...nuevas].sort((a, b) => fecha(b).localeCompare(fecha(a)));
@@ -89,8 +63,7 @@ if (ultimas || listado) {
     import("./catalogo-editorial.js?v=catalogo-editorial-2").then(async ({ leerPublicaciones, tarjetaEditorial, portadaEditorial }) => {
         const base = await tarjetasBase;
         await asignarSeries(ultimas ? base : [...listado.children]);
-        if (ultimas) mostrarSeries(base);
-        else listado.dispatchEvent(new Event("catalogo-actualizado"));
+        if (listado) listado.dispatchEvent(new Event("catalogo-actualizado"));
         let anterior;
         let nuevas = [];
         let consultando = false;
@@ -106,7 +79,6 @@ if (ultimas || listado) {
                 await asignarSeries(nuevas);
                 if (ultimas) {
                     mostrarUltimas(base, nuevas);
-                    mostrarSeries([...base, ...nuevas]);
                 }
                 if (listado) {
                     listado.querySelectorAll("[data-ficha-editorial]").forEach(tarjeta => tarjeta.remove());
