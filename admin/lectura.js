@@ -1,3 +1,4 @@
+import { claveAutor } from "../js/autores.js?v=1";
 import { doc, getDocFromServer, getFirestore } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
 import { conectarFirebase, mostrarArticulo } from "./firebase.js";
 
@@ -14,6 +15,14 @@ if (/^[A-Za-z0-9]{20}$/.test(id)) {
         const contenido = resultado.data();
         if (!contenido) throw new Error("No disponible");
         mostrarArticulo(articulo, contenido);
+        const firma = articulo.querySelector("[data-autor]");
+        const enlace = document.createElement("a");
+        const catalogo = new URL("/articulos/index.html", location.origin);
+        catalogo.searchParams.set("autor", claveAutor(contenido.autor));
+        enlace.href = catalogo.href;
+        enlace.rel = "author";
+        enlace.textContent = firma.textContent;
+        firma.replaceChildren(enlace);
         mostrarLecturas(articulo, id);
         mostrarBanner(articulo.querySelector(".banner-publicitario"), id);
         articulo.hidden = false;

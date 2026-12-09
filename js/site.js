@@ -1,4 +1,4 @@
-(() => {
+(async () => {
     const base = new URL('../', document.currentScript.src);
     const header = document.querySelector(".site-header");
     if (header || document.querySelector(".panel-lectura")) {
@@ -107,6 +107,7 @@
     }
 
     if (catalog) {
+        const { claveAutor } = await import(new URL("./autores.js?v=1", document.currentScript.src));
         const search = header.querySelector(".buscador-revista");
         const query = search.elements.q;
         const url = new URL(location.href);
@@ -119,7 +120,6 @@
         let cards = [];
         let selected = url.searchParams.get("tema") ?? "";
         const autorActivo = url.searchParams.get("autor") ?? "";
-        const claveAutor = nombre => normalize(nombre.replace(/^Ing\.\s+/i, "")).trim().replace(/[^a-z0-9]+/g, "-");
 
         if (autorActivo) {
             const enlace = document.createElement("a");
