@@ -116,21 +116,20 @@
         const filters = explorer.querySelector(".filtros-catalogo");
         const status = explorer.querySelector("[role=status]");
 
-        const autor = explorer.querySelector("[data-filtro-autor]");
-        const serie = explorer.querySelector("[data-filtro-serie]");
         let cards = [];
         let selected = url.searchParams.get("tema") ?? "";
-        let autorActivo = url.searchParams.get("autor") ?? "";
-        let serieActiva = url.searchParams.get("serie") ?? "";
+        const autorActivo = url.searchParams.get("autor") ?? "";
+        const serieActiva = url.searchParams.get("serie") ?? "";
         const claveAutor = nombre => normalize(nombre.replace(/^Ing\.\s+/i, "")).trim().replace(/[^a-z0-9]+/g, "-");
 
-        function opciones(select, entradas, actual) {
-            const opciones = new Map(entradas.filter(([id]) => id));
-            select.options.length = 1;
-            for (const [id, etiqueta] of [...opciones].sort((a, b) => a[1].localeCompare(b[1], "es"))) {
-                select.add(new Option(etiqueta, id));
-            }
-            select.value = opciones.has(actual) ? actual : "";
+        if (autorActivo || serieActiva) {
+            const enlace = document.createElement("a");
+            const catalogoCompleto = new URL(url);
+            catalogoCompleto.searchParams.delete("autor");
+            catalogoCompleto.searchParams.delete("serie");
+            enlace.href = catalogoCompleto.href;
+            enlace.textContent = "Ver todos los artículos";
+            status.after(enlace);
         }
 
         function actualizarFiltros() {
@@ -140,15 +139,11 @@
                     card,
                     topic: card.querySelector(".etiqueta").textContent.trim(),
                     autor: nombre ? claveAutor(nombre) : "",
-                    nombre,
                     serie: card.dataset.serie ?? "",
-                    tituloSerie: card.dataset.tituloSerie,
                     parte: Number(card.dataset.parteSerie),
                     text: normalize(card.textContent)
                 };
             });
-            opciones(autor, cards.map(entry => [entry.autor, entry.nombre]), autorActivo);
-            opciones(serie, cards.map(entry => [entry.serie, entry.tituloSerie]), serieActiva);
             const temas = [...new Set(cards.map(entry => entry.topic))].sort((a, b) => a.localeCompare(b, "es"));
             filters.replaceChildren(...["", ...temas].map(topic => {
                 const button = document.createElement("button");
@@ -189,8 +184,6 @@
                 : visible === 1 ? "1 artículo" : `${visible} artículos`;
         }
 
-        autor.onchange = () => { autorActivo = autor.value; filter(true); };
-        serie.onchange = () => { serieActiva = serie.value; filter(true); };
         query.addEventListener("input", () => filter());
         search.addEventListener("submit", event => {
             event.preventDefault();
