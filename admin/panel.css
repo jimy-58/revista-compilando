@@ -169,3 +169,32 @@
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+
+#moderacion-comentarios {
+    padding: 1rem;
+    margin-block-end: 1rem;
+    border: 1px solid #475569;
+    border-radius: 8px;
+}
+
+#moderacion-comentarios summary {
+    cursor: pointer;
+    font-weight: 700;
+}
+
+[data-comentarios-pendientes] {
+    padding: 0;
+    list-style: none;
+}
+
+[data-comentarios-pendientes] li {
+    padding: 0.75rem;
+    border: 1px solid #475569;
+    border-radius: 6px;
+}
+
+.texto-comentario-moderacion {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}

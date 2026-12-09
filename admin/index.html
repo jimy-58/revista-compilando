@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <title>Moderación editorial · Compilando</title>
+    <link rel="icon" href="../img/compilando-icono-192.png">
+    <link rel="stylesheet" href="../css/style.css?v=carga-2">
+    <link rel="stylesheet" href="./panel.css?v=moderacion-produccion-1">
+    <script type="module" src="./moderacion-produccion.js?v=1"></script>
+</head>
+<body>
+<main class="panel-editorial">
+    <header>
+        <a class="logo-text" href="../"><img src="../img/compilando-logo.png" alt="Compilando · JHH" width="980" height="204"></a>
+        <h1>Moderación editorial</h1>
+        <p>Producción · Revista pública</p>
+    </header>
+    <p id="estado" role="status">Comprobando la sesión…</p>
+    <form id="acceso" hidden>
+        <label>Correo editorial <input type="email" name="correo" required autocomplete="username"></label>
+        <label>Contraseña <input type="password" name="clave" required autocomplete="current-password"></label>
+        <button class="boton-articulo" type="submit">Iniciar sesión</button>
+    </form>
+    <button class="boton-articulo" type="button" id="salir" hidden>Cerrar sesión</button>
+    <section id="moderacion-comentarios" aria-labelledby="titulo-moderacion" hidden>
+        <h2 id="titulo-moderacion">Comentarios pendientes</h2>
+        <label>Artículo
+            <select><option value="">Selecciona un artículo</option></select>
+        </label>
+        <p data-estado-bandeja></p>
+        <p role="status"></p>
+        <ul data-comentarios-pendientes></ul>
+    </section>
+</main>
+</body>
+</html>
