@@ -59,7 +59,7 @@
             "revista--digital--jhh-vercel-app.translate.goog": "revista-digital-jhh.vercel.app"
         };
         const dominioOriginal = dominiosTraducidos[pagina.hostname];
-        const idiomas = [["es", "🇲🇽", "Español"], ["en", "🇺🇸", "English"], ["fr", "🇨🇦", "Français"]];
+        const idiomas = [["es", "mx", "Español"], ["en", "us", "English"], ["fr", "ca", "Français"]];
         const solicitado = dominioOriginal && pagina.searchParams.get("_x_tr_tl");
         const [idioma, bandera, nombre] = idiomas.find(([codigo]) => codigo === solicitado) ?? idiomas[0];
         const original = new URL(pagina);
@@ -93,9 +93,9 @@
         selector.className = "selector-idioma";
         selector.translate = false;
         selector.innerHTML = `
-            <summary aria-label="${nombre}"><span aria-hidden="true">${bandera}</span> ${idioma.toUpperCase()}</summary>
+            <summary aria-label="${nombre}"><img src="/img/bandera-${bandera}.png" alt="" width="20" height="14"> ${idioma.toUpperCase()}</summary>
             <ul aria-label="Idiomas">${idiomas.map(([codigo, icono, etiqueta]) =>
-                `<li><a lang="${codigo}"><span aria-hidden="true">${icono}</span> ${etiqueta}</a></li>`).join("")}</ul>`;
+                `<li><a lang="${codigo}"><img src="/img/bandera-${icono}.png" alt="" width="20" height="14"> ${etiqueta}</a></li>`).join("")}</ul>`;
         if (header) anclaIdioma.append(selector);
         else anclaIdioma.after(selector);
         const resumen = selector.querySelector("summary");

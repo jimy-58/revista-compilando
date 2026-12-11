@@ -1618,6 +1618,15 @@ html:has(.panel-comentarios[open], .visor-infografia[open]) {
     text-decoration: none;
 }
 
+.selector-idioma img {
+    flex: none;
+    display: block;
+    width: 20px;
+    height: 14px;
+    object-fit: contain;
+    border-radius: 2px;
+}
+
 .selector-idioma summary {
     background: #101a2b;
     border: 1px solid #64748b;
