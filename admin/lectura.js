@@ -1,3 +1,4 @@
+const prefijo = ["en", "fr"].includes(document.documentElement.lang) ? "/" + document.documentElement.lang : "";
 import { claveAutor } from "../js/autores.js?v=1";
 import { doc, getDocFromServer, getFirestore } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
 import { conectarFirebase, mostrarArticulo } from "./firebase.js";
@@ -17,7 +18,7 @@ if (/^[A-Za-z0-9]{20}$/.test(id)) {
         mostrarArticulo(articulo, contenido);
         const firma = articulo.querySelector("[data-autor]");
         const enlace = document.createElement("a");
-        const catalogo = new URL("/articulos/index.html", location.origin);
+        const catalogo = new URL(prefijo + "/articulos/index.html", location.origin);
         catalogo.searchParams.set("autor", claveAutor(contenido.autor));
         enlace.href = catalogo.href;
         enlace.rel = "author";
@@ -29,8 +30,8 @@ if (/^[A-Za-z0-9]{20}$/.test(id)) {
         estado.hidden = true;
         document.title = contenido.titulo + " | Compilando";
     }).catch(() => {
-        estado.textContent = "El artículo aún no está disponible.";
+        estado.textContent = estado.dataset.noDisponible ?? "El artículo aún no está disponible.";
     });
 } else {
-    estado.textContent = "El artículo aún no está disponible.";
+    estado.textContent = estado.dataset.noDisponible ?? "El artículo aún no está disponible.";
 }

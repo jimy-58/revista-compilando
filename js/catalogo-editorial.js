@@ -1,3 +1,4 @@
+const prefijo = ["en", "fr"].includes(document.documentElement.lang) ? "/" + document.documentElement.lang : "";
 import {
     collection, doc, getDocFromServer, getDocsFromServer, getFirestore, limit, orderBy, query, Timestamp, where
 } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";

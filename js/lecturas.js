@@ -1,3 +1,4 @@
+const prefijo = ["en", "fr"].includes(document.documentElement.lang) ? "/" + document.documentElement.lang : "";
 import { doc, getDocFromServer, getFirestore } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
 import { conectarFirebase } from "../admin/firebase.js";
 import { lecturas } from "../admin/plantilla.js";
@@ -17,7 +18,7 @@ async function fichaEditorial(db, id) {
     try {
         const ficha = (await getDocFromServer(doc(db, "catalogo_editorial", id))).data();
         if (!ficha?.titulo) return null;
-        const url = new URL("admin/lectura.html", base);
+        const url = new URL(prefijo + "/admin/lectura.html", base);
         url.searchParams.set("id", id);
         return { titulo: ficha.titulo, url };
     } catch {
@@ -29,7 +30,7 @@ export async function mostrarLecturas(articulo, id) {
     const db = getFirestore(conectarFirebase("lecturas-compilando"));
     try {
         const snapshot = await getDocFromServer(doc(db, "lecturas_editoriales", id));
-        if (!snapshot.exists()) return;
+        if (!snapshot.exists() || prefijo) return;
         const { destinos } = snapshot.data();
         const seleccion = [...new Set(destinos)].filter(destino => destino !== id);
         const fichas = (await Promise.all(seleccion.map(destino =>

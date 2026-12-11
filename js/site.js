@@ -1,5 +1,8 @@
 (async () => {
     const base = new URL('../', document.currentScript.src);
+    const idioma = ["en", "fr"].includes(document.documentElement.lang) ? document.documentElement.lang : "es";
+    const prefijo = idioma === "es" ? "" : "/" + idioma;
+    const texto = (es, en, fr) => ({ es, en, fr })[idioma];
     const header = document.querySelector(".site-header");
     if (header || document.querySelector(".panel-lectura")) {
         import(new URL("./temporada.js?v=9", document.currentScript.src))
@@ -27,8 +30,8 @@
         search.setAttribute("role", "search");
         search.action = new URL("articulos/index.html", base);
         search.innerHTML = `
-            <input type="search" name="q" aria-label="Buscar artículos" placeholder="Buscar artículos" maxlength="120">
-            <button type="submit">Buscar</button>`;
+            <input type="search" name="q" aria-label="${texto("Buscar artículos", "Search articles", "Rechercher des articles")}" placeholder="${texto("Buscar artículos", "Search articles", "Rechercher des articles")}" maxlength="120">
+            <button type="submit">${texto("Buscar", "Search", "Rechercher")}</button>`;
         menu.before(search);
 
         function setMenuOpen(isOpen) {
@@ -54,47 +57,41 @@
         ?? document.querySelector(".panel-lectura .logo-text");
     if (anclaIdioma) {
         const pagina = new URL(location.href);
-        const dominiosTraducidos = {
-            "revistacompilando-com.translate.goog": "revistacompilando.com",
-            "revista--digital--jhh-vercel-app.translate.goog": "revista-digital-jhh.vercel.app"
-        };
-        const dominioOriginal = dominiosTraducidos[pagina.hostname];
         const idiomas = [["es", "mx", "Español"], ["en", "us", "English"], ["fr", "ca", "Français"]];
-        const solicitado = dominioOriginal && pagina.searchParams.get("_x_tr_tl");
-        const [idioma, bandera, nombre] = idiomas.find(([codigo]) => codigo === solicitado) ?? idiomas[0];
+        const [, bandera, nombre] = idiomas.find(([codigo]) => codigo === idioma);
         const original = new URL(pagina);
-        if (dominioOriginal) original.hostname = dominioOriginal;
-        for (const clave of [...original.searchParams.keys()]) {
-            if (clave.startsWith("_x_tr_")) original.searchParams.delete(clave);
+        original.pathname = original.pathname.replace(/^\/(?:en|fr)(?=\/|$)/, "") || "/";
+        if (!/^\/(?:index\.html|sobre-el-autor\.html|informacion-revista\.html|404\.html|articulos\/(?:index\.html|articulo-00[1-7]\.html)?|admin\/lectura\.html)?$/.test(original.pathname)) {
+            original.pathname = "/404.html";
         }
-
-        const parametroIdioma = "idioma-compilando";
-        const eleccion = original.searchParams.get(parametroIdioma);
-        original.searchParams.delete(parametroIdioma);
-        if (!dominioOriginal) {
-            const valida = idiomas.some(([codigo]) => codigo === eleccion);
-            let preferencia = valida ? eleccion : null;
-            try {
-                if (valida) localStorage.setItem(parametroIdioma, eleccion);
-                else preferencia = localStorage.getItem(parametroIdioma);
-            } catch {
-                // La traducción sigue disponible cuando el navegador bloquea el almacenamiento.
-            }
-            if (preferencia === "en" || preferencia === "fr") {
-                const traduccion = new URL("https://translate.google.com/translate");
-                traduccion.search = new URLSearchParams({ sl: "es", tl: preferencia, u: original.href });
-                location.replace(traduccion.href);
-                return;
-            }
-            if (eleccion !== null) history.replaceState(history.state, "", original);
+        const parametro = "idioma-compilando";
+        const eleccion = original.searchParams.get(parametro);
+        original.searchParams.delete(parametro);
+        const valida = idiomas.some(([codigo]) => codigo === eleccion);
+        let preferencia = valida ? eleccion : idioma;
+        try {
+            if (valida || idioma !== "es") localStorage.setItem(parametro, preferencia);
+            else preferencia = localStorage.getItem(parametro) ?? idioma;
+        } catch {
+            // Las rutas localizadas funcionan aunque se bloquee el almacenamiento.
         }
+        const ruta = codigo => {
+            const destino = new URL(original);
+            if (codigo !== "es") destino.pathname = "/" + codigo + destino.pathname;
+            return destino;
+        };
+        if (idiomas.some(([codigo]) => codigo === preferencia) && preferencia !== idioma) {
+            location.replace(ruta(preferencia).href);
+            return;
+        }
+        if (eleccion !== null) history.replaceState(history.state, "", ruta(idioma));
 
         const selector = document.createElement("details");
         selector.className = "selector-idioma";
         selector.translate = false;
         selector.innerHTML = `
             <summary aria-label="${nombre}"><img src="/img/bandera-${bandera}.png" alt="" width="20" height="14"> ${idioma.toUpperCase()}</summary>
-            <ul aria-label="Idiomas">${idiomas.map(([codigo, icono, etiqueta]) =>
+            <ul aria-label="${texto("Idiomas", "Languages", "Langues")}">${idiomas.map(([codigo, icono, etiqueta]) =>
                 `<li><a lang="${codigo}"><img src="/img/bandera-${icono}.png" alt="" width="20" height="14"> ${etiqueta}</a></li>`).join("")}</ul>`;
         if (header) anclaIdioma.append(selector);
         else anclaIdioma.after(selector);
@@ -109,8 +106,8 @@
                 enlace.href = pagina.href;
                 enlace.onclick = evento => { evento.preventDefault(); cerrar(); };
             } else {
-                const destino = new URL(original);
-                destino.searchParams.set(parametroIdioma, enlace.lang);
+                const destino = ruta(enlace.lang);
+                destino.searchParams.set(parametro, enlace.lang);
                 enlace.href = destino.href;
             }
         }
@@ -123,34 +120,6 @@
             if (selector.open && !selector.contains(evento.target)) selector.open = false;
         });
 
-        if (dominioOriginal && idioma !== "es") {
-            const mantenerIdioma = destino => {
-                destino.hostname = pagina.hostname;
-                destino.searchParams.set("_x_tr_sl", "es");
-                destino.searchParams.set("_x_tr_tl", idioma);
-                destino.searchParams.set("_x_tr_hl", pagina.searchParams.get("_x_tr_hl") ?? idioma);
-            };
-            document.addEventListener("click", evento => {
-                const enlace = evento.target.closest("a[href]");
-                if (!enlace || selector.contains(enlace) || enlace.hasAttribute("download")
-                    || enlace.getAttribute("href").startsWith("#")) return;
-                const destino = new URL(enlace.href);
-                if (destino.origin !== pagina.origin && destino.origin !== original.origin) return;
-                if (destino.pathname.startsWith("/admin/") && destino.pathname !== "/admin/lectura.html") return;
-                mantenerIdioma(destino);
-                enlace.href = destino.href;
-            }, true);
-            const buscador = header?.querySelector(".buscador-revista");
-            if (buscador) {
-                const destino = new URL(buscador.action);
-                mantenerIdioma(destino);
-                for (const [name, value] of destino.searchParams) {
-                    const campo = document.createElement("input");
-                    Object.assign(campo, { type: "hidden", name, value });
-                    buscador.append(campo);
-                }
-            }
-        }
     }
 
     const canonical = document.querySelector('link[rel="canonical"]');
@@ -160,7 +129,7 @@
     if (articleHeader && canonical?.getAttribute("href")?.startsWith("https://")) {
         publicUrl.pathname = new URL(canonical.href).pathname;
     } else if (shareHeader && /^[A-Za-z0-9]{20}$/.test(editorialId)) {
-        publicUrl.pathname = "/admin/lectura.html";
+        publicUrl.pathname = prefijo + "/admin/lectura.html";
         publicUrl.searchParams.set("id", editorialId);
     }
 
@@ -168,7 +137,7 @@
         const actions = document.createElement("div");
         actions.className = "acciones-articulo";
         actions.innerHTML = `
-            <button class="boton-articulo" type="button" data-compartir>Compartir artículo</button>
+            <button class="boton-articulo" type="button" data-compartir>${texto("Compartir artículo", "Share article", "Partager")}</button>
             <input class="enlace-articulo" aria-label="Enlace al artículo" readonly hidden>
             <span class="estado-articulo" role="status"></span>`;
         const field = actions.querySelector("input");
@@ -230,7 +199,7 @@
             catalogoCompleto.searchParams.delete("autor");
             catalogoCompleto.searchParams.delete("serie");
             enlace.href = catalogoCompleto.href;
-            enlace.textContent = "Ver todos los artículos";
+            enlace.textContent = texto("Ver todos los artículos", "View all articles", "Voir tous les articles");
             status.after(enlace);
         }
 
@@ -249,7 +218,7 @@
                 const button = document.createElement("button");
                 button.className = "boton-articulo";
                 button.type = "button";
-                button.textContent = topic || "Todos";
+                button.textContent = topic || texto("Todos", "All", "Tous");
                 button.dataset.tema = topic;
                 button.onclick = () => { selected = topic; filter(true); };
                 return button;
@@ -276,8 +245,8 @@
                 catalog.append(card);
                 if (!card.hidden) visible++;
             }
-            status.textContent = visible === 0 ? "No se encontraron artículos. Ajusta la búsqueda o los filtros."
-                : visible === 1 ? "1 artículo" : `${visible} artículos`;
+            status.textContent = visible === 0 ? texto("No se encontraron artículos. Ajusta la búsqueda o los filtros.", "No articles found. Adjust the search or filters.", "Aucun article trouvé. Modifiez la recherche ou les filtres.")
+                : visible === 1 ? texto("1 artículo", "1 article", "1 article") : `${visible} ${texto("artículos", "articles", "articles")}`;
         }
 
         query.addEventListener("input", () => filter());
@@ -293,13 +262,13 @@
     if (footer) {
         footer.innerHTML = `
             <div class="site-footer-inner">
-                <p><strong>Compilando</strong> · Ingeniería, tecnología y aprendizaje aplicado.</p>
+                <p><strong>Compilando</strong> · ${texto("Ingeniería, tecnología y aprendizaje aplicado.", "Engineering, technology and applied learning.", "Ingénierie, technologie et apprentissage appliqué.")}</p>
                 <nav class="enlaces-pie-revista" aria-label="Información de la revista">
-                    <a href="${base}informacion-revista.html#contacto">Contacto</a>
-                    <a href="${base}informacion-revista.html#privacidad">Aviso de privacidad</a>
-                    <a href="${base}informacion-revista.html#politica-editorial">Política editorial</a>
+                    <a href="${base}informacion-revista.html#contacto">${texto("Contacto", "Contact", "Contact")}</a>
+                    <a href="${base}informacion-revista.html#privacidad">${texto("Aviso de privacidad", "Privacy notice", "Avis de confidentialité")}</a>
+                    <a href="${base}informacion-revista.html#politica-editorial">${texto("Política editorial", "Editorial policy", "Politique éditoriale")}</a>
                 </nav>
-                <p>© 2026 Jaime Hernández Hernández · Revista Compilando · Xalapa · Veracruz · México · Contenido bajo
+                <p>© 2026 Jaime Hernández Hernández · Revista Compilando · Xalapa · Veracruz · México · ${texto("Contenido bajo", "Content licensed under", "Contenu sous licence")}
                     <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">CC BY-NC-SA 4.0</a>.
                 </p>
             </div>`;

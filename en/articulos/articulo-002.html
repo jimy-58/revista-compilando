@@ -1,0 +1,233 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usos de PowerShell para tareas diarias | Compilando</title>
+
+    <!-- ================= META ================= -->
+    <meta name="description" content="Ejemplos para consultar la versión de PowerShell, revisar la batería e identificar discos y memorias USB en Windows.">
+    <link rel="canonical" href="https://revistacompilando.com/en/articulos/articulo-002.html">
+    <link rel="icon" type="image/png" sizes="192x192" href="/img/compilando-icono-192.png">
+    <link rel="apple-touch-icon" href="/img/compilando-icono-192.png">
+    <link rel="manifest" href="/site.webmanifest?v=compilando-1">
+    <meta name="theme-color" content="#0f172a">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Compilando"><meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Usos de PowerShell para tareas diarias | Compilando">
+    <meta property="og:description" content="Consulta tu versión de PowerShell, revisa la batería e identifica discos y memorias USB en Windows.">
+    <meta property="og:url" content="https://revistacompilando.com/en/articulos/articulo-002.html">
+    <meta property="og:image" content="https://revistacompilando.com/articulos/imagenes/portada-powershell.jpg">
+
+    <!-- ================= CSS GLOBAL ================= -->
+    <link rel="stylesheet" href="/css/style.css?v=idiomas-5">
+    <script defer="" src="/js/copiar-comandos.js?v=1"></script>
+    <script defer="" src="/js/site.js?v=idiomas-6"></script>
+
+
+    <noscript><style>.imagen-portada-articulo[data-portada-cargando] { visibility: visible; }</style></noscript>
+</head>
+<body>
+
+<!-- ==================================================
+     MENÚ DE NAVEGACIÓN GLOBAL
+================================================== -->
+<header class="site-header">
+    <nav class="menu" aria-label="Navegación principal">
+        <div class="menu-container">
+            <a class="logo-text" href="/en/index.html"><img src="/img/compilando-logo.png" alt="Compilando · JHH" width="980" height="204"></a>
+            <button hidden="" class="menu-toggle" type="button" aria-label="Abrir menú de navegación" aria-controls="menuLinks" aria-expanded="false">☰</button>
+            <div class="menu-links" id="menuLinks">
+                <a href="/en/index.html">Home</a>
+                <a href="/en/articulos/index.html" aria-current="location">Articles</a>
+                <a href="/en/sobre-el-autor.html">About the magazine</a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<!-- ==================================================
+     CONTENIDO DEL ARTÍCULO
+================================================== -->
+<main class="pagina-con-portada">
+   <article class="articulo-detalle" data-articulo="articulo-002">
+    <header class="cabecera-articulo cabecera-con-portada">
+     <img class="imagen-portada-articulo" src="/articulos/imagenes/portada-powershell.jpg" width="2172" height="724" alt="Windows PowerShell window with command prompt" fetchpriority="high">
+     <div class="texto-portada-articulo portada-powershell">
+      <span class="etiqueta">Automation</span>
+      <h1>PowerShell uses for everyday tasks</h1>
+      <h2 class="bajada-articulo">Diagnose battery and storage problems in Windows and check Office licenses.</h2>
+      <div class="meta-publicacion">
+       <a href="/en/articulos/index.html?autor=jaime-hernandez-hernandez" rel="author">Ing. Jaime Hernández Hernández</a> <span><time datetime="2026-01-14">January 14, 2026</time></span> <span>6 min read</span>
+      </div>
+     </div>
+    </header>
+    <p>You connect a USB drive and File Explorer doesn't show it. Does Windows detect the drive? Does the volume have a drive letter? You can check this with PowerShell before deciding what to do. The same console can be used to generate a battery report and check the status of an Office license.</p>
+    <nav class="indice-articulo indice-guia" aria-labelledby="titulo-indice">
+     <p id="titulo-indice">In this article</p>
+     <ol>
+      <li><a href="/en/articulos/articulo-002.html#que-es-powershell">What is PowerShell?</a></li>
+      <li><a href="/en/articulos/articulo-002.html#informacion-del-sistema">Check the version</a></li>
+      <li><a href="/en/articulos/articulo-002.html#estado-de-la-bateria">Check the battery</a></li>
+      <li><a href="/en/articulos/articulo-002.html#discos-y-volumenes">Identify disks and volumes</a></li>
+      <li><a href="/en/articulos/articulo-002.html#tabla-comandos">Command table</a></li>
+      <li><a href="/en/articulos/articulo-002.html#diskpart">Formatting a USB drive</a></li>
+      <li><a href="/en/articulos/articulo-002.html#activacion-office">Check Office licenses</a></li>
+      <li><a href="/en/articulos/articulo-002.html#buenas-practicas-powershell">Good practices</a></li>
+      <li><a href="/en/articulos/articulo-002.html#conclusion-powershell">Conclusion and discussion</a></li>
+     </ol>
+    </nav>
+    <h2 id="que-es-powershell">What is PowerShell and what is it used for?</h2>
+    <p><strong>PowerShell</strong> combines a console and a Microsoft automation language. Commands like <code>Get-Disk</code>`get` return objects with properties that you can select, filter, or display in a table. The examples in this guide focus on Windows.</p>
+    <h2>Commands for daily diagnosis</h2>
+    <h3 id="informacion-del-sistema">View system information</h3>
+    <p>Run this command in the PowerShell window you want to identify.</p>
+    <div class="controles-comando"><button type="button" class="boton-articulo">Copy commands</button><span role="status"></span></div><pre class="ejemplo-powershell"><code>$PSVersionTable.PSVersion</code></pre>
+    <p>In our screenshot, <strong>Major</strong> shows <strong>5</strong> and <strong>Minor</strong> shows <strong>1.</strong> The session is from Windows PowerShell 5.1. The <strong>Build</strong> and <strong>Revision</strong> columns show 26100 and 9818, respectively. The result identifies the PowerShell version of that session.</p>
+    <h3 id="estado-de-la-bateria">Check the battery status</h3>
+    <p>On a laptop, run the command from PowerShell as administrator. The HTML report will be saved in your Windows profile folder.</p>
+    <div class="controles-comando"><button type="button" class="boton-articulo">Copy commands</button><span role="status"></span></div><pre class="ejemplo-powershell"><code>powercfg /batteryreport /output "$HOME/battery-report.html"</code></pre>
+    <p>Open the file and look for <strong>Design Capacity</strong> , <strong>Full Charge Capacity</strong> , and <strong>Cycle Count</strong> (if the device reports them). If the design capacity is 50,000 mWh and the full charge capacity is 35,000 mWh, the battery retains approximately 70% of its design capacity. This percentage indicates wear and tear and, by itself, does not determine the cause of a starting failure.</p>
+    <h3 id="discos-y-volumenes">Identifying disks and volumes in Windows</h3>
+    <p>If you connect a USB drive and Explorer doesn't show it, open PowerShell as administrator and first check what Windows detects.</p>
+    <div class="controles-comando"><button type="button" class="boton-articulo">Copy commands</button><span role="status"></span></div><pre class="ejemplo-powershell"><code>Get-Disk |
+    Format-Table Number, FriendlyName, BusType, HealthStatus, Size
+
+Get-Volume |
+    Format-Table DriveLetter, FileSystemLabel, FileSystem, HealthStatus, Size</code></pre>
+    <p><code>Get-Disk</code>It shows the disks and their connection type. <code>Get-Volume</code>It shows the volumes, their drive letters, and their file systems. If the disk appears but the volume doesn't have a drive letter, that may explain why it's not visible in Explorer. If Windows marks it as important <code>RAW</code>and it contains important data, it avoids formatting it and prioritizes data recovery.</p>
+    <h2 id="tabla-comandos">Table of commands and use cases</h2>
+    <table class="tabla-carrera tabla-powershell">
+     <thead>
+      <tr>
+       <th scope="col">Command</th>
+       <th scope="col">What does it show or do?</th>
+       <th scope="col">Console</th>
+      </tr>
+     </thead>
+     <tbody>
+      <tr>
+       <th scope="row"><code>$PSVersionTable<wbr>.PSVersion</code></th>
+       <td>PowerShell session version.</td>
+       <td>Standard</td>
+      </tr>
+      <tr>
+       <th scope="row"><code>powercfg<wbr> /batteryreport</code></th>
+       <td>Battery capacity and usage report.</td>
+       <td>Administrator</td>
+      </tr>
+      <tr>
+       <th scope="row"><code>Get-Disk</code></th>
+       <td>Disks, connection type, status and size.</td>
+       <td>Administrator</td>
+      </tr>
+      <tr>
+       <th scope="row"><code>Get-Volume</code></th>
+       <td>Letras, etiquetas y sistemas de archivos.</td>
+       <td>Administrador</td>
+      </tr>
+      <tr>
+       <th scope="row"><code>diskpart</code></th>
+       <td>Abre el intérprete de administración de discos.</td>
+       <td>Administrador</td>
+      </tr>
+      <tr>
+       <th scope="row"><code>cscript.exe<wbr> $ospp<wbr> /dstatus</code></th>
+       <td>Estado de las licencias por volumen de Office.</td>
+       <td>Administrador</td>
+      </tr>
+     </tbody>
+    </table>
+    <h2 id="diskpart">Inspeccionar y formatear una memoria USB con DiskPart</h2>
+    <p>Desde PowerShell como administrador, ejecuta:</p>
+    <div class="controles-comando"><button type="button" class="boton-articulo">Copiar comandos</button><span role="status"></span></div><pre class="ejemplo-powershell"><code>diskpart</code></pre>
+    <p>Luego escribe estos comandos en el indicador <code>DISKPART&gt;</code>.</p>
+    <div class="controles-comando"><button type="button" class="boton-articulo">Copiar comandos</button><span role="status"></span></div><pre class="ejemplo-powershell"><code>list disk
+list volume
+exit</code></pre>
+    <h3>Confirma qué disco vas a borrar</h3>
+    <ol>
+     <li>Respalda los archivos de la memoria. En PowerShell, usa <code>Get-Disk</code> para anotar su número, modelo, tipo de conexión y capacidad. La capacidad por sí sola puede coincidir con la de otro disco.</li>
+     <li>Si hay dos unidades parecidas, expulsa la memoria de forma segura y compara la lista antes y después de conectarla. Usa el número que aparezca en la lista actual.</li>
+     <li>Abre <code>diskpart</code> de nuevo. Escribe los comandos siguientes uno por uno y sustituye <code>N</code> por el número que identificaste.</li>
+    </ol>
+    <div class="controles-comando"><button type="button" class="boton-articulo">Copiar comandos</button><span role="status"></span></div><pre class="ejemplo-powershell"><code>list disk
+select disk N
+detail disk</code></pre>
+    <p><strong>Detente aquí antes de borrar.</strong> Comprueba que el modelo, el tipo de conexión y, si aparecen, las letras y etiquetas de los volúmenes coincidan con la memoria. Si el disco contiene <code>C:</code>, figura como disco de arranque o algún dato no coincide, escribe <code>exit</code> y vuelve a identificar la unidad. El mensaje de selección solo confirma qué número quedó seleccionado.</p>
+    <h3>Crea y formatea la partición</h3>
+    <p>Con la USB confirmada y respaldada, ejecuta estas líneas una por una. <strong><code>clean</code> elimina la estructura de particiones del disco seleccionado y deja inaccesibles sus archivos.</strong> Si un comando falla, detente antes de introducir el siguiente.</p>
+    <div class="controles-comando"><button type="button" class="boton-articulo">Copiar comandos</button><span role="status"></span></div><pre class="ejemplo-powershell"><code>clean</code></pre>
+    <div class="controles-comando"><button type="button" class="boton-articulo">Copiar comandos</button><span role="status"></span></div><pre class="ejemplo-powershell"><code>create partition primary</code></pre>
+    <div class="controles-comando"><button type="button" class="boton-articulo">Copiar comandos</button><span role="status"></span></div><pre class="ejemplo-powershell"><code>select partition 1</code></pre>
+    <p>Ejecuta <strong>solo uno</strong> de estos comandos de formato, según dónde usarás la memoria.</p>
+    <p><strong>exFAT</strong> para intercambiar archivos grandes entre Windows y macOS.</p>
+    <div class="controles-comando"><button type="button" class="boton-articulo">Copiar comandos</button><span role="status"></span></div><pre class="ejemplo-powershell"><code>format fs=exfat quick</code></pre>
+    <p><strong>NTFS</strong> para usarla principalmente en Windows.</p>
+    <div class="controles-comando"><button type="button" class="boton-articulo">Copiar comandos</button><span role="status"></span></div><pre class="ejemplo-powershell"><code>format fs=ntfs quick</code></pre>
+    <p><strong>FAT32</strong> si el equipo lo requiere y Windows lo admite para ese tamaño de partición. FAT32 no admite archivos individuales de 4 GB o más.</p>
+    <div class="controles-comando"><button type="button" class="boton-articulo">Copiar comandos</button><span role="status"></span></div><pre class="ejemplo-powershell"><code>format fs=fat32 quick</code></pre>
+    <p>Cuando termine el formato, asigna una letra y sal. Abre el Explorador para comprobar que la nueva unidad aparece con el espacio esperado.</p>
+    <div class="controles-comando"><button type="button" class="boton-articulo">Copiar comandos</button><span role="status"></span></div><pre class="ejemplo-powershell"><code>assign
+exit</code></pre>
+    <h2 id="activacion-office">Activar Office y comprobar su licencia desde PowerShell</h2>
+    <h3>Microsoft 365 u Office asociado a una cuenta</h3>
+    <ol>
+     <li>Si compraste una clave comercial nueva, canjéala en el portal oficial de Microsoft con la cuenta donde quieres registrar el producto. Si ya la canjeaste, usa esa misma cuenta.</li>
+     <li>Instala la edición que corresponde a tu licencia si aún no está instalada. En un equipo de trabajo o escuela, usa la cuenta a la que tu organización asignó la licencia.</li>
+     <li>Abre Word o Excel e inicia sesión con esa cuenta. Si no aparece la solicitud, ve a <strong>Archivo &gt; Cuenta &gt; Iniciar sesión</strong>. Completa el asistente si aparece.</li>
+     <li>Vuelve a <strong>Archivo &gt; Cuenta</strong> y revisa el estado en <strong>Información del producto</strong>. Si aparece como producto sin licencia, confirma la cuenta y la edición instalada.</li>
+    </ol>
+    <h3>Office LTSC u otra edición con licencia por volumen</h3>
+    <ol>
+     <li>Confirm with IT the installed edition and authorized method. If they are using KMS, connect to the corporate network or VPN specified by IT. If they are using a MAK key, follow the optional key installation step.</li>
+     <li>Open PowerShell as administrator. Locate <code>OSPP.VBS</code>your Office installation. If Office is 32-bit on a 64-bit Windows system, check the relevant folder <code>Program Files (x86)</code>. Some installations omit this folder <code>root</code>.</li>
+     <li>Save the actual path <code>$ospp</code>, verify that the file exists, and check the initial state.</li>
+    </ol>
+    <div class="controles-comando"><button type="button" class="boton-articulo">Copy commands</button><span role="status"></span></div><pre class="ejemplo-powershell"><code>$ospp = 'C:\Program Files\Microsoft Office\root\Office16\OSPP.VBS'
+Test-Path -LiteralPath $ospp -PathType Leaf
+cscript.exe //nologo $ospp /dstatus</code></pre>
+    <p>The assignment saves the path to a PowerShell variable. <code>Test-Path</code>It returns true <code>True</code>if the path points to a file. If it returns true <code>False</code>, it corrects the path before continuing. <code>cscript.exe</code>It runs the Microsoft script in the console, <code>//nologo</code>hides the interpreter header, and <code>/dstatus</code>displays the status of the installed keys.</p>
+    <p>If TI instructed you to install a MAK key, run the following line only after replacing the placeholder with the authorized key. <code>/inpkey</code>Installing that key will allow you to replace an existing one.</p>
+    <div class="controles-comando"><button type="button" class="boton-articulo">Copy commands</button><span role="status"></span></div><pre class="ejemplo-powershell"><code>cscript.exe //nologo $ospp /inpkey:XXXXX-XXXXX-XXXXX-XXXXX-XXXXX</code></pre>
+    <p>Activate the installed keys with [command <code>/act</code>]. Check the status again with [command] <code>/dstatus</code>and look <code>LICENSED</code>in the entry for the corresponding edition. If an error appears, note its code and share it with TI.</p>
+    <div class="controles-comando"><button type="button" class="boton-articulo">Copy commands</button><span role="status"></span></div><pre class="ejemplo-powershell"><code>cscript.exe //nologo $ospp /act
+cscript.exe //nologo $ospp /dstatus</code></pre>
+    <h2 id="buenas-practicas-powershell">Good implementation practices</h2>
+    <ul>
+     <li>Use a standard session for queries that work without elevation. Open PowerShell as administrator when the task requires it.</li>
+     <li>Verify paths <code>Test-Path</code>before running scripts and replace the example placeholders with your computer's values.</li>
+     <li>Back up your data and verify the disk before modifying partitions. Keep your Office keys through your organization's authorized channels.</li>
+    </ul>
+    <h2 id="conclusion-powershell">Conclusion and discussion</h2>
+    <p>Start by checking the device's status. With that information, you can decide if you need to change a setting, back up data, or request support.</p>
+    <p><strong>Let's talk.</strong> What command do you use to diagnose a common Windows problem, and what information do you look for in its output? Share your example in the "Comments" section at the top.</p>
+    <!-- ==================================================
+         NAVEGACIÓN DEL ARTÍCULO
+    ================================================== -->
+    <aside class="banner-publicitario" aria-label="Advertising" data-banner="articulo-002">
+     <span class="banner-publicitario-etiqueta">Advertising</span>
+     <div data-banner-contenido="">
+      <strong>Advertising space</strong>
+     </div>
+    </aside>
+    <section class="lecturas-relacionadas" aria-labelledby="titulo-relacionadas">
+     <h2 id="titulo-relacionadas">Related readings</h2>
+     <ul>
+      <li><a href="/en/articulos/articulo-004.html">Software life cycle (SDLC)</a></li>
+      <li><a href="/en/articulos/articulo-003.html">ACIN method for creating better prompts</a></li>
+     </ul>
+    </section>
+    <nav class="navegacion-articulos" aria-label="Navegación entre artículos">
+     <a href="/en/articulos/articulo-001.html">Previous: Systems Engineering</a> <a href="/en/articulos/articulo-003.html">Next: ACIN Method</a>
+    </nav>
+   </article>
+  </main>
+
+<!-- ==================================================
+     SCRIPT MENÚ RESPONSIVE
+================================================== -->
+<footer class="site-footer" data-site-footer=""></footer>
+<script type="module" src="/js/participacion.js?v=2"></script>
+<script type="module" src="/js/banners.js"></script>
+
+
+</body></html>

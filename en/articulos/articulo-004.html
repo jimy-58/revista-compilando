@@ -1,0 +1,331 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Software Development Life Cycle (SDLC) | Compilando</title>
+    <meta name="description" content="Conoce las siete etapas del ciclo de vida del software (SDLC), sus principales entregables, ejemplos y beneficios.">
+    <link rel="canonical" href="https://revistacompilando.com/en/articulos/articulo-004.html">
+    <link rel="icon" type="image/png" sizes="192x192" href="/img/compilando-icono-192.png">
+    <link rel="apple-touch-icon" href="/img/compilando-icono-192.png">
+    <link rel="manifest" href="/site.webmanifest?v=compilando-1">
+    <meta name="theme-color" content="#0f172a">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Compilando">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Software Development Life Cycle (SDLC) | Compilando">
+    <meta property="og:description" content="Las siete etapas necesarias para planificar, desarrollar, probar, implementar y mejorar software.">
+    <meta property="og:url" content="https://revistacompilando.com/en/articulos/articulo-004.html">
+    <meta property="og:image" content="https://revistacompilando.com/articulos/imagenes/portada-flujo-sdlc.jpg">
+    <meta property="og:image:alt" content="Profesional frente a sus monitores y las siete etapas del ciclo de vida del software">
+    <link rel="stylesheet" href="/css/style.css?v=idiomas-5">
+    <script defer="" src="/js/site.js?v=idiomas-6"></script>
+
+
+    <noscript><style>.imagen-portada-articulo[data-portada-cargando] { visibility: visible; }</style></noscript>
+</head>
+<body>
+<header class="site-header">
+    <nav class="menu" aria-label="Navegación principal">
+        <div class="menu-container">
+            <a class="logo-text" href="/en/index.html"><img src="/img/compilando-logo.png" alt="Compilando · JHH" width="980" height="204"></a>
+            <button hidden="" class="menu-toggle" type="button" aria-label="Abrir menú de navegación" aria-controls="menuLinks" aria-expanded="false">☰</button>
+            <div class="menu-links" id="menuLinks">
+                <a href="/en/index.html">Home</a>
+                <a href="/en/articulos/index.html" aria-current="location">Articles</a>
+                <a href="/en/sobre-el-autor.html">About the magazine</a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="pagina-con-portada">
+   <article class="articulo-detalle articulo-editorial" data-articulo="articulo-004">
+    <header class="cabecera-articulo cabecera-con-portada portada-flujo-sdlc">
+     <img class="imagen-portada-articulo" src="/articulos/imagenes/portada-flujo-sdlc.jpg" width="2172" height="724" alt="Software development workflow with seven stages on a workstation" fetchpriority="high">
+     <div class="texto-portada-articulo">
+      <span class="etiqueta">Software engineering</span>
+      <h1>Software life cycle (SDLC)</h1>
+      <h2 class="bajada-articulo">An orderly framework to transform a need into useful, reliable software that is ready to evolve.</h2>
+      <div class="meta-publicacion">
+       <a href="/en/articulos/index.html?autor=jaime-hernandez-hernandez" rel="author">Ing. Jaime Hernández Hernández</a> <span><time datetime="2026-08-26">August 26, 2026</time></span> <span>6 min read</span>
+      </div>
+     </div>
+    </header>
+    <p class="lead-editorial-sdlc">A team delivers an inventory application on time, but the warehouse records returns that the system never accounted for. An ambiguous requirement can go unnoticed if no one tests it with users. The SDLC helps detect these problems before launch and plan what to do afterward.</p>
+    <div class="distribucion-articulo">
+     <aside class="indice-articulo" aria-label="Article content">
+      <p>In this article</p>
+      <ol>
+       <li><a href="/en/articulos/articulo-004.html#que-es-sdlc">What is SDLC</a></li>
+       <li><a href="/en/articulos/articulo-004.html#planificacion">Planning and analysis</a></li>
+       <li><a href="/en/articulos/articulo-004.html#diseno">Design</a></li>
+       <li><a href="/en/articulos/articulo-004.html#desarrollo">Development</a></li>
+       <li><a href="/en/articulos/articulo-004.html#pruebas">Evidence</a></li>
+       <li><a href="/en/articulos/articulo-004.html#implementacion">Implementation</a></li>
+       <li><a href="/en/articulos/articulo-004.html#mantenimiento">Maintenance</a></li>
+       <li><a href="/en/articulos/articulo-004.html#evaluacion">Continuous improvement</a></li>
+       <li><a href="/en/articulos/articulo-004.html#titulo-infografia-sdlc">SDLC Infographic</a></li>
+       <li><a href="/en/articulos/articulo-004.html#entregables-sdlc">Phases and deliverables</a></li>
+       <li><a href="/en/articulos/articulo-004.html#beneficios-sdlc">Benefits</a></li>
+       <li><a href="/en/articulos/articulo-004.html#metodologias-sdlc">Waterfall, Agile, Scrum and DevOps</a></li>
+       <li><a href="/en/articulos/articulo-004.html#practica-sdlc">Practical example with Git</a></li>
+       <li><a href="/en/articulos/articulo-004.html#conclusion-sdlc">Conclusion and discussion</a></li>
+      </ol>
+     </aside>
+     <div class="contenido-articulo">
+      <section class="introduccion-articulo">
+       <h2 id="que-es-sdlc">What is SDLC and what is it used for?</h2>
+       <p>The <strong>software development life cycle</strong> , known as <strong>SDLC</strong> , is a structured process that organizes the work necessary to design, develop, test, implement, and maintain a quality system.</p>
+       <p>Its purpose is to reduce risks, improve planning, and ensure that the final product meets the users' actual needs. Although it is represented in stages, it is not always a linear process: the team can return to a previous phase and repeat the cycle to improve each version.</p>
+      </section>
+      <h2>The seven stages of the life cycle</h2>
+      <div class="linea-tiempo-sdlc">
+       <section class="fase-sdlc" id="planificacion">
+        <div class="numero-fase" aria-hidden="true">01</div>
+        <div>
+         <span class="fase-label">Grasp</span>
+         <h3>Planning and analysis</h3>
+         <p>This stage involves identifying the needs of the business and its users. The technical, economic, and operational feasibility of the project is also studied. The main deliverables are the requirements document, the scope definition, and the feasibility analysis.</p>
+         <div class="ejemplos-fase">
+          <strong>Examples</strong>
+          <ul>
+           <li>Interviews with users.</li>
+           <li>Market research.</li>
+           <li>Definition of objectives and scope.</li>
+          </ul>
+         </div>
+        </div>
+       </section>
+       <section class="fase-sdlc" id="diseno">
+        <div class="numero-fase" aria-hidden="true">02</div>
+        <div>
+         <span class="fase-label">Define</span>
+         <h3>Design</h3>
+         <p>The requirements are transformed into a technical proposal. The architecture, database, interfaces, and system components are defined. Diagrams, data models, and prototypes help communicate how the solution will work before programming begins.</p>
+         <div class="ejemplos-fase">
+          <strong>Examples</strong>
+          <ul>
+           <li>Use case diagrams.</li>
+           <li>Screen design.</li>
+           <li>Data model creation.</li>
+          </ul>
+         </div>
+        </div>
+       </section>
+       <section class="fase-sdlc" id="desarrollo">
+        <div class="numero-fase" aria-hidden="true">03</div>
+        <div>
+         <span class="fase-label">Build</span>
+         <h3>Development or coding</h3>
+         <p>The team writes the code according to the established design, builds the modules, and integrates the functionalities. The source code, system components, and technical documentation are their main deliverables.</p>
+         <div class="ejemplos-fase">
+          <strong>Examples</strong>
+          <ul>
+           <li>Module programming.</li>
+           <li>Library integration.</li>
+           <li>Use of version control.</li>
+          </ul>
+         </div>
+        </div>
+       </section>
+       <section class="fase-sdlc" id="pruebas">
+        <div class="numero-fase" aria-hidden="true">04</div>
+        <div>
+         <span class="fase-label">Verify</span>
+         <h3>Evidence</h3>
+         <p>The software is verified to meet requirements and function correctly. Unit, integration, system, and acceptance tests allow for the detection of defects before the product is released to users.</p>
+         <div class="ejemplos-fase">
+          <strong>Examples</strong>
+          <ul>
+           <li>Unit tests.</li>
+           <li>Integration tests.</li>
+           <li>System testing and acceptance.</li>
+          </ul>
+         </div>
+        </div>
+       </section>
+       <section class="fase-sdlc" id="implementacion">
+        <div class="numero-fase" aria-hidden="true">05</div>
+        <div>
+         <span class="fase-label">Deliver</span>
+         <h3>Implementation or deployment</h3>
+         <p>La solución se instala y se pone en operación en su entorno real. Esta fase puede incluir migración de datos, configuración de servidores, capacitación y elaboración de manuales para facilitar la adopción del sistema.</p>
+         <div class="ejemplos-fase">
+          <strong>Ejemplos</strong>
+          <ul>
+           <li>Instalación en servidores.</li>
+           <li>Migración de datos.</li>
+           <li>Capacitación a usuarios.</li>
+          </ul>
+         </div>
+        </div>
+       </section>
+       <section class="fase-sdlc" id="mantenimiento">
+        <div class="numero-fase" aria-hidden="true">06</div>
+        <div>
+         <span class="fase-label">Sostener</span>
+         <h3>Operación y mantenimiento</h3>
+         <p>Una vez en producción, el sistema se supervisa para corregir errores, aplicar actualizaciones, optimizar el rendimiento y brindar soporte a los usuarios. El mantenimiento permite conservar su utilidad y seguridad a lo largo del tiempo.</p>
+         <div class="ejemplos-fase">
+          <strong>Ejemplos</strong>
+          <ul>
+           <li>Corrección de fallos.</li>
+           <li>Incorporación de funcionalidades.</li>
+           <li>Optimización del sistema.</li>
+          </ul>
+         </div>
+        </div>
+       </section>
+       <section class="fase-sdlc" id="evaluacion">
+        <div class="numero-fase" aria-hidden="true">07</div>
+        <div>
+         <span class="fase-label">Evolucionar</span>
+         <h3>Evaluación y mejora continua</h3>
+         <p>Se analiza el desempeño del software y se recopila retroalimentación. Las métricas, encuestas y lecciones aprendidas ayudan a definir mejoras y nuevas versiones, con lo que inicia nuevamente el ciclo.</p>
+         <div class="ejemplos-fase">
+          <strong>Ejemplos</strong>
+          <ul>
+           <li>Análisis de métricas.</li>
+           <li>Encuestas de satisfacción.</li>
+           <li>Registro de lecciones aprendidas.</li>
+          </ul>
+         </div>
+        </div>
+       </section>
+      </div>
+      <section class="recurso-infografia" aria-labelledby="titulo-infografia-sdlc">
+       <h2 id="titulo-infografia-sdlc">Infografía del ciclo de vida del software</h2>
+       <p>Repasa las siete etapas, sus entregables y ejemplos en una sola vista.</p>
+       <a class="vista-infografia" href="/articulos/imagenes/ciclo-de-vida-del-software.png" data-abrir-infografia="" aria-label="View full-size software lifecycle infographic" aria-haspopup="dialog"> <img src="/articulos/imagenes/ciclo-de-vida-del-software.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt="The seven stages of the SDLC, with activities, deliverables, and examples for each one."> </a>
+
+      </section>
+      <section class="bloque-editorial bloque-entregables">
+       <h2 id="entregables-sdlc">Fases, objetivos y entregables</h2>
+       <table class="tabla-carrera tabla-sdlc">
+        <thead>
+         <tr>
+          <th scope="col">Fase</th>
+          <th scope="col">Objetivo</th>
+          <th scope="col">Entregables</th>
+         </tr>
+        </thead>
+        <tbody>
+         <tr>
+          <th scope="row">Planificación</th>
+          <td>Evaluar viabilidad y definir alcance.</td>
+          <td>Requisitos y análisis de viabilidad.</td>
+         </tr>
+         <tr>
+          <th scope="row">Diseño</th>
+          <td>Definir cómo funcionará la solución.</td>
+          <td>Arquitectura, modelos de datos y prototipos.</td>
+         </tr>
+         <tr>
+          <th scope="row">Desarrollo</th>
+          <td>Implementar e integrar componentes.</td>
+          <td>Código fuente y documentación técnica.</td>
+         </tr>
+         <tr>
+          <th scope="row">Pruebas</th>
+          <td>Detectar defectos y verificar requisitos.</td>
+          <td>Casos de prueba, incidencias y resultados de aceptación.</td>
+         </tr>
+         <tr>
+          <th scope="row">Despliegue</th>
+          <td>Poner el sistema en operación.</td>
+          <td>Versión desplegada, plan de migración y manuales.</td>
+         </tr>
+         <tr>
+          <th scope="row">Mantenimiento</th>
+          <td>Sostener la estabilidad y la seguridad.</td>
+          <td>Parches, actualizaciones y registros de soporte.</td>
+         </tr>
+         <tr>
+          <th scope="row">Mejora</th>
+          <td>Priorizar cambios con datos de uso.</td>
+          <td>Métricas y plan de la siguiente versión.</td>
+         </tr>
+        </tbody>
+       </table>
+      </section>
+      <section class="bloque-editorial">
+       <span class="etiqueta">Resultados</span>
+       <h2 id="beneficios-sdlc">Beneficios de aplicar el SDLC</h2>
+       <ul class="lista-beneficios">
+        <li>Reduce riesgos, errores y retrabajos.</li>
+        <li>Mejora la calidad y la trazabilidad del software.</li>
+        <li>Facilita la planificación y el control del proyecto.</li>
+        <li>Fortalece la comunicación entre el equipo y los usuarios.</li>
+        <li>Permite organizar el mantenimiento y la evolución del producto.</li>
+       </ul>
+      </section>
+      <section class="bloque-editorial bloque-destacado">
+       <span class="etiqueta">Perspectiva</span>
+       <h2 id="metodologias-sdlc">Cascada, Ágil, Scrum y DevOps</h2>
+       <p>El SDLC reúne las actividades que sostienen un producto. El equipo decide en qué orden y con qué frecuencia las realiza.</p>
+       <ul>
+        <li><strong>Cascada.</strong> Organiza el trabajo en fases predominantemente secuenciales, con entregables y revisiones entre fases.</li>
+        <li><strong>Ágil y Scrum.</strong> El enfoque ágil favorece la entrega incremental. Scrum es un marco que organiza el trabajo en ciclos llamados <em>sprints</em>.</li>
+        <li><strong>DevOps.</strong> Acerca desarrollo y operaciones mediante prácticas como la integración continua, el despliegue automatizado y el monitoreo en producción.</li>
+       </ul>
+      </section>
+      <section class="bloque-editorial">
+       <h2 id="practica-sdlc">Ejemplo práctico con Git</h2>
+       <p>Before submitting a change for review, open a terminal in the repository folder. <code>git status --short</code>Summarize the modified or new files. <code>git diff --check HEAD</code>Review the changes against the last commit and note any issues such as trailing spaces or conflict markers.</p>
+       <div class="controles-comando"><button type="button" class="boton-articulo">Copy commands</button><span role="status"></span></div><pre class="ejemplo-powershell"><code>git status --short
+git diff --check HEAD</code></pre>
+       <p>Also, verify the requirement. Ask a user to register a return and check that the stock levels are correct. Before deploying, prepare a way to revert to the previous version and test what would happen to the data created after the change.</p>
+      </section>
+      <section class="bloque-editorial">
+       <h2 id="conclusion-sdlc">Conclusion and discussion</h2>
+       <p>The SDLC links a need with what is designed, what is tested, and what is learned in production. Each cycle provides information to decide what should be improved in the next version.</p>
+       <p><strong>Let's talk:</strong> How does your team organize these phases, and when do you gather user feedback? Tell us using the "Comments" button at the top.</p>
+      </section>
+     </div>
+    </div>
+    <aside class="banner-publicitario" aria-label="Advertising" data-banner="articulo-004">
+     <span class="banner-publicitario-etiqueta">Advertising</span>
+     <div data-banner-contenido="">
+      <strong>Advertising space</strong>
+     </div>
+    </aside>
+    <section class="lecturas-relacionadas" aria-labelledby="titulo-relacionadas">
+     <h2 id="titulo-relacionadas">Related readings</h2>
+     <ul>
+      <li><a href="/en/articulos/articulo-005.html">SMTP Server: What it is, how it works, and what it's used for</a></li>
+      <li><a href="/en/articulos/articulo-003.html">ACIN method for creating better prompts</a></li>
+     </ul>
+    </section>
+    <nav class="navegacion-articulos" aria-label="Navigation between articles">
+     <a href="/en/articulos/articulo-003.html">Previous: ACIN Method</a> <a href="/en/articulos/articulo-005.html">Next: SMTP Server</a>
+    </nav>
+    <div class="enlace-catalogo">
+     <a href="/en/articulos/index.html" class="boton-catalogo">View all articles</a>
+    </div>
+   </article>
+  </main>
+
+<footer class="site-footer" data-site-footer=""></footer>
+<dialog class="visor-infografia" aria-labelledby="titulo-visor-sdlc">
+    <div class="controles-infografia">
+        <h2 id="titulo-visor-sdlc">Infografía del ciclo de vida del software</h2>
+        <div class="zoom-infografia" role="group" aria-label="Zoom de la infografía">
+            <button type="button" class="boton-articulo" data-zoom-menos="" aria-label="Reducir zoom">−</button>
+            <button type="button" class="boton-articulo" data-zoom-mas="" aria-label="Aumentar zoom">+</button>
+            <button type="button" class="boton-articulo" data-zoom-ajustar="">Ajustar</button>
+            <output role="status" data-nivel-zoom=""></output>
+        </div>
+        <form method="dialog">
+            <button class="boton-articulo" autofocus="">Cerrar</button>
+        </form>
+    </div>
+    <div class="lienzo-infografia" tabindex="0" role="region" aria-label="Imagen ampliable. Desplázate para recorrerla.">
+        <img width="1536" height="1024" alt="Infografía completa del ciclo de vida del software.">
+    </div>
+</dialog>
+<script src="/js/visor-infografia.js" defer=""></script>
+<script src="/js/copiar-comandos.js?v=1" defer=""></script>
+<script type="module" src="/js/participacion.js?v=3"></script>
+<script type="module" src="/js/banners.js"></script>
+
+
+</body></html>
