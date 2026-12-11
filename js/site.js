@@ -50,6 +50,46 @@
         });
     }
 
+    const anclaIdioma = header?.querySelector(".menu-container")
+        ?? document.querySelector(".panel-lectura .logo-text");
+    if (anclaIdioma) {
+        const selector = document.createElement("details");
+        selector.className = "selector-idioma";
+        selector.translate = false;
+        selector.innerHTML = `
+            <summary aria-label="Idioma: Español"><span aria-hidden="true">🇲🇽</span> ES</summary>
+            <ul aria-label="Idiomas">
+                <li><button type="button" lang="es" aria-current="true"><span aria-hidden="true">🇲🇽</span> Español</button></li>
+                <li><a target="_blank" rel="noopener noreferrer" lang="en"><span aria-hidden="true">🇺🇸</span> English</a></li>
+                <li><a target="_blank" rel="noopener noreferrer" lang="fr"><span aria-hidden="true">🇨🇦</span> Français</a></li>
+            </ul>`;
+        if (header) anclaIdioma.append(selector);
+        else anclaIdioma.after(selector);
+        const resumen = selector.querySelector("summary");
+        const cerrar = () => {
+            selector.open = false;
+            resumen.focus();
+        };
+        selector.querySelector("button").onclick = cerrar;
+        for (const enlace of selector.querySelectorAll("a")) {
+            const pagina = new URL(location.href);
+            pagina.hash = "";
+            if (pagina.pathname !== "/admin/lectura.html") pagina.search = "";
+            const traduccion = new URL("https://translate.google.com/translate");
+            traduccion.search = new URLSearchParams({ sl: "es", tl: enlace.lang, u: pagina.href });
+            enlace.href = traduccion.href;
+            enlace.onclick = cerrar;
+        }
+        selector.addEventListener("keydown", evento => {
+            if (evento.key !== "Escape" || !selector.open) return;
+            evento.stopPropagation();
+            cerrar();
+        });
+        document.addEventListener("click", evento => {
+            if (selector.open && !selector.contains(evento.target)) selector.open = false;
+        });
+    }
+
     const canonical = document.querySelector('link[rel="canonical"]');
     const shareHeader = articleHeader ?? document.querySelector(".panel-lectura .articulo-vista");
     const editorialId = new URLSearchParams(location.search).get("id") ?? "";
@@ -196,7 +236,7 @@
                     <a href="${base}informacion-revista.html#privacidad">Aviso de privacidad</a>
                     <a href="${base}informacion-revista.html#politica-editorial">Política editorial</a>
                 </nav>
-                <p>© 2026 Jaime Hernández Hernández · Revista Compilando. Contenido bajo
+                <p>© 2026 Jaime Hernández Hernández · Revista Compilando · Xalapa · Veracruz · México · Contenido bajo
                     <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">CC BY-NC-SA 4.0</a>.
                 </p>
             </div>`;

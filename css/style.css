@@ -1595,3 +1595,86 @@ html:has(.panel-comentarios[open], .visor-infografia[open]) {
     font: inherit;
     color-scheme: dark;
 }
+
+.selector-idioma {
+    position: relative;
+    flex: none;
+    display: inline-block;
+    margin-inline-start: 0.6rem;
+    vertical-align: middle;
+}
+
+.selector-idioma summary,
+.selector-idioma button,
+.selector-idioma a {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    padding: 0.4rem 0.65rem;
+    color: #f8fafc;
+    font: inherit;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.selector-idioma summary {
+    background: #101a2b;
+    border: 1px solid #64748b;
+    border-radius: 999px;
+    white-space: nowrap;
+    list-style: none;
+}
+
+.selector-idioma summary::-webkit-details-marker {
+    display: none;
+}
+
+.selector-idioma summary::after {
+    content: "";
+    width: 0.35rem;
+    height: 0.35rem;
+    border: solid currentColor;
+    border-width: 0 1px 1px 0;
+    transform: translateY(-0.1rem) rotate(45deg);
+}
+
+.selector-idioma[open] summary::after {
+    transform: translateY(0.1rem) rotate(225deg);
+}
+
+.selector-idioma ul {
+    position: absolute;
+    inset: calc(100% + 0.35rem) 0 auto auto;
+    z-index: 2;
+    min-width: 9.5rem;
+    margin: 0;
+    padding: 0.3rem;
+    list-style: none;
+    background: #101a2b;
+    border: 1px solid #64748b;
+    border-radius: 10px;
+}
+
+.selector-idioma button {
+    width: 100%;
+    background: transparent;
+    border: 0;
+}
+
+.selector-idioma [aria-current],
+.selector-idioma a:hover,
+.selector-idioma button:hover {
+    background: #243247;
+    border-radius: 6px;
+}
+
+@media (max-width: 768px) {
+    .menu-container .menu-links {
+        order: 2;
+    }
+
+    .menu-container .selector-idioma {
+        margin-inline-start: 0;
+    }
+}
