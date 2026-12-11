@@ -3,13 +3,14 @@ import { conectarFirebase } from "../admin/firebase.js";
 
 import { mostrarLecturas } from "./lecturas.js";
 
-export function fragmentosArticulo(articulo) {
+export function fragmentosArticulo(articulo, traduccion = false) {
     const recorrido = articulo.ownerDocument.createTreeWalker(articulo, NodeFilter.SHOW_TEXT, {
         acceptNode(nodo) {
             const elemento = nodo.parentElement;
             if (!nodo.data.trim() || /^d+$/.test(nodo.data.trim())
                 || elemento.closest("script, style, button, nav, aside, time, .meta-publicacion, .lecturas-relacionadas")
-                || !elemento.closest("h2, h3, h4, p, li, th, td, figcaption, pre")) return NodeFilter.FILTER_SKIP;
+                || (traduccion && elemento.closest("code, pre, [rel=author]"))
+                || !elemento.closest(traduccion ? "h1, h2, h3, h4, p, li, th, td, figcaption" : "h2, h3, h4, p, li, th, td, figcaption, pre")) return NodeFilter.FILTER_SKIP;
             return NodeFilter.FILTER_ACCEPT;
         }
     });
@@ -20,13 +21,19 @@ export function fragmentosArticulo(articulo) {
 
 const articulo = document.querySelector("article.articulo-detalle[data-articulo]");
 if (articulo) {
-    mostrarLecturas(articulo, articulo.dataset.articulo);
-    const fragmentos = fragmentosArticulo(articulo);
+    const idioma = document.documentElement.lang;
+    const traducido = idioma === "en" || idioma === "fr";
+    const id = articulo.dataset.articulo;
+    if (!traducido) mostrarLecturas(articulo, id);
+    const fragmentos = fragmentosArticulo(articulo, traducido);
     const db = getFirestore(conectarFirebase("correcciones-compilando"));
-    getDocFromServer(doc(db, "correcciones_editoriales", articulo.dataset.articulo)).then(snapshot => {
+    const ref = traducido ? doc(db, "traducciones_originales", idioma + "-" + id) : doc(db, "correcciones_editoriales", id);
+    getDocFromServer(ref).then(snapshot => {
         for (const [indice, cambio] of Object.entries(snapshot.data()?.fragmentos ?? {})) {
             const nodo = fragmentos[indice];
-            if (nodo && nodo.data === cambio.original && typeof cambio.texto === "string") nodo.data = cambio.texto;
+            if (!nodo || nodo.data !== cambio.original || typeof cambio.texto !== "string") continue;
+            nodo.data = cambio.texto;
+            if (traducido && nodo.parentElement.closest("h1")) document.title = articulo.querySelector("h1").textContent.trim() + " | Compilando";
         }
     }).catch(error => console.warn("No se pudieron consultar las correcciones editoriales.", error.code));
 }

@@ -8,7 +8,7 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/img/compilando-icono-192.png">
     <link rel="stylesheet" href="/css/style.css?v=compilando-1">
     <link rel="stylesheet" href="/admin/panel.css?v=series-1">
-    <script type="module" src="/admin/panel.js?v=traducciones-1"></script>
+    <script type="module" src="/admin/panel.js?v=traducciones-originales-1"></script>
 </head>
 <body>
 <main class="panel-editorial">
@@ -110,6 +110,21 @@
                     <label>Fragmento <select name="fragmento"></select></label>
                     <label>Texto <textarea name="texto" rows="5" maxlength="12000" required></textarea></label>
                     <button class="boton-articulo" type="submit">Publicar corrección</button>
+                </fieldset>
+                <p role="status"></p>
+            </form>
+        </details>
+        <details>
+            <summary>Editar traducciones de artículos originales</summary>
+            <form id="editor-traducciones-originales">
+                <p>Elige el artículo, el idioma y el fragmento que quieres actualizar. El cambio se publica en esa versión.</p>
+                <label>Artículo <select name="articulo"><option value="">Selecciona un artículo</option></select></label>
+                <label>Idioma <select name="idioma"><option value="en">Inglés</option><option value="fr">Francés</option></select></label>
+                <fieldset disabled>
+                    <legend>Texto publicado</legend>
+                    <label>Fragmento <select name="fragmento"></select></label>
+                    <label>Texto <textarea name="texto" rows="5" maxlength="12000" required></textarea></label>
+                    <button class="boton-articulo" type="submit">Publicar cambio de traducción</button>
                 </fieldset>
                 <p role="status"></p>
             </form>

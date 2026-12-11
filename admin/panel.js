@@ -10,7 +10,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
 import { conectarFirebase, mostrarArticulo } from "./firebase.js?v=traducciones-1";
 import { cargarBanners } from "./banners.js?v=pruebas-1";
-import { iniciarCorrecciones } from "./correcciones.js?v=pruebas-1";
+import { iniciarCorrecciones } from "./correcciones.js?v=traducciones-originales-1";
 import { configurarLecturas } from "./lecturas.js?v=pruebas-1";
 import { abrirModeracion } from "./moderacion.js";
 import { camposPlantilla, lecturas, leerPlantilla } from "./plantilla.js";
@@ -244,6 +244,7 @@ async function mostrarSesion(usuario) {
         await cargarLista();
         if (auth.currentUser !== usuario) return;
         iniciarCorrecciones(db);
+        iniciarCorrecciones(db, "editor-traducciones-originales");
         cerrarModeracion = abrirModeracion(db);
         cerrarSeries = configurarSeries(db, porId("editor-series"), async () =>
             (await getDocsFromServer(articulos)).docs.map(registro => [registro.id, registro.data().titulo]));
