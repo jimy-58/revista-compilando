@@ -5,7 +5,7 @@ import {
 import { conectarFirebase } from "../admin/firebase.js";
 
 const db = getFirestore(conectarFirebase("catalogo-compilando"));
-const formato = new Intl.DateTimeFormat("es-MX", { dateStyle: "medium", timeZone: "America/Mexico_City" });
+const formato = new Intl.DateTimeFormat(prefijo ? document.documentElement.lang : "es-MX", { dateStyle: "medium", timeZone: "America/Mexico_City" });
 
 export async function leerPublicaciones() {
     const consultar = fecha => getDocsFromServer(query(collection(db, "catalogo_editorial"),
@@ -25,7 +25,10 @@ export async function leerPublicaciones() {
 }
 
 export function tarjetaEditorial(dato, nivel) {
+    const traduccion = dato.traducciones?.[document.documentElement.lang];
+    dato = { ...dato, ...traduccion };
     const tarjeta = document.createElement("article");
+    tarjeta.lang = traduccion ? document.documentElement.lang : "es";
     tarjeta.className = "tarjeta-articulo";
     tarjeta.dataset.fichaEditorial = dato.id;
     const tema = document.createElement("span");

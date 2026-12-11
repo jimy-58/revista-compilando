@@ -5,7 +5,7 @@
     const texto = (es, en, fr) => ({ es, en, fr })[idioma];
     const header = document.querySelector(".site-header");
     if (header || document.querySelector(".panel-lectura")) {
-        import(new URL("./temporada.js?v=9", document.currentScript.src))
+        import(new URL("./temporada.js?v=10", document.currentScript.src))
             .then(({ iniciarTemporada }) => iniciarTemporada())
             .catch(error => console.warn("No se pudo cargar la temporada de la revista.", error));
     }

@@ -2,7 +2,8 @@ const zona = "America/Mexico_City";
 const formatoIso = new Intl.DateTimeFormat("en-CA", {
     timeZone: zona, year: "numeric", month: "2-digit", day: "2-digit"
 });
-const formatoVisible = new Intl.DateTimeFormat("es-MX", {
+const idioma = globalThis.document?.documentElement.lang ?? "es";
+const formatoVisible = new Intl.DateTimeFormat(["en", "fr"].includes(idioma) ? idioma : "es-MX", {
     timeZone: zona, dateStyle: "full"
 });
 const conmemoraciones = new Map([
@@ -85,7 +86,12 @@ function prepararMascota() {
         imagen.src = foto.src;
         delete mascota.dataset.cargando;
         imagen.alt = pose.descripcion;
-        estado.textContent = pose.actividad;
+        const actividades = {
+            en: ["Coding", "Exploring an idea", "Reading", "Celebrating a milestone", "In the workshop", "Celebrating Christmas"],
+            fr: ["Programme", "Explore une idée", "Lit", "Célèbre une réussite", "À l’atelier", "Fête Noël"]
+        };
+        const indice = pose === poseNavidena ? poses.length : poses.indexOf(pose);
+        estado.textContent = actividades[idioma]?.[indice] ?? pose.actividad;
         mascota.dataset.movimiento = pose === poseNavidena || poses.indexOf(pose) % 2 === 0 ? "flotante" : "lateral";
     };
 }

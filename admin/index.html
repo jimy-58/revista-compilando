@@ -4,51 +4,176 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex,nofollow">
-    <title>Panel editorial · Compilando</title>
-    <link rel="icon" href="../img/compilando-icono-192.png">
-    <link rel="stylesheet" href="../css/style.css?v=carga-2">
-    <link rel="stylesheet" href="./panel.css?v=series-1">
-    <script type="module" src="./moderacion-produccion.js?v=series-1"></script>
+    <title>Panel editorial | Compilando</title>
+    <link rel="icon" type="image/png" sizes="192x192" href="/img/compilando-icono-192.png">
+    <link rel="stylesheet" href="/css/style.css?v=compilando-1">
+    <link rel="stylesheet" href="/admin/panel.css?v=series-1">
+    <script type="module" src="/admin/panel.js?v=traducciones-1"></script>
 </head>
 <body>
 <main class="panel-editorial">
     <header>
-        <a class="logo-text" href="../"><img src="../img/compilando-logo.png" alt="Compilando · JHH" width="980" height="204"></a>
+        <a class="logo-text" href="/"><img src="/img/compilando-logo.png" alt="Compilando · JHH" width="980" height="204"></a>
         <h1>Panel editorial</h1>
         <p>Producción · Revista pública</p>
     </header>
     <p id="estado" role="status">Comprobando la sesión…</p>
     <form id="acceso" hidden>
-        <label>Correo editorial <input type="email" name="correo" required autocomplete="username"></label>
-        <label>Contraseña <input type="password" name="clave" required autocomplete="current-password"></label>
-        <button class="boton-articulo" type="submit">Iniciar sesión</button>
+        <label>Correo de administrador <input type="email" name="correo" required autocomplete="username"></label>
+        <label>Contraseña <input type="password" name="clave" required minlength="6" autocomplete="current-password"></label>
+        <div class="acciones-articulo">
+            <button class="boton-articulo" type="submit">Iniciar sesión</button>
+            <button hidden class="boton-articulo" type="submit" value="activar">Activar mi cuenta</button>
+            <button class="boton-articulo" type="button" id="restablecer">Restablecer contraseña</button>
+        </div>
     </form>
-    <button class="boton-articulo" type="button" id="salir" hidden>Cerrar sesión</button>
-    <section id="moderacion-comentarios" aria-labelledby="titulo-moderacion" hidden>
-        <h2 id="titulo-moderacion">Comentarios pendientes</h2>
-        <label>Artículo
-            <select><option value="">Selecciona un artículo</option></select>
-        </label>
-        <p data-estado-bandeja></p>
-        <p role="status"></p>
-        <ul data-comentarios-pendientes></ul>
-    </section>
-    <details id="series-editoriales" hidden>
-        <summary>Administrar series</summary>
-        <form id="editor-series">
-            <fieldset disabled>
-                <legend>Serie y orden de lectura</legend>
-                <label>Serie <select name="serie"><option value="">Crear serie nueva</option></select></label>
-                <label>Título de la serie <input name="titulo" required maxlength="120"></label>
-                <label>Artículo para agregar <select name="articulo"></select></label>
-                <button type="button" class="boton-articulo" data-agregar-entrega>Agregar entrega</button>
-                <ol aria-label="Entregas en orden de lectura"></ol>
-                <button type="submit" class="boton-articulo">Guardar serie</button>
-            </fieldset>
-            <p role="status"></p>
-        </form>
-    </details>
+    <div class="acciones-articulo" id="sesion" hidden>
+        <button class="boton-articulo" type="button" id="salir">Cerrar sesión</button>
+        <button class="boton-articulo" type="button" id="verificar" hidden>Reenviar verificación</button>
+        <button class="boton-articulo" type="button" id="comprobar" hidden>Ya verifiqué mi correo</button>
+    </div>
+    <div id="editorial" hidden>
+        <details id="series-editoriales">
+            <summary>Administrar series</summary>
+            <form id="editor-series">
+                <fieldset disabled>
+                    <legend>Serie y orden de lectura</legend>
+                    <label>Serie <select name="serie"><option value="">Crear serie nueva</option></select></label>
+                    <label>Título de la serie <input name="titulo" required maxlength="120"></label>
+                    <label>Artículo para agregar <select name="articulo"></select></label>
+                    <button type="button" class="boton-articulo" data-agregar-entrega>Agregar entrega</button>
+                    <ol aria-label="Entregas en orden de lectura"></ol>
+                    <button type="submit" class="boton-articulo">Guardar serie</button>
+                </fieldset>
+                <p role="status"></p>
+            </form>
+        </details>
 
+        <details id="moderacion-comentarios">
+            <summary>Moderar comentarios</summary>
+            <label>Artículo
+                <select><option value="">Selecciona un artículo</option></select>
+            </label>
+            <p data-estado-bandeja></p>
+            <p role="status"></p>
+            <ul data-comentarios-pendientes></ul>
+        </details>
+        <section aria-labelledby="titulo-banners" hidden>
+            <h2 id="titulo-banners">Banners de prueba</h2>
+            <p>Los cambios se muestran en Vercel. Sube una imagen y agrega un enlace HTTPS opcional.</p>
+            <div id="banners-editoriales"></div>
+        </section>
+        <template id="formulario-banner">
+            <form>
+                <h3></h3>
+                <fieldset class="editor-portada" disabled>
+                    <legend>Configuración</legend>
+                    <label><input name="visible" type="checkbox" checked> Mostrar banner</label>
+                    <label>Imagen <input name="archivo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+                    <img alt="Vista previa del banner" hidden>
+                    <button class="boton-articulo" data-quitar type="button" hidden>Quitar imagen</button>
+                    <label>Enlace HTTPS <input name="enlace" type="url" maxlength="2048" placeholder="https://ejemplo.com"></label>
+                    <button class="boton-articulo" type="submit">Guardar banner</button>
+                </fieldset>
+                <p role="status"></p>
+            </form>
+        </template>
+        <section aria-labelledby="titulo-lista">
+            <div class="acciones-articulo">
+                <h2 id="titulo-lista">Artículos editoriales</h2>
+                <button class="boton-articulo" type="button" id="nuevo">Nuevo artículo</button>
+            </div>
+            <ul id="articulos"></ul>
+        </section>
+        <details hidden>
+            <summary>Administrar lecturas relacionadas</summary>
+            <form id="editor-lecturas">
+                <label>Artículo donde aparecerán las lecturas
+                    <select name="origen"><option value="">Selecciona un artículo</option></select>
+                </label>
+                <fieldset disabled>
+                    <legend>Artículos recomendados</legend>
+                    <p>Marca hasta 12 artículos. Si guardas sin seleccionar ninguno, la sección se oculta.</p>
+                    <div data-lecturas-opciones></div>
+                    <button class="boton-articulo" type="submit">Guardar lecturas relacionadas</button>
+                </fieldset>
+                <p role="status"></p>
+            </form>
+        </details>
+        <details hidden>
+            <summary>Corregir un artículo original publicado</summary>
+            <form id="editor-correcciones">
+                <p>Selecciona un fragmento de texto. Las tablas, los enlaces y los elementos interactivos conservan su formato.</p>
+                <label>Artículo original <select name="articulo"><option value="">Selecciona un artículo</option></select></label>
+                <fieldset disabled>
+                    <legend>Texto publicado</legend>
+                    <label>Fragmento <select name="fragmento"></select></label>
+                    <label>Texto <textarea name="texto" rows="5" maxlength="12000" required></textarea></label>
+                    <button class="boton-articulo" type="submit">Publicar corrección</button>
+                </fieldset>
+                <p role="status"></p>
+            </form>
+        </details>
+        <form id="editor" hidden>
+            <h2 id="titulo-editor">Nuevo artículo</h2>
+            <label>Título <input name="titulo" required maxlength="150"></label>
+            <label>Autor <input name="autor" required maxlength="100"></label>
+            <label>Tema <input name="tema" required maxlength="80"></label>
+            <label>1. Bajada editorial <textarea name="resumen" required maxlength="400" rows="3"></textarea></label>
+            <label>2. Introducción <textarea name="lead" rows="3"></textarea></label>
+            <p>3. El índice se genera con los títulos de las secciones.</p>
+            <label>4. Desarrollo <textarea name="desarrollo" rows="10" placeholder="## Título de sección&#10;Separa los párrafos con una línea en blanco. Usa ### para un subtítulo."></textarea></label>
+            <label>5. Recurso visual o interactivo <textarea name="recurso" rows="4" placeholder="Describe el recurso de portada o incluye un ejemplo de código delimitado por tres acentos graves."></textarea></label>
+            <label>6. Aplicación práctica o seguridad <textarea name="practica" rows="4"></textarea></label>
+            <label>7. Conclusión <textarea name="cierre" rows="3"></textarea></label>
+            <label>Pregunta para el lector <input name="pregunta" maxlength="250"></label>
+            <label>Lecturas relacionadas iniciales <select name="relacionadas" multiple size="5"></select></label>
+            <section aria-labelledby="titulo-traducciones">
+                <h3 id="titulo-traducciones">Traducciones</h3>
+                <p>Agrega inglés o francés. Las versiones completas se publican en la misma fecha que el original en español y comparten autor, portada y lecturas relacionadas.</p>
+                <div data-editor-traducciones></div>
+            </section>
+            <fieldset class="editor-portada">
+                <legend>Imagen de portada</legend>
+                <label>Subir o cambiar imagen <input id="archivo-portada" type="file" accept="image/jpeg,image/png,image/webp"></label>
+                <img id="miniatura-portada" alt="Vista de la portada seleccionada" hidden>
+                <button class="boton-articulo" type="button" id="quitar-portada" hidden>Quitar portada</button>
+                <p id="estado-portada" role="status"></p>
+            </fieldset>
+            <label>Fecha y hora de publicación (Ciudad de México) <input name="publicarEn" type="datetime-local"></label>
+            <p>En la fecha programada, el artículo aparece en el catálogo y puede entrar en «Últimas publicaciones». La hora se interpreta en horario de Ciudad de México.</p>
+            <div class="acciones-articulo">
+                <button class="boton-articulo" type="submit" id="guardar-borrador" value="borrador">Guardar borrador</button>
+                <button class="boton-articulo" type="submit" id="programar" value="programado">Programar publicación</button>
+                <button class="boton-articulo" type="submit" id="guardar-publicado" value="publicado" hidden>Guardar cambios publicados</button>
+                <button class="boton-articulo" type="button" id="previsualizar">Vista previa</button>
+            </div>
+            <p id="estado-editor" role="status"></p>
+        </form>
+    </div>
 </main>
+<dialog class="panel-vista" aria-labelledby="vista-titulo">
+    <form method="dialog"><button class="boton-articulo" autofocus>Cerrar vista previa</button></form>
+    <div class="acciones-articulo" role="group" aria-label="Tamaño de vista previa">
+        <button class="boton-articulo" type="button" id="vista-escritorio" aria-pressed="true">Escritorio</button>
+        <button class="boton-articulo" type="button" id="vista-movil" aria-pressed="false">Móvil</button>
+    </div>
+    <label>Idioma de la vista previa
+        <select id="idioma-vista"><option value="es">Español</option><option value="en">Inglés</option><option value="fr">Francés</option></select>
+    </label>
+    <article class="articulo-vista" data-dispositivo="escritorio">
+        <img class="portada-editorial-preview" data-portada alt="" hidden>
+        <p class="etiqueta" data-tema></p>
+        <h2 id="vista-titulo" data-titulo></h2>
+        <p data-autor></p>
+        <p data-resumen></p>
+        <p data-meta-editorial></p>
+        <div class="cuerpo-editorial" data-contenido></div>
+        <aside class="banner-publicitario" aria-label="Publicidad">
+            <span class="banner-publicitario-etiqueta">Publicidad</span>
+            <div><strong>Espacio publicitario</strong></div>
+        </aside>
+    </article>
+</dialog>
 </body>
 </html>

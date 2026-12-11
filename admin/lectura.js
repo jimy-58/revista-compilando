@@ -1,7 +1,7 @@
 const prefijo = ["en", "fr"].includes(document.documentElement.lang) ? "/" + document.documentElement.lang : "";
 import { claveAutor } from "../js/autores.js?v=1";
 import { doc, getDocFromServer, getFirestore } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
-import { conectarFirebase, mostrarArticulo } from "./firebase.js";
+import { conectarFirebase, mostrarArticulo } from "./firebase.js?v=traducciones-1";
 
 import { mostrarBanner } from "../js/banners.js";
 import { mostrarLecturas } from "../js/lecturas.js";
@@ -15,7 +15,12 @@ if (/^[A-Za-z0-9]{20}$/.test(id)) {
     getDocFromServer(doc(getFirestore(app), "articulos_editoriales", id)).then(resultado => {
         const contenido = resultado.data();
         if (!contenido) throw new Error("No disponible");
-        mostrarArticulo(articulo, contenido);
+        const idioma = document.documentElement.lang;
+        const traduccion = contenido.traducciones?.[idioma];
+        articulo.lang = traduccion ? idioma : "es";
+        const notaOriginal = document.querySelector("[data-original-en-espanol]");
+        if (notaOriginal) notaOriginal.hidden = Boolean(traduccion);
+        mostrarArticulo(articulo, { ...contenido, ...traduccion, idioma: traduccion ? idioma : "es" });
         const firma = articulo.querySelector("[data-autor]");
         const enlace = document.createElement("a");
         const catalogo = new URL(prefijo + "/articulos/index.html", location.origin);
@@ -28,7 +33,7 @@ if (/^[A-Za-z0-9]{20}$/.test(id)) {
         mostrarBanner(articulo.querySelector(".banner-publicitario"), id);
         articulo.hidden = false;
         estado.hidden = true;
-        document.title = contenido.titulo + " | Compilando";
+        document.title = (traduccion?.titulo ?? contenido.titulo) + " | Compilando";
     }).catch(() => {
         estado.textContent = estado.dataset.noDisponible ?? "El artículo aún no está disponible.";
     });
