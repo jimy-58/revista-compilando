@@ -31,7 +31,7 @@ function mostrarUltimas(base, nuevas = []) {
 if (ultimas) tarjetasBase.then(base => mostrarUltimas(base));
 
 if (ultimas || listado) {
-    import("./catalogo-editorial.js?v=traducciones-1").then(async ({ leerPublicaciones, tarjetaEditorial, portadaEditorial }) => {
+    import("./catalogo-editorial.js?v=traducciones-2").then(async ({ leerPublicaciones, tarjetaEditorial, portadaEditorial }) => {
         const base = await tarjetasBase;
         let anterior;
         let nuevas = [];

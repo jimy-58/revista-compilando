@@ -36,7 +36,7 @@ export function tarjetaEditorial(dato, nivel) {
     tema.textContent = dato.tema;
     const titulo = document.createElement(nivel);
     const enlace = document.createElement("a");
-    enlace.href = new URL("../admin/lectura.html?id=" + encodeURIComponent(dato.id), import.meta.url);
+    enlace.href = prefijo + "/admin/lectura.html?id=" + encodeURIComponent(dato.id);
     enlace.textContent = dato.titulo;
     titulo.append(enlace);
     const resumen = document.createElement("p");
