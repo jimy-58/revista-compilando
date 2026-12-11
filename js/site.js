@@ -68,6 +68,27 @@
             if (clave.startsWith("_x_tr_")) original.searchParams.delete(clave);
         }
 
+        const parametroIdioma = "idioma-compilando";
+        const eleccion = original.searchParams.get(parametroIdioma);
+        original.searchParams.delete(parametroIdioma);
+        if (!dominioOriginal) {
+            const valida = idiomas.some(([codigo]) => codigo === eleccion);
+            let preferencia = valida ? eleccion : null;
+            try {
+                if (valida) localStorage.setItem(parametroIdioma, eleccion);
+                else preferencia = localStorage.getItem(parametroIdioma);
+            } catch {
+                // La traducción sigue disponible cuando el navegador bloquea el almacenamiento.
+            }
+            if (preferencia === "en" || preferencia === "fr") {
+                const traduccion = new URL("https://translate.google.com/translate");
+                traduccion.search = new URLSearchParams({ sl: "es", tl: preferencia, u: original.href });
+                location.replace(traduccion.href);
+                return;
+            }
+            if (eleccion !== null) history.replaceState(history.state, "", original);
+        }
+
         const selector = document.createElement("details");
         selector.className = "selector-idioma";
         selector.translate = false;
@@ -87,12 +108,10 @@
                 enlace.setAttribute("aria-current", "true");
                 enlace.href = pagina.href;
                 enlace.onclick = evento => { evento.preventDefault(); cerrar(); };
-            } else if (enlace.lang === "es") {
-                enlace.href = original.href;
             } else {
-                const traduccion = new URL("https://translate.google.com/translate");
-                traduccion.search = new URLSearchParams({ sl: "es", tl: enlace.lang, u: original.href });
-                enlace.href = traduccion.href;
+                const destino = new URL(original);
+                destino.searchParams.set(parametroIdioma, enlace.lang);
+                enlace.href = destino.href;
             }
         }
         selector.addEventListener("keydown", evento => {
