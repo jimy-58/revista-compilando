@@ -1678,3 +1678,9 @@ html:has(.panel-comentarios[open], .visor-infografia[open]) {
         margin-inline-start: 0;
     }
 }
+
+@media (max-width: 360px) {
+    .menu-container .logo-text img {
+        width: 142px;
+    }
+}
