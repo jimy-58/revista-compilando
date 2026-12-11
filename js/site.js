@@ -53,16 +53,28 @@
     const anclaIdioma = header?.querySelector(".menu-container")
         ?? document.querySelector(".panel-lectura .logo-text");
     if (anclaIdioma) {
+        const pagina = new URL(location.href);
+        const dominiosTraducidos = {
+            "revistacompilando-com.translate.goog": "revistacompilando.com",
+            "revista--digital--jhh-vercel-app.translate.goog": "revista-digital-jhh.vercel.app"
+        };
+        const dominioOriginal = dominiosTraducidos[pagina.hostname];
+        const idiomas = [["es", "🇲🇽", "Español"], ["en", "🇺🇸", "English"], ["fr", "🇨🇦", "Français"]];
+        const solicitado = dominioOriginal && pagina.searchParams.get("_x_tr_tl");
+        const [idioma, bandera, nombre] = idiomas.find(([codigo]) => codigo === solicitado) ?? idiomas[0];
+        const original = new URL(pagina);
+        if (dominioOriginal) original.hostname = dominioOriginal;
+        for (const clave of [...original.searchParams.keys()]) {
+            if (clave.startsWith("_x_tr_")) original.searchParams.delete(clave);
+        }
+
         const selector = document.createElement("details");
         selector.className = "selector-idioma";
         selector.translate = false;
         selector.innerHTML = `
-            <summary aria-label="Idioma: Español"><span aria-hidden="true">🇲🇽</span> ES</summary>
-            <ul aria-label="Idiomas">
-                <li><button type="button" lang="es" aria-current="true"><span aria-hidden="true">🇲🇽</span> Español</button></li>
-                <li><a target="_blank" rel="noopener noreferrer" lang="en"><span aria-hidden="true">🇺🇸</span> English</a></li>
-                <li><a target="_blank" rel="noopener noreferrer" lang="fr"><span aria-hidden="true">🇨🇦</span> Français</a></li>
-            </ul>`;
+            <summary aria-label="${nombre}"><span aria-hidden="true">${bandera}</span> ${idioma.toUpperCase()}</summary>
+            <ul aria-label="Idiomas">${idiomas.map(([codigo, icono, etiqueta]) =>
+                `<li><a lang="${codigo}"><span aria-hidden="true">${icono}</span> ${etiqueta}</a></li>`).join("")}</ul>`;
         if (header) anclaIdioma.append(selector);
         else anclaIdioma.after(selector);
         const resumen = selector.querySelector("summary");
@@ -70,15 +82,18 @@
             selector.open = false;
             resumen.focus();
         };
-        selector.querySelector("button").onclick = cerrar;
         for (const enlace of selector.querySelectorAll("a")) {
-            const pagina = new URL(location.href);
-            pagina.hash = "";
-            if (pagina.pathname !== "/admin/lectura.html") pagina.search = "";
-            const traduccion = new URL("https://translate.google.com/translate");
-            traduccion.search = new URLSearchParams({ sl: "es", tl: enlace.lang, u: pagina.href });
-            enlace.href = traduccion.href;
-            enlace.onclick = cerrar;
+            if (enlace.lang === idioma) {
+                enlace.setAttribute("aria-current", "true");
+                enlace.href = pagina.href;
+                enlace.onclick = evento => { evento.preventDefault(); cerrar(); };
+            } else if (enlace.lang === "es") {
+                enlace.href = original.href;
+            } else {
+                const traduccion = new URL("https://translate.google.com/translate");
+                traduccion.search = new URLSearchParams({ sl: "es", tl: enlace.lang, u: original.href });
+                enlace.href = traduccion.href;
+            }
         }
         selector.addEventListener("keydown", evento => {
             if (evento.key !== "Escape" || !selector.open) return;
@@ -88,6 +103,35 @@
         document.addEventListener("click", evento => {
             if (selector.open && !selector.contains(evento.target)) selector.open = false;
         });
+
+        if (dominioOriginal && idioma !== "es") {
+            const mantenerIdioma = destino => {
+                destino.hostname = pagina.hostname;
+                destino.searchParams.set("_x_tr_sl", "es");
+                destino.searchParams.set("_x_tr_tl", idioma);
+                destino.searchParams.set("_x_tr_hl", pagina.searchParams.get("_x_tr_hl") ?? idioma);
+            };
+            document.addEventListener("click", evento => {
+                const enlace = evento.target.closest("a[href]");
+                if (!enlace || selector.contains(enlace) || enlace.hasAttribute("download")
+                    || enlace.getAttribute("href").startsWith("#")) return;
+                const destino = new URL(enlace.href);
+                if (destino.origin !== pagina.origin && destino.origin !== original.origin) return;
+                if (destino.pathname.startsWith("/admin/") && destino.pathname !== "/admin/lectura.html") return;
+                mantenerIdioma(destino);
+                enlace.href = destino.href;
+            }, true);
+            const buscador = header?.querySelector(".buscador-revista");
+            if (buscador) {
+                const destino = new URL(buscador.action);
+                mantenerIdioma(destino);
+                for (const [name, value] of destino.searchParams) {
+                    const campo = document.createElement("input");
+                    Object.assign(campo, { type: "hidden", name, value });
+                    buscador.append(campo);
+                }
+            }
+        }
     }
 
     const canonical = document.querySelector('link[rel="canonical"]');
