@@ -1693,3 +1693,28 @@ html:has(.panel-comentarios[open], .visor-infografia[open]) {
         width: 142px;
     }
 }
+
+.articulo-detalle[data-articulo="articulo-008"] .texto-portada-articulo {
+    margin-top: 0;
+}
+
+.tabla-comparativa {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.infografia-articulo {
+    max-width: 578px;
+    margin: 1.5rem auto;
+}
+
+.infografia-articulo img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.infografia-articulo figcaption {
+    margin-top: 0.5rem;
+    color: #cbd5e1;
+}

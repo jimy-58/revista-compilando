@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Direcciones IP: el pilar fundamental de las comunicaciones en red | Compilando</title>
+    <meta name="description" content="Comprende IPv4 e IPv6, las máscaras de subred y DHCP, y aprende a configurar y diagnosticar una red en Windows.">
+    <link rel="canonical" href="https://revistacompilando.com/articulos/articulo-008.html">
+    <link rel="icon" type="image/png" sizes="192x192" href="../img/compilando-icono-192.png">
+    <link rel="apple-touch-icon" href="../img/compilando-icono-192.png">
+    <link rel="manifest" href="../site.webmanifest?v=compilando-1">
+    <meta name="theme-color" content="#0f172a">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Compilando">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:title" content="Direcciones IP: el pilar fundamental de las comunicaciones en red">
+    <meta property="og:description" content="Comprende IPv4 e IPv6, las máscaras de subred y DHCP, y aprende a configurar y diagnosticar una red en Windows.">
+    <meta property="og:url" content="https://revistacompilando.com/articulos/articulo-008.html">
+    <meta property="og:image" content="https://revistacompilando.com/articulos/imagenes/ip-portada.png">
+    <meta property="og:image:alt" content="Salida de ipconfig en Windows">
+    <link rel="stylesheet" href="../css/style.css?v=ip-1">
+    <script defer src="../js/site.js?v=ip-1"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Direcciones IP: el pilar fundamental de las comunicaciones en red","datePublished":"2026-12-14","mainEntityOfPage":"https://revistacompilando.com/articulos/articulo-008.html"}</script>
+
+    <noscript><style>.imagen-portada-articulo[data-portada-cargando] { visibility: visible; }</style></noscript>
+<script type="module" src="/js/correcciones.js?v=traducciones-originales-1"></script>
+</head>
+<body>
+<header class="site-header">
+    <nav class="menu" aria-label="Navegación principal">
+        <div class="menu-container">
+            <a class="logo-text" href="../index.html"><img src="../img/compilando-logo.png" alt="Compilando · JHH" width="980" height="204"></a>
+            <button hidden class="menu-toggle" type="button" aria-label="Abrir menú de navegación" aria-controls="menuLinks" aria-expanded="false">☰</button>
+            <div class="menu-links" id="menuLinks">
+                <a href="../index.html">Inicio</a>
+                <a href="../articulos/index.html" aria-current="location">Artículos</a>
+                <a href="../sobre-el-autor.html">Sobre la revista</a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="pagina-con-portada"><article class="articulo-detalle" data-articulo="articulo-008"><header class="cabecera-articulo cabecera-con-portada"><img class="imagen-portada-articulo" data-portada-cargando src="imagenes/ip-portada.png" width="970" height="392" fetchpriority="high" alt="Salida de ipconfig con la dirección IPv4, la máscara y la puerta de enlace de un adaptador Ethernet."><div class="texto-portada-articulo"><span class="etiqueta">Comunicaciones</span><h1>Direcciones IP: el pilar fundamental de las comunicaciones en red</h1><h2 class="bajada-articulo">Comprende IPv4 e IPv6, las máscaras de subred y DHCP, y aprende a configurar y diagnosticar una red en Windows.</h2><div class="meta-publicacion"><a href="index.html?autor=jaime-hernandez-hernandez" rel="author">Ing. Jaime Hernández Hernández</a><span><time datetime="2026-12-14">14 dic 2026</time></span><span>9 min de lectura</span></div></div></header>
+<p>Tu equipo está conectado al Wi-Fi, pero una aplicación no abre. Antes de cambiar ajustes al azar, comprueba qué dirección IP recibió, qué puerta de enlace utiliza y si su servidor DNS responde. Esos datos permiten distinguir un problema local de un fallo de conexión a Internet o de resolución de nombres.</p>
+<nav class="indice-articulo indice-guia" aria-labelledby="indice-ip"><p id="indice-ip">En este artículo</p><ol>
+<li><a href="#direccionamiento">Qué es una dirección IP</a></li>
+<li><a href="#versiones">IPv4, IPv6 y doble pila</a></li>
+<li><a href="#nat">Direcciones públicas, privadas y NAT</a></li>
+<li><a href="#mac">Dirección IP frente a dirección MAC</a></li>
+<li><a href="#cidr">Máscaras, CIDR y DHCP</a></li>
+<li><a href="#windows">Configurar IPv4 en Windows</a></li>
+<li><a href="#router">Interfaces WAN y LAN</a></li>
+<li><a href="#diagnostico">Diagnóstico desde CMD</a></li>
+<li><a href="#plan">Plan de direccionamiento y buenas prácticas</a></li>
+<li><a href="#conclusion">Conclusión y conversación</a></li>
+</ol></nav>
+<h2 id="direccionamiento">Qué es una dirección IP</h2>
+<p>Una dirección IP es un identificador lógico asignado a una <strong>interfaz de red</strong>. Los paquetes IP incluyen direcciones de origen y destino. Los routers usan la dirección de destino y sus tablas de rutas para decidir por dónde reenviar cada paquete. Un equipo puede tener varias interfaces y varias direcciones.</p>
+<p>IP opera en la <strong>capa 3</strong> del modelo OSI. La capa física transporta señales, la de enlace permite comunicarse en el enlace local y la de red permite encaminar paquetes entre redes. IP ofrece entrega de mejor esfuerzo. Cuando una aplicación necesita un flujo confiable y ordenado, puede utilizar un transporte como TCP.</p>
+<div class="tabla-comparativa"><table class="tabla-carrera"><caption>Capas del modelo OSI</caption><thead><tr><th scope="col">Capa</th><th scope="col">Función</th></tr></thead><tbody><tr><th scope="row">7 · Aplicación</th><td>Servicios de red para aplicaciones</td></tr>
+<tr><th scope="row">6 · Presentación</th><td>Representación y transformación de datos</td></tr>
+<tr><th scope="row">5 · Sesión</th><td>Gestión de sesiones</td></tr>
+<tr><th scope="row">4 · Transporte</th><td>Comunicación entre procesos</td></tr>
+<tr><th scope="row">3 · Red</th><td>Direccionamiento lógico y enrutamiento</td></tr>
+<tr><th scope="row">2 · Enlace</th><td>Comunicación en el enlace local</td></tr>
+<tr><th scope="row">1 · Física</th><td>Transmisión de señales</td></tr></tbody></table></div>
+<h2 id="versiones">IPv4, IPv6 y doble pila</h2>
+<p><strong>IPv4</strong> usa 32 bits, expresados en cuatro octetos decimales. <strong>IPv6</strong> usa 128 bits y se escribe en hexadecimal. En IPv6, <code>::</code> puede abreviar una secuencia de grupos de ceros una sola vez por dirección. Una red de <strong>doble pila</strong> opera IPv4 e IPv6 en paralelo.</p>
+<div class="tabla-comparativa"><table class="tabla-carrera"><caption>Comparación de las versiones de IP</caption><thead><tr><th scope="col">Característica</th><th scope="col">IPv4</th><th scope="col">IPv6</th></tr></thead><tbody><tr><th scope="row">Longitud</th><td>32 bits</td><td>128 bits</td></tr>
+<tr><th scope="row">Notación</th><td>Decimal, separada por puntos</td><td>Hexadecimal, separada por dos puntos</td></tr>
+<tr><th scope="row">Espacio</th><td>2³²</td><td>2¹²⁸</td></tr>
+<tr><th scope="row">Ejemplo</th><td>192.168.10.100</td><td>2001:db8::1</td></tr>
+<tr><th scope="row">Broadcast</th><td>Sí</td><td>No</td></tr></tbody></table></div>
+<h2 id="nat">Direcciones públicas, privadas y NAT</h2>
+<p>Una IP pública puede anunciarse en Internet. Las direcciones IPv4 privadas se reutilizan en redes internas y no se enrutan en la Internet pública. Una dirección pública tampoco implica que un servicio sea accesible: intervienen el firewall y la configuración del equipo.</p>
+<div class="tabla-comparativa"><table class="tabla-carrera"><caption>Rangos privados IPv4</caption><thead><tr><th scope="col">Bloque</th><th scope="col">Rango</th></tr></thead><tbody><tr><th scope="row">10.0.0.0/8</th><td>10.0.0.0 a 10.255.255.255</td></tr>
+<tr><th scope="row">172.16.0.0/12</th><td>172.16.0.0 a 172.31.255.255</td></tr>
+<tr><th scope="row">192.168.0.0/16</th><td>192.168.0.0 a 192.168.255.255</td></tr></tbody></table></div>
+<p><strong>NAT</strong> traduce direcciones. <strong>PAT</strong> distingue conexiones al traducir también los puertos, de modo que varios equipos pueden compartir una dirección IPv4 de salida. Con <strong>CGNAT</strong>, esa traducción ocurre en la red del proveedor. Si dos routers hacen NAT en serie, el doble NAT puede complicar las VPN y las conexiones entrantes.</p>
+<h2 id="mac">Dirección IP frente a dirección MAC</h2>
+<p>La IP identifica un origen o destino en la capa de red. La <strong>MAC</strong> identifica una interfaz en tramas del enlace local, como Ethernet. Una MAC puede estar asignada por el fabricante o configurarse por software. En IPv4 sobre Ethernet, <strong>ARP</strong> busca la MAC del vecino local, que puede ser el destino directo o la puerta de enlace. IPv6 utiliza Neighbor Discovery.</p>
+<h2 id="cidr">Máscaras, CIDR y DHCP</h2>
+<ul><li><strong>Dirección IP:</strong> identifica la interfaz.</li><li><strong>Máscara:</strong> determina qué bits pertenecen al prefijo de red.</li><li><strong>Puerta de enlace:</strong> permite alcanzar otras redes. Puede omitirse en una red aislada.</li><li><strong>DNS:</strong> resuelve nombres. En una empresa, usa los servidores que correspondan a los servicios internos.</li></ul>
+<p><strong>CIDR</strong> expresa el prefijo como una cantidad de bits. Por ejemplo, <code>/24</code> equivale a <code>255.255.255.0</code>. En una subred IPv4 convencional con <var>n</var> bits de host, hay 2<sup><var>n</var></sup> − 2 direcciones utilizables. La regla tiene excepciones, como los enlaces punto a punto <code>/31</code> y las rutas de host <code>/32</code>.</p>
+<div class="tabla-comparativa"><table class="tabla-carrera"><caption>Ejemplos de prefijos CIDR</caption><thead><tr><th scope="col">Prefijo</th><th scope="col">Máscara</th><th scope="col">Hosts</th></tr></thead><tbody><tr><th scope="row">/16</th><td>255.255.0.0</td><td>65 534</td></tr>
+<tr><th scope="row">/24</th><td>255.255.255.0</td><td>254</td></tr>
+<tr><th scope="row">/25</th><td>255.255.255.128</td><td>126</td></tr>
+<tr><th scope="row">/26</th><td>255.255.255.192</td><td>62</td></tr>
+<tr><th scope="row">/27</th><td>255.255.255.224</td><td>30</td></tr>
+<tr><th scope="row">/28</th><td>255.255.255.240</td><td>14</td></tr>
+<tr><th scope="row">/29</th><td>255.255.255.248</td><td>6</td></tr>
+<tr><th scope="row">/30</th><td>255.255.255.252</td><td>2</td></tr></tbody></table></div>
+<p>En <code>192.168.10.0/24</code>, la dirección de red es <code>192.168.10.0</code>, las direcciones de host van de <code>192.168.10.1</code> a <code>192.168.10.254</code> y el broadcast es <code>192.168.10.255</code>.</p>
+<figure class="infografia-articulo"><img src="imagenes/ip-cidr.png" width="581" height="313" loading="lazy" alt="En 192.168.10.100/24, los primeros 24 bits corresponden a la red y los últimos 8 al host. La máscara es 255.255.255.0."><figcaption>Estructura de 192.168.10.100/24, con 24 bits de red y 8 bits de host.</figcaption></figure>
+<h3>Cómo asigna una dirección DHCP</h3>
+<p>En una asignación inicial, el cliente descubre servidores (<strong>DISCOVER</strong>), recibe una oferta (<strong>OFFER</strong>), solicita la dirección (<strong>REQUEST</strong>) y recibe la confirmación (<strong>ACK</strong>). En el ejemplo obtiene <code>192.168.10.100/24</code>, usa <code>192.168.10.1</code> como puerta de enlace y recibe una concesión de 24 horas.</p>
+
+<h2 id="windows">Configurar IPv4 en Windows</h2>
+<p>En la interfaz gráfica, pulsa <kbd>Windows</kbd> + <kbd>R</kbd>, ejecuta <code>ncpa.cpl</code>, abre las propiedades de Ethernet o Wi-Fi y selecciona <strong>Protocolo de Internet versión 4 (TCP/IPv4)</strong>. Puedes conservar DHCP o introducir los valores autorizados para tu red.</p>
+<p>En CMD como administrador, identifica primero el adaptador. Antes de fijar la IP, comprueba que la dirección esté libre y fuera del intervalo dinámico o reservada para ese equipo. Guarda la configuración actual si necesitas recuperarla.</p>
+<pre class="ejemplo-powershell"><code>netsh interface ipv4 show interfaces</code></pre>
+<p>Ejemplo de configuración estática. Sustituye los valores por los de tu red.</p>
+<pre class="ejemplo-powershell"><code>netsh interface ipv4 set address name="Ethernet" source=static address=192.168.10.100 mask=255.255.255.0 gateway=192.168.10.1
+netsh interface ipv4 set dnsservers name="Ethernet" source=static address=1.1.1.1
+netsh interface ipv4 add dnsservers name="Ethernet" address=8.8.8.8 index=2</code></pre>
+<p>Si el adaptador usaba DHCP, estos comandos restauran la asignación automática de dirección y DNS.</p>
+<pre class="ejemplo-powershell"><code>netsh interface ipv4 set address name="Ethernet" source=dhcp
+netsh interface ipv4 set dnsservers name="Ethernet" source=dhcp</code></pre>
+<aside class="banner-publicitario" aria-label="Publicidad" data-banner="articulo-008"><span class="banner-publicitario-etiqueta">Publicidad</span><div data-banner-contenido><strong>Espacio publicitario</strong></div></aside>
+<h2 id="router">Interfaces WAN y LAN</h2>
+<p>La interfaz <strong>WAN</strong> conecta el router con la red externa y la <strong>LAN</strong> con la red local. En un equipo que administras, consulta la puerta de enlace con <code>ipconfig</code>, abre la interfaz de administración, revisa WAN, LAN y DHCP y exporta un respaldo antes de aplicar cambios. Si cambias la subred LAN, posiblemente debas renovar la configuración del equipo y volver a conectarte con la nueva dirección.</p>
+<h2 id="diagnostico">Diagnóstico desde CMD</h2>
+<div class="tabla-comparativa"><table class="tabla-carrera"><caption>Comandos de diagnóstico</caption><thead><tr><th scope="col">Comando</th><th scope="col">Qué muestra</th></tr></thead><tbody><tr><th scope="row">ipconfig /all</th><td>Configuración detallada de los adaptadores</td></tr>
+<tr><th scope="row">ping</th><td>Respuesta ICMP de un destino</td></tr>
+<tr><th scope="row">tracert</th><td>Saltos visibles hasta un destino</td></tr>
+<tr><th scope="row">nslookup</th><td>Respuesta de un servidor DNS</td></tr>
+<tr><th scope="row">arp -a</th><td>Caché local de vecinos IPv4</td></tr>
+<tr><th scope="row">route print</th><td>Tabla de rutas del equipo</td></tr>
+<tr><th scope="row">netstat -ano</th><td>Conexiones, puertos en escucha e identificadores de proceso</td></tr></tbody></table></div>
+<p>Comprueba primero tu configuración, luego el acceso a la puerta de enlace, después el acceso externo por IP y, por último, la resolución de nombres.</p>
+<pre class="ejemplo-powershell"><code>ipconfig /all
+ping 192.168.10.1
+ping 1.1.1.1
+nslookup revistacompilando.com</code></pre>
+<p>Un <code>ping</code> sin respuesta no demuestra por sí solo una desconexión. El equipo, el firewall o un intermediario pueden filtrar ICMP.</p>
+<h2 id="plan">Plan de direccionamiento y buenas prácticas</h2>
+<p>Este ejemplo organiza direcciones dentro de <code>192.168.10.0/24</code>. Cada intervalo debe ajustarse al inventario y mantenerse libre de solapamientos.</p>
+<div class="tabla-comparativa"><table class="tabla-carrera"><caption>Distribución de ejemplo</caption><thead><tr><th scope="col">Dirección o intervalo</th><th scope="col">Uso</th></tr></thead><tbody><tr><th scope="row">.1</th><td>Puerta de enlace</td></tr>
+<tr><th scope="row">.2 a .19</th><td>Switches y puntos de acceso</td></tr>
+<tr><th scope="row">.20 a .29</th><td>Servidores</td></tr>
+<tr><th scope="row">.30 a .39</th><td>Almacenamiento NAS</td></tr>
+<tr><th scope="row">.40 a .49</th><td>Impresoras</td></tr>
+<tr><th scope="row">.50 a .69</th><td>Cámaras IP</td></tr>
+<tr><th scope="row">.100 a .200</th><td>Clientes DHCP</td></tr></tbody></table></div>
+<p>Esta agrupación facilita el inventario, pero el aislamiento entre áreas requiere VLAN, subredes independientes y reglas que controlen el tráfico entre ellas. Documenta asignaciones y reservas, deja espacio para crecer, protege las interfaces de administración, respalda configuraciones y prueba cambios antes de aplicarlos.</p>
+<h2 id="conclusion">Conclusión y conversación</h2>
+<p>Conocer la IP, el prefijo, la puerta de enlace y el DNS permite configurar equipos y acotar fallos en orden. Un plan de direccionamiento documentado ayuda a evitar conflictos y facilita el mantenimiento.</p>
+<p><strong>¿Cómo organizas tus redes de trabajo? ¿Prefieres reservas DHCP o direcciones estáticas para servidores e impresoras?</strong></p>
+<p>Referencias: <a href="https://datatracker.ietf.org/doc/rfc2131/">IETF RFC 2131, DHCP</a> · <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-interface">Microsoft Learn, comandos netsh interface</a>.</p>
+<section class="lecturas-relacionadas" aria-labelledby="rel-ip"><h2 id="rel-ip">Lecturas relacionadas</h2><ul><li><a href="articulo-005.html">Servidor SMTP: cómo se envía el correo</a></li><li><a href="articulo-001.html">Introducción a la Ingeniería en Sistemas Computacionales</a></li></ul></section>
+<nav class="navegacion-articulos" aria-label="Navegación entre artículos"><a href="articulo-007.html">Anterior: Sistemas de bombeo contra incendios</a><a href="index.html">Ver todos los artículos</a></nav></article></main><footer class="site-footer" data-site-footer></footer>
+<script defer src="../js/copiar-comandos.js?v=1"></script>
+<script type="module" src="../js/participacion.js?v=pruebas-1"></script>
+<script type="module" src="/js/banners.js?v=pruebas-1"></script>
+</body></html>
