@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serveur DHCP : la clé de l’automatisation réseau | Compilando</title>
+    <meta name="description" content="Découvrez comment DHCP attribue les adresses via DORA, comment gérer les baux et diagnostiquer les problèmes réseau sous Windows.">
+    <link rel="canonical" href="https://revistacompilando.com/fr/articulos/articulo-009.html">
+    <link rel="icon" type="image/png" sizes="192x192" href="../img/compilando-icono-192.png">
+    <link rel="apple-touch-icon" href="../img/compilando-icono-192.png">
+    <link rel="manifest" href="/site.webmanifest?v=compilando-1">
+    <meta name="theme-color" content="#0f172a">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Compilando">
+    <meta property="og:locale" content="fr_CA">
+    <meta property="og:title" content="Serveur DHCP : la clé de l’automatisation réseau">
+    <meta property="og:description" content="Découvrez comment DHCP attribue les adresses via DORA, comment gérer les baux et diagnostiquer les problèmes réseau sous Windows.">
+    <meta property="og:url" content="https://revistacompilando.com/fr/articulos/articulo-009.html">
+    <meta property="og:image" content="https://revistacompilando.com/articulos/imagenes/dhcp-portada.png">
+    <meta property="og:image:alt" content="Paramètres du serveur DHCP sur un routeur">
+    <link rel="stylesheet" href="/css/style.css?v=ip-1">
+    <script defer src="/js/site.js?v=dhcp-idiomas-1"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Serveur DHCP : la clé de l’automatisation réseau","datePublished":"2026-12-13","mainEntityOfPage":"https://revistacompilando.com/fr/articulos/articulo-009.html"}</script>
+
+    <noscript><style>.imagen-portada-articulo[data-portada-cargando] { visibility: visible; }</style></noscript>
+<script type="module" src="/js/correcciones.js?v=traducciones-originales-1"></script>
+<meta name="google" content="notranslate">
+</head>
+<body>
+<header class="site-header">
+    <nav class="menu" aria-label="Navigation principale">
+        <div class="menu-container">
+            <a class="logo-text" href="../index.html"><img src="../img/compilando-logo.png" alt="Compilando · JHH" width="980" height="204"></a>
+            <button hidden class="menu-toggle" type="button" aria-label="Ouvrir le menu de navigation" aria-controls="menuLinks" aria-expanded="false">☰</button>
+            <div class="menu-links" id="menuLinks">
+                <a href="../index.html">Accueil</a>
+                <a href="../articulos/index.html" aria-current="location">Articles</a>
+                <a href="../sobre-el-autor.html">À propos du magazine</a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="pagina-con-portada"><article class="articulo-detalle" data-articulo="articulo-009"><header class="cabecera-articulo cabecera-con-portada"><img class="imagen-portada-articulo" data-portada-cargando src="/articulos/imagenes/dhcp-portada.png" width="1106" height="537" fetchpriority="high" alt="Écran de configuration DHCP du routeur affichant la plage d’adresses, la durée du bail, la passerelle et les serveurs DNS."><div class="texto-portada-articulo"><span class="etiqueta">Communications</span><h1>Serveur DHCP : la clé de l’automatisation réseau</h1><h2 class="bajada-articulo">Découvrez comment DHCP attribue les adresses via DORA, comment gérer les baux et diagnostiquer les problèmes réseau sous Windows.</h2><div class="meta-publicacion"><a href="index.html?autor=jaime-hernandez-hernandez" rel="author">Ing. Jaime Hernández Hernández</a><span><time datetime="2026-12-13">13 déc. 2026</time></span><span>8 min de lecture</span></div></div></header>
+<p>Dans un bureau qui compte des centaines d’appareils, configurer manuellement chaque adresse IP, masque, passerelle et serveur DNS prend du temps et augmente le risque de doublons. DHCP centralise ces attributions pour que les appareils reçoivent leurs paramètres lors de la connexion.</p>
+<nav class="indice-articulo indice-guia" aria-labelledby="indice-dhcp"><p id="indice-dhcp">Dans cet article</p><ol><li><a href="#que-es-dhcp">Qu’est-ce que DHCP ?</a></li>
+<li><a href="#dora">Le processus DORA</a></li>
+<li><a href="#opciones">Options et baux</a></li>
+<li><a href="#arquitectura">Étendues, réservations et relais</a></li>
+<li><a href="#diagnostico">Diagnostic et sécurité</a></li>
+<li><a href="#infografia-dhcp">Infographie sur le serveur DHCP</a></li>
+<li><a href="#conclusion">Conclusion</a></li></ol></nav>
+<h2 id="que-es-dhcp">Qu’est-ce qu’un serveur DHCP ?</h2>
+<p>Le <strong>protocole de configuration dynamique des hôtes</strong>, défini pour IPv4 dans la RFC 2131, fournit une adresse IP et d’autres paramètres aux clients qui en font la demande. Le serveur écoute sur le <strong>port UDP 67</strong> et le client reçoit les réponses sur le <strong>port UDP 68</strong>.</p>
+<p>DHCP peut fonctionner sur un routeur, un pare-feu ou un serveur sous Windows Server ou Linux, par exemple avec Kea DHCP. Le choix dépend de la taille du réseau et de la nécessité de gérer plusieurs sous-réseaux de façon centralisée.</p>
+<h2 id="dora">Le processus DORA étape par étape</h2>
+<ol><li><strong>Discover.</strong> Le client recherche des serveurs DHCP. S’il n’a pas encore d’adresse, il envoie généralement une diffusion de <code>0.0.0.0</code> à <code>255.255.255.255</code>.</li><li><strong>Offer.</strong> Un serveur propose une adresse IP disponible et les paramètres du sous-réseau. La réponse peut être envoyée en diffusion ou en monodiffusion, selon le cas.</li><li><strong>Request.</strong> Le client demande la configuration de l’offre qu’il a sélectionnée.</li><li><strong>ACK.</strong> Le serveur confirme le bail et transmet les paramètres définitifs.</li></ol>
+<figure class="infografia-articulo"><img src="/articulos/imagenes/dhcp-dora.png" width="548" height="714" loading="lazy" alt="Le client et le serveur DHCP échangent les messages Discover, Offer, Request et ACK."><figcaption>Échange DORA lors de l’attribution initiale d’une adresse IPv4. Les légendes sont en espagnol.</figcaption></figure>
+<h2 id="opciones">Options DHCP et durées des baux</h2>
+<div class="tabla-comparativa"><table class="tabla-carrera"><caption>Options courantes de DHCPv4</caption><thead><tr><th scope="col">Option</th><th scope="col">Paramètre</th><th scope="col">Fonction</th></tr></thead><tbody><tr><th scope="row">1</th><td>Masque de sous-réseau</td><td>Définit le préfixe du réseau local.</td></tr>
+<tr><th scope="row">3</th><td>Routeur ou passerelle par défaut</td><td>Indique le routeur à utiliser pour joindre d’autres réseaux.</td></tr>
+<tr><th scope="row">6</th><td>Serveurs DNS</td><td>Résolvent les noms de domaine.</td></tr>
+<tr><th scope="row">15</th><td>Nom de domaine</td><td>Fournit le suffixe DNS.</td></tr>
+<tr><th scope="row">42</th><td>Serveurs NTP</td><td>Permettent de synchroniser les horloges.</td></tr>
+<tr><th scope="row">51</th><td>Durée du bail</td><td>Indique combien de temps l’adresse peut être utilisée.</td></tr></tbody></table></div>
+<p>Un bail a une durée de validité. Sauf indication contraire du serveur, à <strong>T1</strong> (50 % du bail), le client tente de renouveler son bail auprès du serveur d’origine. À <strong>T2</strong> (87,5 %), il tente de le renouveler auprès de tout serveur DHCP disponible. À l’expiration du bail, le client cesse d’utiliser l’adresse et demande une nouvelle configuration.</p>
+<p>À titre indicatif, un réseau invité peut utiliser des baux d’une à quatre heures, un bureau des baux de 24 heures et un réseau d’appareils stables des baux d’un à sept jours. Ajustez leur durée selon le renouvellement des appareils et la disponibilité des adresses.</p>
+<h2 id="arquitectura">Étendues, réservations, VLAN et relais DHCP</h2>
+<ul><li><strong>Étendue.</strong> Configuration d’un sous-réseau, avec ses plages et ses options.</li><li><strong>Plage dynamique.</strong> Adresses que le serveur peut attribuer, par exemple de <code>192.168.10.100</code> à <code>192.168.10.200</code>.</li><li><strong>Exclusion.</strong> Adresse ou plage de l’étendue exclue de l’attribution dynamique.</li><li><strong>Réservation.</strong> Associe une adresse à un client, généralement via son adresse MAC ou son identifiant DHCP. Si le client utilise une adresse MAC Wi-Fi aléatoire, vérifiez l’identifiant reçu par le serveur avant de réserver.</li></ul>
+<p>Les routeurs ne relaient pas les diffusions locales entre VLAN. Un <strong>agent relais DHCP</strong> reçoit la demande dans le sous-réseau du client et la transmet au serveur central. Sous Cisco IOS, cet exemple se configure sur l’interface de couche 3 qui reçoit les demandes :</p>
+<pre class="ejemplo-powershell"><code>interface GigabitEthernet0/1
+ ip helper-address 192.168.30.10</code></pre>
+<h2 id="diagnostico">Diagnostic et sécurité</h2>
+<h3>Que signifie une adresse 169.254.x.x ?</h3>
+<p>Sous Windows, une adresse <code>169.254.x.x</code> peut indiquer que l’appareil s’est configuré via <strong>APIPA</strong> faute d’avoir obtenu un bail. Ces adresses sont limitées à la liaison locale. Vérifiez le câble ou le Wi-Fi, le VLAN, le relais, le serveur et les adresses encore disponibles.</p>
+<h3>Comment bloquer les serveurs DHCP non autorisés</h3>
+<p>Un serveur DHCP non autorisé peut fournir une passerelle ou un serveur DNS incorrect. Si vos commutateurs prennent en charge le <strong>DHCP snooping</strong>, activez-le sur les VLAN concernés et ne faites confiance qu’aux ports par lesquels doivent arriver les réponses des serveurs ou relais autorisés. Surveillez l’utilisation de la plage et sauvegardez la configuration.</p>
+<h3>Commandes sous Windows</h3>
+<p>Vérifiez d’abord la configuration, le bail et le serveur DHCP :</p>
+<pre class="ejemplo-powershell"><code>ipconfig /all</code></pre>
+<p>Sur une carte qui utilise déjà DHCP, vous pouvez libérer puis renouveler son bail. La libération interrompt la connexion jusqu’au rétablissement d’une configuration valide. Évitez de le faire depuis une session distante qui dépend de cette carte.</p>
+<pre class="ejemplo-powershell"><code>ipconfig /release "Ethernet"
+ipconfig /renew "Ethernet"</code></pre>
+<p>Pour revenir d’une configuration statique à DHCP, exécutez ces commandes dans l’invite de commandes en tant qu’administrateur et remplacez <code>Ethernet</code> par le nom de votre carte :</p>
+<pre class="ejemplo-powershell"><code>netsh interface ipv4 set address name="Ethernet" source=dhcp
+netsh interface ipv4 set dnsservers name="Ethernet" source=dhcp</code></pre>
+<aside class="banner-publicitario" aria-label="Publicité" data-banner="articulo-009"><span class="banner-publicitario-etiqueta">Publicité</span><div data-banner-contenido><strong>Espace publicitaire</strong></div></aside>
+<section class="recurso-infografia" aria-labelledby="infografia-dhcp">
+    <h2 id="infografia-dhcp">Infographie sur le serveur DHCP</h2>
+    <p>Un résumé visuel du processus DORA, des options de configuration et des commandes de diagnostic. L’infographie est en espagnol.</p>
+    <a class="vista-infografia" href="/articulos/imagenes/infografia-servidor-dhcp.png" data-abrir-infografia aria-label="Voir en taille réelle">
+        <img src="/articulos/imagenes/infografia-servidor-dhcp.png" width="1536" height="1024" loading="lazy" decoding="async" alt="Infographie sur le serveur DHCP">
+    </a>
+    <div class="acciones-articulo">
+        <a class="boton-articulo" href="/articulos/imagenes/infografia-servidor-dhcp.png" data-abrir-infografia>Voir en taille réelle</a>
+        <a class="boton-articulo" href="/articulos/imagenes/infografia-servidor-dhcp.png" download="Infografía completa sobre servidor DHCP.png">Télécharger le PNG original</a>
+    </div>
+</section>
+<h2 id="conclusion">Conclusion et discussion</h2>
+<p>DHCP réduit le travail de configuration lorsque les étendues sont bien dimensionnées, les réservations sont documentées et l’accès au service est contrôlé.</p>
+<p><strong>Avez-vous rencontré un serveur DHCP non autorisé ou des adresses APIPA sur votre réseau ? Gérez-vous les étendues sur un serveur central ou sur vos routeurs ou pare-feu ?</strong></p>
+<section class="lecturas-relacionadas" aria-labelledby="rel-dhcp"><h2 id="rel-dhcp">À lire aussi</h2><ul><li><a href="articulo-008.html">Adresses IP : IPv4, IPv6 et masques de sous-réseau</a></li></ul></section>
+<nav class="navegacion-articulos" aria-label="Navigation entre les articles"><a href="articulo-008.html">Précédent : Adresses IP</a><a href="index.html">Voir tous les articles</a></nav></article></main><footer class="site-footer" data-site-footer></footer>
+<script defer src="/js/copiar-comandos.js?v=ip-idiomas-1"></script>
+<script type="module" src="/js/participacion.js?v=pruebas-1"></script>
+<script type="module" src="/js/banners.js?v=pruebas-1"></script>
+<dialog class="visor-infografia" aria-labelledby="titulo-visor-dhcp">
+    <div class="controles-infografia">
+        <h2 id="titulo-visor-dhcp">Infographie sur le serveur DHCP</h2>
+        <div class="zoom-infografia" role="group" aria-label="Zoom de l’infographie">
+            <button type="button" class="boton-articulo" data-zoom-menos aria-label="Réduire le zoom">−</button>
+            <button type="button" class="boton-articulo" data-zoom-mas aria-label="Agrandir">+</button>
+            <button type="button" class="boton-articulo" data-zoom-ajustar>Ajuster</button>
+            <output role="status" data-nivel-zoom></output>
+        </div>
+        <form method="dialog"><button class="boton-articulo" autofocus>Fermer</button></form>
+    </div>
+    <div class="lienzo-infografia" tabindex="0" role="region" aria-label="Image agrandissable. Faites défiler pour la parcourir.">
+        <img width="1536" height="1024" alt="Infographie sur le serveur DHCP">
+    </div>
+</dialog>
+<script defer src="/js/visor-infografia.js"></script>
+</body></html>

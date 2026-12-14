@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DHCP server: the key to network automation | Compilando</title>
+    <meta name="description" content="Learn how DHCP assigns addresses through DORA, how to manage leases and how to diagnose network issues in Windows.">
+    <link rel="canonical" href="https://revistacompilando.com/en/articulos/articulo-009.html">
+    <link rel="icon" type="image/png" sizes="192x192" href="../img/compilando-icono-192.png">
+    <link rel="apple-touch-icon" href="../img/compilando-icono-192.png">
+    <link rel="manifest" href="/site.webmanifest?v=compilando-1">
+    <meta name="theme-color" content="#0f172a">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Compilando">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="DHCP server: the key to network automation">
+    <meta property="og:description" content="Learn how DHCP assigns addresses through DORA, how to manage leases and how to diagnose network issues in Windows.">
+    <meta property="og:url" content="https://revistacompilando.com/en/articulos/articulo-009.html">
+    <meta property="og:image" content="https://revistacompilando.com/articulos/imagenes/dhcp-portada.png">
+    <meta property="og:image:alt" content="DHCP server settings on a router">
+    <link rel="stylesheet" href="/css/style.css?v=ip-1">
+    <script defer src="/js/site.js?v=dhcp-idiomas-1"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"DHCP server: the key to network automation","datePublished":"2026-12-13","mainEntityOfPage":"https://revistacompilando.com/en/articulos/articulo-009.html"}</script>
+
+    <noscript><style>.imagen-portada-articulo[data-portada-cargando] { visibility: visible; }</style></noscript>
+<script type="module" src="/js/correcciones.js?v=traducciones-originales-1"></script>
+<meta name="google" content="notranslate">
+</head>
+<body>
+<header class="site-header">
+    <nav class="menu" aria-label="Main navigation">
+        <div class="menu-container">
+            <a class="logo-text" href="../index.html"><img src="../img/compilando-logo.png" alt="Compilando · JHH" width="980" height="204"></a>
+            <button hidden class="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="menuLinks" aria-expanded="false">☰</button>
+            <div class="menu-links" id="menuLinks">
+                <a href="../index.html">Home</a>
+                <a href="../articulos/index.html" aria-current="location">Articles</a>
+                <a href="../sobre-el-autor.html">About the magazine</a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="pagina-con-portada"><article class="articulo-detalle" data-articulo="articulo-009"><header class="cabecera-articulo cabecera-con-portada"><img class="imagen-portada-articulo" data-portada-cargando src="/articulos/imagenes/dhcp-portada.png" width="1106" height="537" fetchpriority="high" alt="Router DHCP settings showing the address pool, lease time, gateway and DNS servers."><div class="texto-portada-articulo"><span class="etiqueta">Communications</span><h1>DHCP server: the key to network automation</h1><h2 class="bajada-articulo">Learn how DHCP assigns addresses through DORA, how to manage leases and how to diagnose network issues in Windows.</h2><div class="meta-publicacion"><a href="index.html?autor=jaime-hernandez-hernandez" rel="author">Ing. Jaime Hernández Hernández</a><span><time datetime="2026-12-13">December 13, 2026</time></span><span>8 min read</span></div></div></header>
+<p>In an office with hundreds of devices, manually setting each IP address, subnet mask, gateway and DNS server takes time and increases the risk of duplicate addresses. DHCP centralizes these assignments so devices receive their settings when they connect.</p>
+<nav class="indice-articulo indice-guia" aria-labelledby="indice-dhcp"><p id="indice-dhcp">In this article</p><ol><li><a href="#que-es-dhcp">What DHCP is</a></li>
+<li><a href="#dora">The DORA process</a></li>
+<li><a href="#opciones">Options and leases</a></li>
+<li><a href="#arquitectura">Scopes, reservations and relays</a></li>
+<li><a href="#diagnostico">Troubleshooting and security</a></li>
+<li><a href="#infografia-dhcp">DHCP server infographic</a></li>
+<li><a href="#conclusion">Conclusion</a></li></ol></nav>
+<h2 id="que-es-dhcp">What is a DHCP server?</h2>
+<p>The <strong>Dynamic Host Configuration Protocol</strong>, defined for IPv4 in RFC 2131, provides IP addresses and other settings to clients that request them. The server listens on <strong>UDP port 67</strong>, and clients receive replies on <strong>UDP port 68</strong>.</p>
+<p>DHCP can run on a router, a firewall, or a server running Windows Server or Linux, for example with Kea DHCP. The choice depends on the network’s size and whether several subnets need to be managed centrally.</p>
+<h2 id="dora">The DORA process step by step</h2>
+<ol><li><strong>Discover.</strong> The client looks for DHCP servers. If it does not have an address yet, it usually broadcasts from <code>0.0.0.0</code> to <code>255.255.255.255</code>.</li><li><strong>Offer.</strong> A server offers an available IP address and subnet settings. Depending on the case, the reply may be broadcast or unicast.</li><li><strong>Request.</strong> The client requests the configuration from its chosen offer.</li><li><strong>ACK.</strong> The server confirms the lease and sends the final settings.</li></ol>
+<figure class="infografia-articulo"><img src="/articulos/imagenes/dhcp-dora.png" width="548" height="714" loading="lazy" alt="DHCP client and server exchange Discover, Offer, Request and ACK messages."><figcaption>The DORA exchange for initial IPv4 address assignment. Diagram labels are in Spanish.</figcaption></figure>
+<h2 id="opciones">DHCP options and lease durations</h2>
+<div class="tabla-comparativa"><table class="tabla-carrera"><caption>Common DHCPv4 options</caption><thead><tr><th scope="col">Option</th><th scope="col">Parameter</th><th scope="col">Purpose</th></tr></thead><tbody><tr><th scope="row">1</th><td>Subnet mask</td><td>Defines the local network prefix.</td></tr>
+<tr><th scope="row">3</th><td>Router or default gateway</td><td>Identifies the router used to reach other networks.</td></tr>
+<tr><th scope="row">6</th><td>DNS servers</td><td>Resolve domain names.</td></tr>
+<tr><th scope="row">15</th><td>Domain name</td><td>Provides the DNS suffix.</td></tr>
+<tr><th scope="row">42</th><td>NTP servers</td><td>Synchronize clocks.</td></tr>
+<tr><th scope="row">51</th><td>Lease duration</td><td>Specifies how long the address can be used.</td></tr></tbody></table></div>
+<p>A lease has an expiration time. Unless the server specifies other values, at <strong>T1</strong> (50% of the lease) the client tries to renew with the original server. At <strong>T2</strong> (87.5%), it tries to rebind with any available DHCP server. If the lease expires, the client stops using the address and requests configuration again.</p>
+<p>As a starting point, a guest network may use one- to four-hour leases, an office may use 24 hours, and a network with stable devices may use one to seven days. Adjust the duration to device turnover and address availability.</p>
+<h2 id="arquitectura">Scopes, reservations, VLANs and DHCP relay</h2>
+<ul><li><strong>Scope.</strong> A subnet’s configuration, including its ranges and options.</li><li><strong>Dynamic pool.</strong> Addresses the server can assign, such as <code>192.168.10.100</code> to <code>192.168.10.200</code>.</li><li><strong>Exclusion.</strong> An address or range in the scope kept out of dynamic allocation.</li><li><strong>Reservation.</strong> Binds an address to a client, usually by MAC address or DHCP client identifier. If it uses a randomized Wi-Fi MAC address, check which identifier the server receives before making the reservation.</li></ul>
+<p>Routers do not forward local broadcasts between VLANs. A <strong>DHCP relay agent</strong> receives requests on the client’s subnet and forwards them to the central server. On Cisco IOS, configure this example on the Layer 3 interface that receives the requests:</p>
+<pre class="ejemplo-powershell"><code>interface GigabitEthernet0/1
+ ip helper-address 192.168.30.10</code></pre>
+<h2 id="diagnostico">Troubleshooting and security</h2>
+<h3>What a 169.254.x.x address means</h3>
+<p>In Windows, a <code>169.254.x.x</code> address may indicate that the computer used <strong>APIPA</strong> after failing to obtain a lease. These are link-local addresses. Check the cable or Wi-Fi, the VLAN, the relay, the server and the pool’s remaining addresses.</p>
+<h3>How to prevent unauthorized DHCP servers</h3>
+<p>An unauthorized DHCP server can hand out an incorrect gateway or DNS server. If your switches support <strong>DHCP snooping</strong>, enable it on the relevant VLANs and trust only ports where replies from authorized servers or relays should enter. Monitor pool usage and back up the configuration.</p>
+<h3>Windows commands</h3>
+<p>First, check the configuration, lease and DHCP server:</p>
+<pre class="ejemplo-powershell"><code>ipconfig /all</code></pre>
+<p>On an adapter already using DHCP, you can release and renew its lease. Releasing it interrupts connectivity until valid settings are restored. Avoid doing this from a remote session that depends on that adapter.</p>
+<pre class="ejemplo-powershell"><code>ipconfig /release "Ethernet"
+ipconfig /renew "Ethernet"</code></pre>
+<p>To switch from a static configuration back to DHCP, run these commands as administrator in Command Prompt and replace <code>Ethernet</code> with your adapter name:</p>
+<pre class="ejemplo-powershell"><code>netsh interface ipv4 set address name="Ethernet" source=dhcp
+netsh interface ipv4 set dnsservers name="Ethernet" source=dhcp</code></pre>
+<aside class="banner-publicitario" aria-label="Advertising" data-banner="articulo-009"><span class="banner-publicitario-etiqueta">Advertising</span><div data-banner-contenido><strong>Advertising space</strong></div></aside>
+<section class="recurso-infografia" aria-labelledby="infografia-dhcp">
+    <h2 id="infografia-dhcp">DHCP server infographic</h2>
+    <p>A visual summary of DORA, configuration options and diagnostic commands. The infographic is in Spanish.</p>
+    <a class="vista-infografia" href="/articulos/imagenes/infografia-servidor-dhcp.png" data-abrir-infografia aria-label="View full size">
+        <img src="/articulos/imagenes/infografia-servidor-dhcp.png" width="1536" height="1024" loading="lazy" decoding="async" alt="DHCP server infographic">
+    </a>
+    <div class="acciones-articulo">
+        <a class="boton-articulo" href="/articulos/imagenes/infografia-servidor-dhcp.png" data-abrir-infografia>View full size</a>
+        <a class="boton-articulo" href="/articulos/imagenes/infografia-servidor-dhcp.png" download="Infografía completa sobre servidor DHCP.png">Download original PNG</a>
+    </div>
+</section>
+<h2 id="conclusion">Conclusion and discussion</h2>
+<p>DHCP reduces configuration work when scopes are sized appropriately, reservations are documented and access to the service is controlled.</p>
+<p><strong>Have you encountered an unauthorized DHCP server or APIPA addresses on your network? Do you manage scopes on a central server or on routers or firewalls?</strong></p>
+<section class="lecturas-relacionadas" aria-labelledby="rel-dhcp"><h2 id="rel-dhcp">Related reading</h2><ul><li><a href="articulo-008.html">IP addresses: IPv4, IPv6 and subnet masks</a></li></ul></section>
+<nav class="navegacion-articulos" aria-label="Article navigation"><a href="articulo-008.html">Previous: IP addresses</a><a href="index.html">View all articles</a></nav></article></main><footer class="site-footer" data-site-footer></footer>
+<script defer src="/js/copiar-comandos.js?v=ip-idiomas-1"></script>
+<script type="module" src="/js/participacion.js?v=pruebas-1"></script>
+<script type="module" src="/js/banners.js?v=pruebas-1"></script>
+<dialog class="visor-infografia" aria-labelledby="titulo-visor-dhcp">
+    <div class="controles-infografia">
+        <h2 id="titulo-visor-dhcp">DHCP server infographic</h2>
+        <div class="zoom-infografia" role="group" aria-label="Infographic zoom">
+            <button type="button" class="boton-articulo" data-zoom-menos aria-label="Zoom out">−</button>
+            <button type="button" class="boton-articulo" data-zoom-mas aria-label="Zoom in">+</button>
+            <button type="button" class="boton-articulo" data-zoom-ajustar>Fit</button>
+            <output role="status" data-nivel-zoom></output>
+        </div>
+        <form method="dialog"><button class="boton-articulo" autofocus>Close</button></form>
+    </div>
+    <div class="lienzo-infografia" tabindex="0" role="region" aria-label="Zoomable image. Scroll to explore it.">
+        <img width="1536" height="1024" alt="DHCP server infographic">
+    </div>
+</dialog>
+<script defer src="/js/visor-infografia.js"></script>
+</body></html>
