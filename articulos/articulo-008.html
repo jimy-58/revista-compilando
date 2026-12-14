@@ -53,6 +53,7 @@
 <li><a href="#diagnostico">Diagnóstico desde CMD</a></li>
 <li><a href="#plan">Plan de direccionamiento y buenas prácticas</a></li>
 <li><a href="#conclusion">Conclusión y conversación</a></li>
+<li><a href="#infografia-ip">Infografía de direcciones IP</a></li>
 </ol></nav>
 <h2 id="direccionamiento">Qué es una dirección IP</h2>
 <p>Una dirección IP es un identificador lógico asignado a una <strong>interfaz de red</strong>. Los paquetes IP incluyen direcciones de origen y destino. Los routers usan la dirección de destino y sus tablas de rutas para decidir por dónde reenviar cada paquete. Un equipo puede tener varias interfaces y varias direcciones.</p>
@@ -137,9 +138,36 @@ nslookup revistacompilando.com</code></pre>
 <p>Conocer la IP, el prefijo, la puerta de enlace y el DNS permite configurar equipos y acotar fallos en orden. Un plan de direccionamiento documentado ayuda a evitar conflictos y facilita el mantenimiento.</p>
 <p><strong>¿Cómo organizas tus redes de trabajo? ¿Prefieres reservas DHCP o direcciones estáticas para servidores e impresoras?</strong></p>
 <p>Referencias: <a href="https://datatracker.ietf.org/doc/rfc2131/">IETF RFC 2131, DHCP</a> · <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-interface">Microsoft Learn, comandos netsh interface</a>.</p>
+<section class="recurso-infografia" aria-labelledby="infografia-ip">
+    <h2 id="infografia-ip">Infografía de direcciones IP</h2>
+    <p>Consulta en una sola vista IPv4 e IPv6, las redes públicas y privadas, la configuración IP y el diagnóstico en Windows.</p>
+    <a class="vista-infografia" href="/articulos/imagenes/infografia-direcciones-ip.png" data-abrir-infografia aria-label="Ver a tamaño completo">
+        <img src="/articulos/imagenes/infografia-direcciones-ip.png" width="1536" height="1024" loading="lazy" decoding="async" alt="Infografía de direcciones IP">
+    </a>
+    <div class="acciones-articulo">
+        <a class="boton-articulo" href="/articulos/imagenes/infografia-direcciones-ip.png" data-abrir-infografia>Ver a tamaño completo</a>
+        <a class="boton-articulo" href="/articulos/imagenes/infografia-direcciones-ip.png" download="Infografía sobre direcciones IP y redes.png">Descargar PNG original</a>
+    </div>
+</section>
 <section class="lecturas-relacionadas" aria-labelledby="rel-ip"><h2 id="rel-ip">Lecturas relacionadas</h2><ul><li><a href="articulo-005.html">Servidor SMTP: cómo se envía el correo</a></li><li><a href="articulo-001.html">Introducción a la Ingeniería en Sistemas Computacionales</a></li></ul></section>
 <nav class="navegacion-articulos" aria-label="Navegación entre artículos"><a href="articulo-007.html">Anterior: Sistemas de bombeo contra incendios</a><a href="index.html">Ver todos los artículos</a></nav></article></main><footer class="site-footer" data-site-footer></footer>
 <script defer src="../js/copiar-comandos.js?v=1"></script>
 <script type="module" src="../js/participacion.js?v=pruebas-1"></script>
 <script type="module" src="/js/banners.js?v=pruebas-1"></script>
+<dialog class="visor-infografia" aria-labelledby="titulo-visor-ip">
+    <div class="controles-infografia">
+        <h2 id="titulo-visor-ip">Infografía de direcciones IP</h2>
+        <div class="zoom-infografia" role="group" aria-label="Zoom de la infografía">
+            <button type="button" class="boton-articulo" data-zoom-menos aria-label="Reducir zoom">−</button>
+            <button type="button" class="boton-articulo" data-zoom-mas aria-label="Aumentar zoom">+</button>
+            <button type="button" class="boton-articulo" data-zoom-ajustar>Ajustar</button>
+            <output role="status" data-nivel-zoom></output>
+        </div>
+        <form method="dialog"><button class="boton-articulo" autofocus>Cerrar</button></form>
+    </div>
+    <div class="lienzo-infografia" tabindex="0" role="region" aria-label="Imagen ampliable. Desplázate para recorrerla.">
+        <img width="1536" height="1024" alt="Infografía de direcciones IP">
+    </div>
+</dialog>
+<script defer src="/js/visor-infografia.js"></script>
 </body></html>

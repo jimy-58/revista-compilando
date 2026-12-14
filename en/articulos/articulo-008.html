@@ -53,6 +53,7 @@
 <li><a href="#diagnostico">Troubleshooting in Command Prompt</a></li>
 <li><a href="#plan">Addressing plan and best practices</a></li>
 <li><a href="#conclusion">Conclusion and discussion</a></li>
+<li><a href="#infografia-ip">IP addresses infographic</a></li>
 </ol></nav>
 <h2 id="direccionamiento">What is an IP address?</h2>
 <p>An IP address is a logical identifier assigned to a <strong>network interface</strong>. IP packets carry source and destination addresses. Routers use the destination address and their routing tables to decide where to forward each packet. A device can have multiple interfaces and addresses.</p>
@@ -137,9 +138,36 @@ nslookup revistacompilando.com</code></pre>
 <p>Knowing the IP address, prefix, gateway and DNS settings helps you configure devices and narrow down faults systematically. A documented addressing plan prevents conflicts and simplifies maintenance.</p>
 <p><strong>How do you organize your work networks? Do you prefer DHCP reservations or static addresses for servers and printers?</strong></p>
 <p>References: <a href="https://datatracker.ietf.org/doc/rfc2131/">IETF RFC 2131, DHCP</a> · <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-interface">Microsoft Learn, netsh interface commands</a>.</p>
+<section class="recurso-infografia" aria-labelledby="infografia-ip">
+    <h2 id="infografia-ip">IP addresses infographic</h2>
+    <p>A visual overview of IPv4 and IPv6, public and private networks, IP configuration and Windows diagnostics. The infographic is in Spanish.</p>
+    <a class="vista-infografia" href="/articulos/imagenes/infografia-direcciones-ip.png" data-abrir-infografia aria-label="View full size">
+        <img src="/articulos/imagenes/infografia-direcciones-ip.png" width="1536" height="1024" loading="lazy" decoding="async" alt="IP addresses infographic">
+    </a>
+    <div class="acciones-articulo">
+        <a class="boton-articulo" href="/articulos/imagenes/infografia-direcciones-ip.png" data-abrir-infografia>View full size</a>
+        <a class="boton-articulo" href="/articulos/imagenes/infografia-direcciones-ip.png" download="Infografía sobre direcciones IP y redes.png">Download original PNG</a>
+    </div>
+</section>
 <section class="lecturas-relacionadas" aria-labelledby="rel-ip"><h2 id="rel-ip">Related reading</h2><ul><li><a href="articulo-005.html">SMTP server: how email is sent</a></li><li><a href="articulo-001.html">Introduction to Computer Systems Engineering</a></li></ul></section>
 <nav class="navegacion-articulos" aria-label="Article navigation"><a href="articulo-007.html">Previous: Fire pumping systems</a><a href="index.html">View all articles</a></nav></article></main><footer class="site-footer" data-site-footer></footer>
 <script defer src="/js/copiar-comandos.js?v=ip-idiomas-1"></script>
 <script type="module" src="/js/participacion.js?v=pruebas-1"></script>
 <script type="module" src="/js/banners.js?v=pruebas-1"></script>
+<dialog class="visor-infografia" aria-labelledby="titulo-visor-ip">
+    <div class="controles-infografia">
+        <h2 id="titulo-visor-ip">IP addresses infographic</h2>
+        <div class="zoom-infografia" role="group" aria-label="Infographic zoom">
+            <button type="button" class="boton-articulo" data-zoom-menos aria-label="Zoom out">−</button>
+            <button type="button" class="boton-articulo" data-zoom-mas aria-label="Zoom in">+</button>
+            <button type="button" class="boton-articulo" data-zoom-ajustar>Fit</button>
+            <output role="status" data-nivel-zoom></output>
+        </div>
+        <form method="dialog"><button class="boton-articulo" autofocus>Close</button></form>
+    </div>
+    <div class="lienzo-infografia" tabindex="0" role="region" aria-label="Zoomable image. Scroll to explore it.">
+        <img width="1536" height="1024" alt="IP addresses infographic">
+    </div>
+</dialog>
+<script defer src="/js/visor-infografia.js"></script>
 </body></html>
