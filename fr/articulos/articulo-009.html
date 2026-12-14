@@ -16,7 +16,7 @@
     <meta property="og:title" content="Serveur DHCP : la clé de l’automatisation réseau">
     <meta property="og:description" content="Découvrez comment DHCP attribue les adresses via DORA, comment gérer les baux et diagnostiquer les problèmes réseau sous Windows.">
     <meta property="og:url" content="https://revistacompilando.com/fr/articulos/articulo-009.html">
-    <meta property="og:image" content="https://revistacompilando.com/articulos/imagenes/dhcp-portada.png">
+    <meta property="og:image" content="https://revistacompilando.com/articulos/imagenes/dhcp-portada-fr.png">
     <meta property="og:image:alt" content="Paramètres du serveur DHCP sur un routeur">
     <link rel="stylesheet" href="/css/style.css?v=ip-1">
     <script defer src="/js/site.js?v=dhcp-idiomas-1"></script>
@@ -41,7 +41,7 @@
     </nav>
 </header>
 
-<main class="pagina-con-portada"><article class="articulo-detalle" data-articulo="articulo-009"><header class="cabecera-articulo cabecera-con-portada"><img class="imagen-portada-articulo" data-portada-cargando src="/articulos/imagenes/dhcp-portada.png" width="1106" height="537" fetchpriority="high" alt="Écran de configuration DHCP du routeur affichant la plage d’adresses, la durée du bail, la passerelle et les serveurs DNS."><div class="texto-portada-articulo"><span class="etiqueta">Communications</span><h1>Serveur DHCP : la clé de l’automatisation réseau</h1><h2 class="bajada-articulo">Découvrez comment DHCP attribue les adresses via DORA, comment gérer les baux et diagnostiquer les problèmes réseau sous Windows.</h2><div class="meta-publicacion"><a href="index.html?autor=jaime-hernandez-hernandez" rel="author">Ing. Jaime Hernández Hernández</a><span><time datetime="2026-12-13">13 déc. 2026</time></span><span>8 min de lecture</span></div></div></header>
+<main class="pagina-con-portada"><article class="articulo-detalle" data-articulo="articulo-009"><header class="cabecera-articulo cabecera-con-portada"><img class="imagen-portada-articulo" data-portada-cargando src="/articulos/imagenes/dhcp-portada-fr.png" width="1106" height="537" fetchpriority="high" alt="Écran de configuration DHCP du routeur affichant la plage d’adresses, la durée du bail, la passerelle et les serveurs DNS."><div class="texto-portada-articulo"><span class="etiqueta">Communications</span><h1>Serveur DHCP : la clé de l’automatisation réseau</h1><h2 class="bajada-articulo">Découvrez comment DHCP attribue les adresses via DORA, comment gérer les baux et diagnostiquer les problèmes réseau sous Windows.</h2><div class="meta-publicacion"><a href="index.html?autor=jaime-hernandez-hernandez" rel="author">Ing. Jaime Hernández Hernández</a><span><time datetime="2026-12-13">13 déc. 2026</time></span><span>8 min de lecture</span></div></div></header>
 <p>Dans un bureau qui compte des centaines d’appareils, configurer manuellement chaque adresse IP, masque, passerelle et serveur DNS prend du temps et augmente le risque de doublons. DHCP centralise ces attributions pour que les appareils reçoivent leurs paramètres lors de la connexion.</p>
 <nav class="indice-articulo indice-guia" aria-labelledby="indice-dhcp"><p id="indice-dhcp">Dans cet article</p><ol><li><a href="#que-es-dhcp">Qu’est-ce que DHCP ?</a></li>
 <li><a href="#dora">Le processus DORA</a></li>
@@ -55,7 +55,7 @@
 <p>DHCP peut fonctionner sur un routeur, un pare-feu ou un serveur sous Windows Server ou Linux, par exemple avec Kea DHCP. Le choix dépend de la taille du réseau et de la nécessité de gérer plusieurs sous-réseaux de façon centralisée.</p>
 <h2 id="dora">Le processus DORA étape par étape</h2>
 <ol><li><strong>Discover.</strong> Le client recherche des serveurs DHCP. S’il n’a pas encore d’adresse, il envoie généralement une diffusion de <code>0.0.0.0</code> à <code>255.255.255.255</code>.</li><li><strong>Offer.</strong> Un serveur propose une adresse IP disponible et les paramètres du sous-réseau. La réponse peut être envoyée en diffusion ou en monodiffusion, selon le cas.</li><li><strong>Request.</strong> Le client demande la configuration de l’offre qu’il a sélectionnée.</li><li><strong>ACK.</strong> Le serveur confirme le bail et transmet les paramètres définitifs.</li></ol>
-<figure class="infografia-articulo"><img src="/articulos/imagenes/dhcp-dora.png" width="548" height="714" loading="lazy" alt="Le client et le serveur DHCP échangent les messages Discover, Offer, Request et ACK."><figcaption>Échange DORA lors de l’attribution initiale d’une adresse IPv4. Les légendes sont en espagnol.</figcaption></figure>
+<figure class="infografia-articulo"><img src="/articulos/imagenes/dhcp-dora-fr.png" width="548" height="714" loading="lazy" alt="Le client et le serveur DHCP échangent les messages Discover, Offer, Request et ACK."><figcaption>Échange DORA lors de l’attribution initiale d’une adresse IPv4.</figcaption></figure>
 <h2 id="opciones">Options DHCP et durées des baux</h2>
 <div class="tabla-comparativa"><table class="tabla-carrera"><caption>Options courantes de DHCPv4</caption><thead><tr><th scope="col">Option</th><th scope="col">Paramètre</th><th scope="col">Fonction</th></tr></thead><tbody><tr><th scope="row">1</th><td>Masque de sous-réseau</td><td>Définit le préfixe du réseau local.</td></tr>
 <tr><th scope="row">3</th><td>Routeur ou passerelle par défaut</td><td>Indique le routeur à utiliser pour joindre d’autres réseaux.</td></tr>
@@ -87,13 +87,13 @@ netsh interface ipv4 set dnsservers name="Ethernet" source=dhcp</code></pre>
 <aside class="banner-publicitario" aria-label="Publicité" data-banner="articulo-009"><span class="banner-publicitario-etiqueta">Publicité</span><div data-banner-contenido><strong>Espace publicitaire</strong></div></aside>
 <section class="recurso-infografia" aria-labelledby="infografia-dhcp">
     <h2 id="infografia-dhcp">Infographie sur le serveur DHCP</h2>
-    <p>Un résumé visuel du processus DORA, des options de configuration et des commandes de diagnostic. L’infographie est en espagnol.</p>
-    <a class="vista-infografia" href="/articulos/imagenes/infografia-servidor-dhcp.png" data-abrir-infografia aria-label="Voir en taille réelle">
-        <img src="/articulos/imagenes/infografia-servidor-dhcp.png" width="1536" height="1024" loading="lazy" decoding="async" alt="Infographie sur le serveur DHCP">
+    <p>Un résumé visuel du processus DORA, des options de configuration et des commandes de diagnostic.</p>
+    <a class="vista-infografia" href="/articulos/imagenes/infografia-servidor-dhcp-fr.png" data-abrir-infografia aria-label="Voir en taille réelle">
+        <img src="/articulos/imagenes/infografia-servidor-dhcp-fr.png" width="1536" height="1024" loading="lazy" decoding="async" alt="Infographie sur le serveur DHCP">
     </a>
     <div class="acciones-articulo">
-        <a class="boton-articulo" href="/articulos/imagenes/infografia-servidor-dhcp.png" data-abrir-infografia>Voir en taille réelle</a>
-        <a class="boton-articulo" href="/articulos/imagenes/infografia-servidor-dhcp.png" download="Infografía completa sobre servidor DHCP.png">Télécharger le PNG original</a>
+        <a class="boton-articulo" href="/articulos/imagenes/infografia-servidor-dhcp-fr.png" data-abrir-infografia>Voir en taille réelle</a>
+        <a class="boton-articulo" href="/articulos/imagenes/infografia-servidor-dhcp-fr.png" download="dhcp-infographic-fr.png">Télécharger le PNG</a>
     </div>
 </section>
 <h2 id="conclusion">Conclusion et discussion</h2>
