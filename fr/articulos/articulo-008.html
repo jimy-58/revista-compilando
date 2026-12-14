@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adresses IP : le fondement des communications réseau | Compilando</title>
+    <meta name="description" content="Découvrez IPv4, IPv6, les masques de sous-réseau, le DHCP et le diagnostic réseau sous Windows.">
+    <link rel="canonical" href="https://revistacompilando.com/fr/articulos/articulo-008.html">
+    <link rel="icon" type="image/png" sizes="192x192" href="../img/compilando-icono-192.png">
+    <link rel="apple-touch-icon" href="../img/compilando-icono-192.png">
+    <link rel="manifest" href="/site.webmanifest?v=compilando-1">
+    <meta name="theme-color" content="#0f172a">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Compilando">
+    <meta property="og:locale" content="fr_CA">
+    <meta property="og:title" content="Adresses IP : le fondement des communications réseau">
+    <meta property="og:description" content="Découvrez IPv4, IPv6, les masques de sous-réseau, le DHCP et le diagnostic réseau sous Windows.">
+    <meta property="og:url" content="https://revistacompilando.com/fr/articulos/articulo-008.html">
+    <meta property="og:image" content="https://revistacompilando.com/articulos/imagenes/ip-portada.png">
+    <meta property="og:image:alt" content="Sortie d’ipconfig sous Windows">
+    <link rel="stylesheet" href="/css/style.css?v=ip-1">
+    <script defer src="/js/site.js?v=ip-idiomas-1"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Adresses IP : le fondement des communications réseau","datePublished":"2026-12-14","mainEntityOfPage":"https://revistacompilando.com/fr/articulos/articulo-008.html"}</script>
+
+    <noscript><style>.imagen-portada-articulo[data-portada-cargando] { visibility: visible; }</style></noscript>
+<script type="module" src="/js/correcciones.js?v=traducciones-originales-1"></script>
+</head>
+<body>
+<header class="site-header">
+    <nav class="menu" aria-label="Navigation principale">
+        <div class="menu-container">
+            <a class="logo-text" href="../index.html"><img src="../img/compilando-logo.png" alt="Compilando · JHH" width="980" height="204"></a>
+            <button hidden class="menu-toggle" type="button" aria-label="Ouvrir le menu de navigation" aria-controls="menuLinks" aria-expanded="false">☰</button>
+            <div class="menu-links" id="menuLinks">
+                <a href="../index.html">Accueil</a>
+                <a href="../articulos/index.html" aria-current="location">Articles</a>
+                <a href="../sobre-el-autor.html">À propos du magazine</a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="pagina-con-portada"><article class="articulo-detalle" data-articulo="articulo-008"><header class="cabecera-articulo cabecera-con-portada"><img class="imagen-portada-articulo" data-portada-cargando src="/articulos/imagenes/ip-portada.png" width="970" height="392" fetchpriority="high" alt="Sortie d’ipconfig indiquant l’adresse IPv4, le masque et la passerelle d’un adaptateur Ethernet."><div class="texto-portada-articulo"><span class="etiqueta">Communications</span><h1>Adresses IP : le fondement des communications réseau</h1><h2 class="bajada-articulo">Découvrez IPv4, IPv6, les masques de sous-réseau, le DHCP et le diagnostic réseau sous Windows.</h2><div class="meta-publicacion"><a href="index.html?autor=jaime-hernandez-hernandez" rel="author">Ing. Jaime Hernández Hernández</a><span><time datetime="2026-12-14">14 déc. 2026</time></span><span>9 min de lecture</span></div></div></header>
+<p>Votre appareil est connecté au Wi-Fi, mais une application ne s’ouvre pas. Avant de modifier les paramètres au hasard, vérifiez son adresse IP, sa passerelle par défaut et la réponse de son serveur DNS. Ces informations aident à distinguer un problème local d’une panne de connexion à Internet ou de résolution de noms.</p>
+<nav class="indice-articulo indice-guia" aria-labelledby="indice-ip"><p id="indice-ip">Dans cet article</p><ol>
+<li><a href="#direccionamiento">Qu’est-ce qu’une adresse IP ?</a></li>
+<li><a href="#versiones">IPv4, IPv6 et double pile</a></li>
+<li><a href="#nat">Adresses publiques, privées et NAT</a></li>
+<li><a href="#mac">Adresse IP et adresse MAC</a></li>
+<li><a href="#cidr">Masques de sous-réseau, CIDR et DHCP</a></li>
+<li><a href="#windows">Configurer IPv4 sous Windows</a></li>
+<li><a href="#router">Interfaces WAN et LAN</a></li>
+<li><a href="#diagnostico">Diagnostic dans l’invite de commandes</a></li>
+<li><a href="#plan">Plan d’adressage et bonnes pratiques</a></li>
+<li><a href="#conclusion">Conclusion et discussion</a></li>
+</ol></nav>
+<h2 id="direccionamiento">Qu’est-ce qu’une adresse IP ?</h2>
+<p>Une adresse IP est un identifiant logique attribué à une <strong>interface réseau</strong>. Les paquets IP contiennent les adresses source et destination. Les routeurs utilisent l’adresse de destination et leurs tables de routage pour déterminer où transmettre chaque paquet. Un appareil peut avoir plusieurs interfaces et plusieurs adresses.</p>
+<p>IP fonctionne à la <strong>couche 3</strong> du modèle OSI. La couche physique transporte les signaux, la couche liaison de données permet la communication sur la liaison locale et la couche réseau achemine les paquets entre réseaux. IP ne garantit pas la livraison. Une application qui a besoin d’un flux fiable et ordonné peut utiliser un protocole de transport comme TCP.</p>
+<div class="tabla-comparativa"><table class="tabla-carrera"><caption>Couches du modèle OSI</caption><thead><tr><th scope="col">Couche</th><th scope="col">Fonction</th></tr></thead><tbody><tr><th scope="row">7 · Application</th><td>Services réseau pour les applications</td></tr>
+<tr><th scope="row">6 · Présentation</th><td>Représentation et transformation des données</td></tr>
+<tr><th scope="row">5 · Session</th><td>Gestion des sessions</td></tr>
+<tr><th scope="row">4 · Transport</th><td>Communication entre processus</td></tr>
+<tr><th scope="row">3 · Réseau</th><td>Adressage logique et routage</td></tr>
+<tr><th scope="row">2 · Liaison de données</th><td>Communication sur la liaison locale</td></tr>
+<tr><th scope="row">1 · Physique</th><td>Transmission des signaux</td></tr></tbody></table></div>
+<h2 id="versiones">IPv4, IPv6 et double pile</h2>
+<p><strong>IPv4</strong> utilise 32 bits représentés par quatre octets en notation décimale. <strong>IPv6</strong> utilise 128 bits en notation hexadécimale. En IPv6, <code>::</code> peut abréger une suite de groupes de zéros une seule fois par adresse. Un réseau à <strong>double pile</strong> utilise IPv4 et IPv6 en parallèle.</p>
+<div class="tabla-comparativa"><table class="tabla-carrera"><caption>Comparaison des versions IP</caption><thead><tr><th scope="col">Caractéristique</th><th scope="col">IPv4</th><th scope="col">IPv6</th></tr></thead><tbody><tr><th scope="row">Longueur</th><td>32 bits</td><td>128 bits</td></tr>
+<tr><th scope="row">Notation</th><td>Décimale avec des points</td><td>Hexadécimale avec des deux-points</td></tr>
+<tr><th scope="row">Espace d’adressage</th><td>2³²</td><td>2¹²⁸</td></tr>
+<tr><th scope="row">Exemple</th><td>192.168.10.100</td><td>2001:db8::1</td></tr>
+<tr><th scope="row">Broadcast</th><td>Oui</td><td>Non</td></tr></tbody></table></div>
+<h2 id="nat">Adresses publiques, privées et NAT</h2>
+<p>Une adresse IP publique peut être annoncée sur Internet. Les adresses IPv4 privées sont réutilisées dans les réseaux internes et ne sont pas routées sur l’Internet public. Une adresse publique ne rend pas à elle seule un service accessible. Le pare-feu et la configuration de l’appareil interviennent aussi.</p>
+<div class="tabla-comparativa"><table class="tabla-carrera"><caption>Plages IPv4 privées</caption><thead><tr><th scope="col">Bloc</th><th scope="col">Plage</th></tr></thead><tbody><tr><th scope="row">10.0.0.0/8</th><td>10.0.0.0 – 10.255.255.255</td></tr>
+<tr><th scope="row">172.16.0.0/12</th><td>172.16.0.0 – 172.31.255.255</td></tr>
+<tr><th scope="row">192.168.0.0/16</th><td>192.168.0.0 – 192.168.255.255</td></tr></tbody></table></div>
+<p>Le <strong>NAT</strong> traduit les adresses. Le <strong>PAT</strong> traduit aussi les ports pour distinguer les connexions, ce qui permet à plusieurs appareils de partager une adresse IPv4 de sortie. Avec le <strong>CGNAT</strong>, la traduction a lieu sur le réseau du fournisseur. Si deux routeurs effectuent du NAT en série, le double NAT peut compliquer les VPN et les connexions entrantes.</p>
+<h2 id="mac">Adresse IP et adresse MAC</h2>
+<p>L’adresse IP identifie une source ou une destination à la couche réseau. L’<strong>adresse MAC</strong> identifie une interface dans les trames de liaison locale, par exemple Ethernet. Elle peut être attribuée par le fabricant ou configurée par logiciel. En IPv4 sur Ethernet, <strong>ARP</strong> recherche l’adresse MAC du voisin local, qui peut être la destination directe ou la passerelle. IPv6 utilise Neighbor Discovery.</p>
+<h2 id="cidr">Masques de sous-réseau, CIDR et DHCP</h2>
+<ul><li><strong>Adresse IP :</strong> identifie l’interface.</li><li><strong>Masque :</strong> détermine les bits du préfixe réseau.</li><li><strong>Passerelle par défaut :</strong> permet d’atteindre d’autres réseaux. Elle peut être omise sur un réseau isolé.</li><li><strong>DNS :</strong> résout les noms. En entreprise, utilisez les serveurs prévus pour les services internes.</li></ul>
+<p>Le <strong>CIDR</strong> exprime la longueur du préfixe en bits. Par exemple, <code>/24</code> correspond à <code>255.255.255.0</code>. Un sous-réseau IPv4 classique de <var>n</var> bits d’hôte dispose de 2<sup><var>n</var></sup> − 2 adresses utilisables. Les liaisons point à point <code>/31</code> et les routes d’hôte <code>/32</code> sont des exceptions.</p>
+<div class="tabla-comparativa"><table class="tabla-carrera"><caption>Exemples de préfixes CIDR</caption><thead><tr><th scope="col">Préfixe</th><th scope="col">Masque</th><th scope="col">Hôtes utilisables</th></tr></thead><tbody><tr><th scope="row">/16</th><td>255.255.0.0</td><td>65 534</td></tr>
+<tr><th scope="row">/24</th><td>255.255.255.0</td><td>254</td></tr>
+<tr><th scope="row">/25</th><td>255.255.255.128</td><td>126</td></tr>
+<tr><th scope="row">/26</th><td>255.255.255.192</td><td>62</td></tr>
+<tr><th scope="row">/27</th><td>255.255.255.224</td><td>30</td></tr>
+<tr><th scope="row">/28</th><td>255.255.255.240</td><td>14</td></tr>
+<tr><th scope="row">/29</th><td>255.255.255.248</td><td>6</td></tr>
+<tr><th scope="row">/30</th><td>255.255.255.252</td><td>2</td></tr></tbody></table></div>
+<p>Dans <code>192.168.10.0/24</code>, l’adresse réseau est <code>192.168.10.0</code>, les adresses d’hôte vont de <code>192.168.10.1</code> à <code>192.168.10.254</code> et l’adresse de diffusion est <code>192.168.10.255</code>.</p>
+<figure class="infografia-articulo"><img src="/articulos/imagenes/ip-cidr.png?v=2" width="570" height="289" loading="lazy" alt="Dans 192.168.10.100/24, les 24 premiers bits identifient le réseau et les 8 derniers l’hôte. Le masque est 255.255.255.0."><figcaption>Structure de 192.168.10.100/24 : 24 bits de réseau et 8 bits d’hôte. Les légendes du schéma sont en espagnol.</figcaption></figure>
+<h3>Comment DHCP attribue une adresse</h3>
+<p>Lors de l’attribution initiale, le client recherche des serveurs (<strong>DISCOVER</strong>), reçoit une offre (<strong>OFFER</strong>), demande l’adresse (<strong>REQUEST</strong>) et reçoit la confirmation (<strong>ACK</strong>). Dans cet exemple, il obtient <code>192.168.10.100/24</code>, utilise <code>192.168.10.1</code> comme passerelle et reçoit un bail de 24 heures.</p>
+
+<h2 id="windows">Configurer IPv4 sous Windows</h2>
+<p>Dans l’interface graphique, appuyez sur <kbd>Windows</kbd> + <kbd>R</kbd>, exécutez <code>ncpa.cpl</code>, ouvrez les propriétés Ethernet ou Wi-Fi et sélectionnez <strong>Protocole Internet version 4 (TCP/IPv4)</strong>. Conservez DHCP ou saisissez les paramètres autorisés pour votre réseau.</p>
+<p>Dans l’invite de commandes ouverte en tant qu’administrateur, identifiez d’abord l’adaptateur. Avant de définir une adresse statique, vérifiez qu’elle est libre et hors de la plage dynamique, ou réservée à cet appareil. Notez la configuration actuelle pour pouvoir la rétablir.</p>
+<pre class="ejemplo-powershell"><code>netsh interface ipv4 show interfaces</code></pre>
+<p>Exemple de configuration statique. Remplacez ces valeurs par les paramètres de votre réseau.</p>
+<pre class="ejemplo-powershell"><code>netsh interface ipv4 set address name="Ethernet" source=static address=192.168.10.100 mask=255.255.255.0 gateway=192.168.10.1
+netsh interface ipv4 set dnsservers name="Ethernet" source=static address=1.1.1.1
+netsh interface ipv4 add dnsservers name="Ethernet" address=8.8.8.8 index=2</code></pre>
+<p>Si l’adaptateur utilisait DHCP, ces commandes rétablissent la configuration automatique de l’adresse IP et du DNS.</p>
+<pre class="ejemplo-powershell"><code>netsh interface ipv4 set address name="Ethernet" source=dhcp
+netsh interface ipv4 set dnsservers name="Ethernet" source=dhcp</code></pre>
+<aside class="banner-publicitario" aria-label="Publicité" data-banner="articulo-008"><span class="banner-publicitario-etiqueta">Publicité</span><div data-banner-contenido><strong>Espace publicitaire</strong></div></aside>
+<h2 id="router">Interfaces WAN et LAN</h2>
+<p>L’interface <strong>WAN</strong> relie le routeur au réseau externe. L’interface <strong>LAN</strong> le relie au réseau local. Sur un équipement que vous administrez, utilisez <code>ipconfig</code> pour identifier la passerelle, ouvrez l’interface d’administration, vérifiez les réglages WAN, LAN et DHCP et exportez une sauvegarde avant d’appliquer les changements. Si vous modifiez le sous-réseau LAN, vous devrez peut-être renouveler la configuration de l’ordinateur et vous reconnecter avec la nouvelle adresse.</p>
+<h2 id="diagnostico">Diagnostic dans l’invite de commandes</h2>
+<div class="tabla-comparativa"><table class="tabla-carrera"><caption>Commandes de diagnostic</caption><thead><tr><th scope="col">Commande</th><th scope="col">Informations affichées</th></tr></thead><tbody><tr><th scope="row">ipconfig /all</th><td>Configuration détaillée des adaptateurs</td></tr>
+<tr><th scope="row">ping</th><td>Réponse ICMP d’une destination</td></tr>
+<tr><th scope="row">tracert</th><td>Sauts visibles jusqu’à une destination</td></tr>
+<tr><th scope="row">nslookup</th><td>Réponse d’un serveur DNS</td></tr>
+<tr><th scope="row">arp -a</th><td>Cache local des voisins IPv4</td></tr>
+<tr><th scope="row">route print</th><td>Table de routage de l’appareil</td></tr>
+<tr><th scope="row">netstat -ano</th><td>Connexions, ports en écoute et identifiants de processus</td></tr></tbody></table></div>
+<p>Vérifiez d’abord votre configuration, puis l’accès à la passerelle, ensuite l’accès externe par adresse IP et enfin la résolution de noms.</p>
+<pre class="ejemplo-powershell"><code>ipconfig /all
+ping 192.168.10.1
+ping 1.1.1.1
+nslookup revistacompilando.com</code></pre>
+<p>L’absence de réponse à <code>ping</code> ne prouve pas qu’un appareil est déconnecté. L’appareil, un pare-feu ou un intermédiaire peut filtrer ICMP.</p>
+<h2 id="plan">Plan d’adressage et bonnes pratiques</h2>
+<p>Cet exemple organise les adresses de <code>192.168.10.0/24</code>. Adaptez chaque plage à votre inventaire et évitez les chevauchements.</p>
+<div class="tabla-comparativa"><table class="tabla-carrera"><caption>Exemple de répartition des adresses</caption><thead><tr><th scope="col">Adresse ou plage</th><th scope="col">Utilisation</th></tr></thead><tbody><tr><th scope="row">.1</th><td>Passerelle par défaut</td></tr>
+<tr><th scope="row">.2 a .19</th><td>Commutateurs et points d’accès</td></tr>
+<tr><th scope="row">.20 a .29</th><td>Serveurs</td></tr>
+<tr><th scope="row">.30 a .39</th><td>Stockage NAS</td></tr>
+<tr><th scope="row">.40 a .49</th><td>Imprimantes</td></tr>
+<tr><th scope="row">.50 a .69</th><td>Caméras IP</td></tr>
+<tr><th scope="row">.100 a .200</th><td>Clients DHCP</td></tr></tbody></table></div>
+<p>Ce regroupement facilite l’inventaire. L’isolation des zones nécessite des VLAN, des sous-réseaux distincts et des règles contrôlant le trafic entre eux. Documentez les attributions et les réservations, prévoyez une marge de croissance, protégez les interfaces d’administration, sauvegardez les configurations et testez les changements avant de les appliquer.</p>
+<h2 id="conclusion">Conclusion et discussion</h2>
+<p>Connaître l’adresse IP, le préfixe, la passerelle et le DNS permet de configurer les appareils et de localiser les pannes de façon méthodique. Un plan d’adressage documenté évite les conflits et facilite la maintenance.</p>
+<p><strong>Comment organisez-vous vos réseaux professionnels ? Préférez-vous les réservations DHCP ou les adresses statiques pour les serveurs et les imprimantes ?</strong></p>
+<p>Références : <a href="https://datatracker.ietf.org/doc/rfc2131/">IETF RFC 2131, DHCP</a> · <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-interface">Microsoft Learn, commandes netsh interface</a>.</p>
+<section class="lecturas-relacionadas" aria-labelledby="rel-ip"><h2 id="rel-ip">À lire aussi</h2><ul><li><a href="articulo-005.html">Serveur SMTP : comment le courrier est envoyé</a></li><li><a href="articulo-001.html">Introduction à l’ingénierie des systèmes informatiques</a></li></ul></section>
+<nav class="navegacion-articulos" aria-label="Navigation entre les articles"><a href="articulo-007.html">Précédent : Systèmes de pompage d’incendie</a><a href="index.html">Voir tous les articles</a></nav></article></main><footer class="site-footer" data-site-footer></footer>
+<script defer src="/js/copiar-comandos.js?v=ip-idiomas-1"></script>
+<script type="module" src="/js/participacion.js?v=pruebas-1"></script>
+<script type="module" src="/js/banners.js?v=pruebas-1"></script>
+</body></html>

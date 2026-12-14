@@ -6,7 +6,7 @@ for (const bloque of document.querySelectorAll('pre.ejemplo-powershell')) {
     const boton = document.createElement('button');
     boton.type = 'button';
     boton.className = 'boton-articulo';
-    boton.textContent = 'Copiar comandos';
+    boton.textContent = ({ en: 'Copy commands', fr: 'Copier les commandes' })[document.documentElement.lang] ?? 'Copiar comandos';
 
     const estado = document.createElement('span');
     estado.setAttribute('role', 'status');
@@ -16,7 +16,7 @@ for (const bloque of document.querySelectorAll('pre.ejemplo-powershell')) {
     boton.addEventListener('click', async () => {
         try {
             await navigator.clipboard.writeText(codigo.textContent.trim());
-            estado.textContent = 'Copiado';
+            estado.textContent = ({ en: 'Copied', fr: 'Copié' })[document.documentElement.lang] ?? 'Copiado';
         } catch {
             const seleccion = window.getSelection();
             const rango = document.createRange();

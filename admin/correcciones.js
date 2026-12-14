@@ -15,9 +15,7 @@ export function iniciarCorrecciones(db, editor = "editor-correcciones") {
     controles.disabled = true;
     estado.textContent = "";
     articulo.options.length = 1;
-    for (const [id, titulo] of lecturas) {
-        if (!idioma || id !== "008") articulo.add(new Option(titulo, "articulo-" + id));
-    }
+    for (const [id, titulo] of lecturas) articulo.add(new Option(titulo, "articulo-" + id));
 
     function mostrarFragmento() {
         const indice = fragmento.value;

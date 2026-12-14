@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IP addresses: the foundation of network communications | Compilando</title>
+    <meta name="description" content="Learn about IPv4, IPv6, subnet masks, DHCP and Windows network diagnostics.">
+    <link rel="canonical" href="https://revistacompilando.com/en/articulos/articulo-008.html">
+    <link rel="icon" type="image/png" sizes="192x192" href="../img/compilando-icono-192.png">
+    <link rel="apple-touch-icon" href="../img/compilando-icono-192.png">
+    <link rel="manifest" href="/site.webmanifest?v=compilando-1">
+    <meta name="theme-color" content="#0f172a">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Compilando">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="IP addresses: the foundation of network communications">
+    <meta property="og:description" content="Learn about IPv4, IPv6, subnet masks, DHCP and Windows network diagnostics.">
+    <meta property="og:url" content="https://revistacompilando.com/en/articulos/articulo-008.html">
+    <meta property="og:image" content="https://revistacompilando.com/articulos/imagenes/ip-portada.png">
+    <meta property="og:image:alt" content="Windows ipconfig output">
+    <link rel="stylesheet" href="/css/style.css?v=ip-1">
+    <script defer src="/js/site.js?v=ip-idiomas-1"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"IP addresses: the foundation of network communications","datePublished":"2026-12-14","mainEntityOfPage":"https://revistacompilando.com/en/articulos/articulo-008.html"}</script>
+
+    <noscript><style>.imagen-portada-articulo[data-portada-cargando] { visibility: visible; }</style></noscript>
+<script type="module" src="/js/correcciones.js?v=traducciones-originales-1"></script>
+</head>
+<body>
+<header class="site-header">
+    <nav class="menu" aria-label="Main navigation">
+        <div class="menu-container">
+            <a class="logo-text" href="../index.html"><img src="../img/compilando-logo.png" alt="Compilando · JHH" width="980" height="204"></a>
+            <button hidden class="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="menuLinks" aria-expanded="false">☰</button>
+            <div class="menu-links" id="menuLinks">
+                <a href="../index.html">Home</a>
+                <a href="../articulos/index.html" aria-current="location">Articles</a>
+                <a href="../sobre-el-autor.html">About the magazine</a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="pagina-con-portada"><article class="articulo-detalle" data-articulo="articulo-008"><header class="cabecera-articulo cabecera-con-portada"><img class="imagen-portada-articulo" data-portada-cargando src="/articulos/imagenes/ip-portada.png" width="970" height="392" fetchpriority="high" alt="ipconfig output showing an Ethernet adapter’s IPv4 address, subnet mask and gateway."><div class="texto-portada-articulo"><span class="etiqueta">Communications</span><h1>IP addresses: the foundation of network communications</h1><h2 class="bajada-articulo">Learn about IPv4, IPv6, subnet masks, DHCP and Windows network diagnostics.</h2><div class="meta-publicacion"><a href="index.html?autor=jaime-hernandez-hernandez" rel="author">Ing. Jaime Hernández Hernández</a><span><time datetime="2026-12-14">December 14, 2026</time></span><span>9 min read</span></div></div></header>
+<p>Your device is connected to Wi-Fi, but an app won’t open. Before changing settings at random, check its IP address, default gateway and DNS server. These details help distinguish a local problem from an internet connection or name resolution failure.</p>
+<nav class="indice-articulo indice-guia" aria-labelledby="indice-ip"><p id="indice-ip">In this article</p><ol>
+<li><a href="#direccionamiento">What is an IP address?</a></li>
+<li><a href="#versiones">IPv4, IPv6 and dual stack</a></li>
+<li><a href="#nat">Public and private addresses and NAT</a></li>
+<li><a href="#mac">IP address vs. MAC address</a></li>
+<li><a href="#cidr">Subnet masks, CIDR and DHCP</a></li>
+<li><a href="#windows">Configuring IPv4 in Windows</a></li>
+<li><a href="#router">WAN and LAN interfaces</a></li>
+<li><a href="#diagnostico">Troubleshooting in Command Prompt</a></li>
+<li><a href="#plan">Addressing plan and best practices</a></li>
+<li><a href="#conclusion">Conclusion and discussion</a></li>
+</ol></nav>
+<h2 id="direccionamiento">What is an IP address?</h2>
+<p>An IP address is a logical identifier assigned to a <strong>network interface</strong>. IP packets carry source and destination addresses. Routers use the destination address and their routing tables to decide where to forward each packet. A device can have multiple interfaces and addresses.</p>
+<p>IP operates at <strong>layer 3</strong> of the OSI model. The physical layer carries signals, the data link layer supports communication on the local link, and the network layer routes packets between networks. IP provides best-effort delivery. Applications that need a reliable, ordered stream can use a transport protocol such as TCP.</p>
+<div class="tabla-comparativa"><table class="tabla-carrera"><caption>OSI model layers</caption><thead><tr><th scope="col">Layer</th><th scope="col">Function</th></tr></thead><tbody><tr><th scope="row">7 · Application</th><td>Network services for applications</td></tr>
+<tr><th scope="row">6 · Presentation</th><td>Data representation and transformation</td></tr>
+<tr><th scope="row">5 · Session</th><td>Session management</td></tr>
+<tr><th scope="row">4 · Transport</th><td>Interprocess communication</td></tr>
+<tr><th scope="row">3 · Network</th><td>Logical addressing and routing</td></tr>
+<tr><th scope="row">2 · Data link</th><td>Local-link communication</td></tr>
+<tr><th scope="row">1 · Physical</th><td>Signal transmission</td></tr></tbody></table></div>
+<h2 id="versiones">IPv4, IPv6 and dual stack</h2>
+<p><strong>IPv4</strong> uses 32 bits written as four decimal octets. <strong>IPv6</strong> uses 128 bits and hexadecimal notation. In IPv6, <code>::</code> can shorten a sequence of zero groups once per address. A <strong>dual-stack</strong> network runs IPv4 and IPv6 in parallel.</p>
+<div class="tabla-comparativa"><table class="tabla-carrera"><caption>IP version comparison</caption><thead><tr><th scope="col">Feature</th><th scope="col">IPv4</th><th scope="col">IPv6</th></tr></thead><tbody><tr><th scope="row">Length</th><td>32 bits</td><td>128 bits</td></tr>
+<tr><th scope="row">Notation</th><td>Dotted decimal</td><td>Colon-separated hexadecimal</td></tr>
+<tr><th scope="row">Address space</th><td>2³²</td><td>2¹²⁸</td></tr>
+<tr><th scope="row">Example</th><td>192.168.10.100</td><td>2001:db8::1</td></tr>
+<tr><th scope="row">Broadcast</th><td>Yes</td><td>No</td></tr></tbody></table></div>
+<h2 id="nat">Public and private addresses and NAT</h2>
+<p>A public IP address can be advertised on the internet. Private IPv4 addresses are reused in internal networks and are not routed on the public internet. A public address does not by itself make a service reachable. Firewall rules and device configuration also matter.</p>
+<div class="tabla-comparativa"><table class="tabla-carrera"><caption>Private IPv4 ranges</caption><thead><tr><th scope="col">Block</th><th scope="col">Range</th></tr></thead><tbody><tr><th scope="row">10.0.0.0/8</th><td>10.0.0.0 – 10.255.255.255</td></tr>
+<tr><th scope="row">172.16.0.0/12</th><td>172.16.0.0 – 172.31.255.255</td></tr>
+<tr><th scope="row">192.168.0.0/16</th><td>192.168.0.0 – 192.168.255.255</td></tr></tbody></table></div>
+<p><strong>NAT</strong> translates addresses. <strong>PAT</strong> also translates ports to distinguish connections, allowing multiple devices to share one outbound IPv4 address. With <strong>CGNAT</strong>, translation happens on the provider’s network. When two routers perform NAT in series, double NAT can complicate VPNs and inbound connections.</p>
+<h2 id="mac">IP address vs. MAC address</h2>
+<p>An IP address identifies a network-layer source or destination. A <strong>MAC address</strong> identifies an interface in local-link frames such as Ethernet frames. It can be assigned by the manufacturer or configured in software. In IPv4 over Ethernet, <strong>ARP</strong> looks up the MAC address of the local neighbor, which may be the destination itself or the default gateway. IPv6 uses Neighbor Discovery.</p>
+<h2 id="cidr">Subnet masks, CIDR and DHCP</h2>
+<ul><li><strong>IP address:</strong> identifies the interface.</li><li><strong>Subnet mask:</strong> identifies the bits in the network prefix.</li><li><strong>Default gateway:</strong> provides access to other networks. It can be omitted on an isolated network.</li><li><strong>DNS:</strong> resolves names. In a business network, use the servers designated for internal services.</li></ul>
+<p><strong>CIDR</strong> expresses the prefix as a bit count. For example, <code>/24</code> corresponds to <code>255.255.255.0</code>. A conventional IPv4 subnet with <var>n</var> host bits has 2<sup><var>n</var></sup> − 2 usable addresses. Exceptions include <code>/31</code> point-to-point links and <code>/32</code> host routes.</p>
+<div class="tabla-comparativa"><table class="tabla-carrera"><caption>CIDR prefix examples</caption><thead><tr><th scope="col">Prefix</th><th scope="col">Mask</th><th scope="col">Usable hosts</th></tr></thead><tbody><tr><th scope="row">/16</th><td>255.255.0.0</td><td>65 534</td></tr>
+<tr><th scope="row">/24</th><td>255.255.255.0</td><td>254</td></tr>
+<tr><th scope="row">/25</th><td>255.255.255.128</td><td>126</td></tr>
+<tr><th scope="row">/26</th><td>255.255.255.192</td><td>62</td></tr>
+<tr><th scope="row">/27</th><td>255.255.255.224</td><td>30</td></tr>
+<tr><th scope="row">/28</th><td>255.255.255.240</td><td>14</td></tr>
+<tr><th scope="row">/29</th><td>255.255.255.248</td><td>6</td></tr>
+<tr><th scope="row">/30</th><td>255.255.255.252</td><td>2</td></tr></tbody></table></div>
+<p>In <code>192.168.10.0/24</code>, the network address is <code>192.168.10.0</code>, the host addresses range from <code>192.168.10.1</code> to <code>192.168.10.254</code>, and the broadcast address is <code>192.168.10.255</code>.</p>
+<figure class="infografia-articulo"><img src="/articulos/imagenes/ip-cidr.png?v=2" width="570" height="289" loading="lazy" alt="In 192.168.10.100/24, the first 24 bits identify the network and the last 8 identify the host. The subnet mask is 255.255.255.0."><figcaption>Structure of 192.168.10.100/24: 24 network bits and 8 host bits. Diagram labels are in Spanish.</figcaption></figure>
+<h3>How DHCP assigns an address</h3>
+<p>During initial allocation, the client discovers servers (<strong>DISCOVER</strong>), receives an offer (<strong>OFFER</strong>), requests the address (<strong>REQUEST</strong>) and receives confirmation (<strong>ACK</strong>). In this example it receives <code>192.168.10.100/24</code>, uses <code>192.168.10.1</code> as its gateway and receives a 24-hour lease.</p>
+
+<h2 id="windows">Configuring IPv4 in Windows</h2>
+<p>In the graphical interface, press <kbd>Windows</kbd> + <kbd>R</kbd>, run <code>ncpa.cpl</code>, open the Ethernet or Wi-Fi properties and select <strong>Internet Protocol Version 4 (TCP/IPv4)</strong>. Keep DHCP enabled or enter the settings authorized for your network.</p>
+<p>In Command Prompt as administrator, identify the adapter first. Before setting a static IP, check that the address is unused and outside the dynamic pool, or reserved for that device. Record the current settings so you can restore them if needed.</p>
+<pre class="ejemplo-powershell"><code>netsh interface ipv4 show interfaces</code></pre>
+<p>Static configuration example. Replace these values with the settings for your network.</p>
+<pre class="ejemplo-powershell"><code>netsh interface ipv4 set address name="Ethernet" source=static address=192.168.10.100 mask=255.255.255.0 gateway=192.168.10.1
+netsh interface ipv4 set dnsservers name="Ethernet" source=static address=1.1.1.1
+netsh interface ipv4 add dnsservers name="Ethernet" address=8.8.8.8 index=2</code></pre>
+<p>If the adapter previously used DHCP, these commands restore automatic IP and DNS configuration.</p>
+<pre class="ejemplo-powershell"><code>netsh interface ipv4 set address name="Ethernet" source=dhcp
+netsh interface ipv4 set dnsservers name="Ethernet" source=dhcp</code></pre>
+<aside class="banner-publicitario" aria-label="Advertising" data-banner="articulo-008"><span class="banner-publicitario-etiqueta">Advertising</span><div data-banner-contenido><strong>Advertising space</strong></div></aside>
+<h2 id="router">WAN and LAN interfaces</h2>
+<p>The <strong>WAN</strong> interface connects the router to the external network. The <strong>LAN</strong> interface connects it to the local network. On a device you manage, run <code>ipconfig</code> to find the gateway, open its management interface, review WAN, LAN and DHCP, and export a backup before applying changes. After changing the LAN subnet, you may need to renew the computer’s settings and reconnect using the new address.</p>
+<h2 id="diagnostico">Troubleshooting in Command Prompt</h2>
+<div class="tabla-comparativa"><table class="tabla-carrera"><caption>Diagnostic commands</caption><thead><tr><th scope="col">Command</th><th scope="col">What it shows</th></tr></thead><tbody><tr><th scope="row">ipconfig /all</th><td>Detailed adapter configuration</td></tr>
+<tr><th scope="row">ping</th><td>ICMP reply from a destination</td></tr>
+<tr><th scope="row">tracert</th><td>Visible hops to a destination</td></tr>
+<tr><th scope="row">nslookup</th><td>Response from a DNS server</td></tr>
+<tr><th scope="row">arp -a</th><td>Local IPv4 neighbor cache</td></tr>
+<tr><th scope="row">route print</th><td>Local routing table</td></tr>
+<tr><th scope="row">netstat -ano</th><td>Connections, listening ports and process IDs</td></tr></tbody></table></div>
+<p>Check your own configuration first, then connectivity to the gateway, then external connectivity by IP address, and finally name resolution.</p>
+<pre class="ejemplo-powershell"><code>ipconfig /all
+ping 192.168.10.1
+ping 1.1.1.1
+nslookup revistacompilando.com</code></pre>
+<p>An unanswered <code>ping</code> does not prove a device is offline. The device, a firewall or an intermediate system may filter ICMP.</p>
+<h2 id="plan">Addressing plan and best practices</h2>
+<p>This example organizes addresses in <code>192.168.10.0/24</code>. Adjust each range to your inventory and avoid overlaps.</p>
+<div class="tabla-comparativa"><table class="tabla-carrera"><caption>Sample address allocation</caption><thead><tr><th scope="col">Address or range</th><th scope="col">Use</th></tr></thead><tbody><tr><th scope="row">.1</th><td>Default gateway</td></tr>
+<tr><th scope="row">.2 a .19</th><td>Switches and access points</td></tr>
+<tr><th scope="row">.20 a .29</th><td>Servers</td></tr>
+<tr><th scope="row">.30 a .39</th><td>NAS storage</td></tr>
+<tr><th scope="row">.40 a .49</th><td>Printers</td></tr>
+<tr><th scope="row">.50 a .69</th><td>IP cameras</td></tr>
+<tr><th scope="row">.100 a .200</th><td>DHCP clients</td></tr></tbody></table></div>
+<p>This grouping makes inventory easier. Isolating areas requires VLANs, separate subnets and rules governing traffic between them. Document assignments and reservations, allow room for growth, protect management interfaces, back up configurations and test changes before applying them.</p>
+<h2 id="conclusion">Conclusion and discussion</h2>
+<p>Knowing the IP address, prefix, gateway and DNS settings helps you configure devices and narrow down faults systematically. A documented addressing plan prevents conflicts and simplifies maintenance.</p>
+<p><strong>How do you organize your work networks? Do you prefer DHCP reservations or static addresses for servers and printers?</strong></p>
+<p>References: <a href="https://datatracker.ietf.org/doc/rfc2131/">IETF RFC 2131, DHCP</a> · <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-interface">Microsoft Learn, netsh interface commands</a>.</p>
+<section class="lecturas-relacionadas" aria-labelledby="rel-ip"><h2 id="rel-ip">Related reading</h2><ul><li><a href="articulo-005.html">SMTP server: how email is sent</a></li><li><a href="articulo-001.html">Introduction to Computer Systems Engineering</a></li></ul></section>
+<nav class="navegacion-articulos" aria-label="Article navigation"><a href="articulo-007.html">Previous: Fire pumping systems</a><a href="index.html">View all articles</a></nav></article></main><footer class="site-footer" data-site-footer></footer>
+<script defer src="/js/copiar-comandos.js?v=ip-idiomas-1"></script>
+<script type="module" src="/js/participacion.js?v=pruebas-1"></script>
+<script type="module" src="/js/banners.js?v=pruebas-1"></script>
+</body></html>
