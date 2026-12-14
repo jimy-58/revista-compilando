@@ -16,7 +16,7 @@
     <meta property="og:title" content="IP addresses: the foundation of network communications">
     <meta property="og:description" content="Learn about IPv4, IPv6, subnet masks, DHCP and Windows network diagnostics.">
     <meta property="og:url" content="https://revistacompilando.com/en/articulos/articulo-008.html">
-    <meta property="og:image" content="https://revistacompilando.com/articulos/imagenes/ip-portada.png">
+    <meta property="og:image" content="https://revistacompilando.com/articulos/imagenes/ip-portada-en.png">
     <meta property="og:image:alt" content="Windows ipconfig output">
     <link rel="stylesheet" href="/css/style.css?v=ip-1">
     <script defer src="/js/site.js?v=ip-idiomas-1"></script>
@@ -40,7 +40,7 @@
     </nav>
 </header>
 
-<main class="pagina-con-portada"><article class="articulo-detalle" data-articulo="articulo-008"><header class="cabecera-articulo cabecera-con-portada"><img class="imagen-portada-articulo" data-portada-cargando src="/articulos/imagenes/ip-portada.png" width="970" height="392" fetchpriority="high" alt="ipconfig output showing an Ethernet adapter’s IPv4 address, subnet mask and gateway."><div class="texto-portada-articulo"><span class="etiqueta">Communications</span><h1>IP addresses: the foundation of network communications</h1><h2 class="bajada-articulo">Learn about IPv4, IPv6, subnet masks, DHCP and Windows network diagnostics.</h2><div class="meta-publicacion"><a href="index.html?autor=jaime-hernandez-hernandez" rel="author">Ing. Jaime Hernández Hernández</a><span><time datetime="2026-12-14">December 14, 2026</time></span><span>9 min read</span></div></div></header>
+<main class="pagina-con-portada"><article class="articulo-detalle" data-articulo="articulo-008"><header class="cabecera-articulo cabecera-con-portada"><img class="imagen-portada-articulo" data-portada-cargando src="/articulos/imagenes/ip-portada-en.png" width="970" height="392" fetchpriority="high" alt="ipconfig output showing an Ethernet adapter’s IPv4 address, subnet mask and gateway."><div class="texto-portada-articulo"><span class="etiqueta">Communications</span><h1>IP addresses: the foundation of network communications</h1><h2 class="bajada-articulo">Learn about IPv4, IPv6, subnet masks, DHCP and Windows network diagnostics.</h2><div class="meta-publicacion"><a href="index.html?autor=jaime-hernandez-hernandez" rel="author">Ing. Jaime Hernández Hernández</a><span><time datetime="2026-12-14">December 14, 2026</time></span><span>9 min read</span></div></div></header>
 <p>Your device is connected to Wi-Fi, but an app won’t open. Before changing settings at random, check its IP address, default gateway and DNS server. These details help distinguish a local problem from an internet connection or name resolution failure.</p>
 <nav class="indice-articulo indice-guia" aria-labelledby="indice-ip"><p id="indice-ip">In this article</p><ol>
 <li><a href="#direccionamiento">What is an IP address?</a></li>
@@ -91,7 +91,7 @@
 <tr><th scope="row">/29</th><td>255.255.255.248</td><td>6</td></tr>
 <tr><th scope="row">/30</th><td>255.255.255.252</td><td>2</td></tr></tbody></table></div>
 <p>In <code>192.168.10.0/24</code>, the network address is <code>192.168.10.0</code>, the host addresses range from <code>192.168.10.1</code> to <code>192.168.10.254</code>, and the broadcast address is <code>192.168.10.255</code>.</p>
-<figure class="infografia-articulo"><img src="/articulos/imagenes/ip-cidr.png?v=2" width="570" height="289" loading="lazy" alt="In 192.168.10.100/24, the first 24 bits identify the network and the last 8 identify the host. The subnet mask is 255.255.255.0."><figcaption>Structure of 192.168.10.100/24: 24 network bits and 8 host bits. Diagram labels are in Spanish.</figcaption></figure>
+<figure class="infografia-articulo"><img src="/articulos/imagenes/ip-cidr-en.png" width="570" height="289" loading="lazy" alt="In 192.168.10.100/24, the first 24 bits identify the network and the last 8 identify the host. The subnet mask is 255.255.255.0."><figcaption>Structure of 192.168.10.100/24: 24 network bits and 8 host bits.</figcaption></figure>
 <h3>How DHCP assigns an address</h3>
 <p>During initial allocation, the client discovers servers (<strong>DISCOVER</strong>), receives an offer (<strong>OFFER</strong>), requests the address (<strong>REQUEST</strong>) and receives confirmation (<strong>ACK</strong>). In this example it receives <code>192.168.10.100/24</code>, uses <code>192.168.10.1</code> as its gateway and receives a 24-hour lease.</p>
 

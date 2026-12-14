@@ -16,7 +16,7 @@
     <meta property="og:title" content="Adresses IP : le fondement des communications réseau">
     <meta property="og:description" content="Découvrez IPv4, IPv6, les masques de sous-réseau, le DHCP et le diagnostic réseau sous Windows.">
     <meta property="og:url" content="https://revistacompilando.com/fr/articulos/articulo-008.html">
-    <meta property="og:image" content="https://revistacompilando.com/articulos/imagenes/ip-portada.png">
+    <meta property="og:image" content="https://revistacompilando.com/articulos/imagenes/ip-portada-fr.png">
     <meta property="og:image:alt" content="Sortie d’ipconfig sous Windows">
     <link rel="stylesheet" href="/css/style.css?v=ip-1">
     <script defer src="/js/site.js?v=ip-idiomas-1"></script>
@@ -40,7 +40,7 @@
     </nav>
 </header>
 
-<main class="pagina-con-portada"><article class="articulo-detalle" data-articulo="articulo-008"><header class="cabecera-articulo cabecera-con-portada"><img class="imagen-portada-articulo" data-portada-cargando src="/articulos/imagenes/ip-portada.png" width="970" height="392" fetchpriority="high" alt="Sortie d’ipconfig indiquant l’adresse IPv4, le masque et la passerelle d’un adaptateur Ethernet."><div class="texto-portada-articulo"><span class="etiqueta">Communications</span><h1>Adresses IP : le fondement des communications réseau</h1><h2 class="bajada-articulo">Découvrez IPv4, IPv6, les masques de sous-réseau, le DHCP et le diagnostic réseau sous Windows.</h2><div class="meta-publicacion"><a href="index.html?autor=jaime-hernandez-hernandez" rel="author">Ing. Jaime Hernández Hernández</a><span><time datetime="2026-12-14">14 déc. 2026</time></span><span>9 min de lecture</span></div></div></header>
+<main class="pagina-con-portada"><article class="articulo-detalle" data-articulo="articulo-008"><header class="cabecera-articulo cabecera-con-portada"><img class="imagen-portada-articulo" data-portada-cargando src="/articulos/imagenes/ip-portada-fr.png" width="970" height="392" fetchpriority="high" alt="Sortie d’ipconfig indiquant l’adresse IPv4, le masque et la passerelle d’un adaptateur Ethernet."><div class="texto-portada-articulo"><span class="etiqueta">Communications</span><h1>Adresses IP : le fondement des communications réseau</h1><h2 class="bajada-articulo">Découvrez IPv4, IPv6, les masques de sous-réseau, le DHCP et le diagnostic réseau sous Windows.</h2><div class="meta-publicacion"><a href="index.html?autor=jaime-hernandez-hernandez" rel="author">Ing. Jaime Hernández Hernández</a><span><time datetime="2026-12-14">14 déc. 2026</time></span><span>9 min de lecture</span></div></div></header>
 <p>Votre appareil est connecté au Wi-Fi, mais une application ne s’ouvre pas. Avant de modifier les paramètres au hasard, vérifiez son adresse IP, sa passerelle par défaut et la réponse de son serveur DNS. Ces informations aident à distinguer un problème local d’une panne de connexion à Internet ou de résolution de noms.</p>
 <nav class="indice-articulo indice-guia" aria-labelledby="indice-ip"><p id="indice-ip">Dans cet article</p><ol>
 <li><a href="#direccionamiento">Qu’est-ce qu’une adresse IP ?</a></li>
@@ -91,7 +91,7 @@
 <tr><th scope="row">/29</th><td>255.255.255.248</td><td>6</td></tr>
 <tr><th scope="row">/30</th><td>255.255.255.252</td><td>2</td></tr></tbody></table></div>
 <p>Dans <code>192.168.10.0/24</code>, l’adresse réseau est <code>192.168.10.0</code>, les adresses d’hôte vont de <code>192.168.10.1</code> à <code>192.168.10.254</code> et l’adresse de diffusion est <code>192.168.10.255</code>.</p>
-<figure class="infografia-articulo"><img src="/articulos/imagenes/ip-cidr.png?v=2" width="570" height="289" loading="lazy" alt="Dans 192.168.10.100/24, les 24 premiers bits identifient le réseau et les 8 derniers l’hôte. Le masque est 255.255.255.0."><figcaption>Structure de 192.168.10.100/24 : 24 bits de réseau et 8 bits d’hôte. Les légendes du schéma sont en espagnol.</figcaption></figure>
+<figure class="infografia-articulo"><img src="/articulos/imagenes/ip-cidr-fr.png" width="570" height="289" loading="lazy" alt="Dans 192.168.10.100/24, les 24 premiers bits identifient le réseau et les 8 derniers l’hôte. Le masque est 255.255.255.0."><figcaption>Structure de 192.168.10.100/24 : 24 bits de réseau et 8 bits d’hôte.</figcaption></figure>
 <h3>Comment DHCP attribue une adresse</h3>
 <p>Lors de l’attribution initiale, le client recherche des serveurs (<strong>DISCOVER</strong>), reçoit une offre (<strong>OFFER</strong>), demande l’adresse (<strong>REQUEST</strong>) et reçoit la confirmation (<strong>ACK</strong>). Dans cet exemple, il obtient <code>192.168.10.100/24</code>, utilise <code>192.168.10.1</code> comme passerelle et reçoit un bail de 24 heures.</p>
 
