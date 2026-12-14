@@ -1694,7 +1694,7 @@ html:has(.panel-comentarios[open], .visor-infografia[open]) {
     }
 }
 
-.articulo-detalle[data-articulo="articulo-008"] .texto-portada-articulo {
+.articulo-detalle:is([data-articulo="articulo-008"], [data-articulo="articulo-009"]) .texto-portada-articulo {
     margin-top: 0;
 }
 

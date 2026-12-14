@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servidor DHCP: la clave de la automatización en redes informáticas | Compilando</title>
+    <meta name="description" content="Aprende cómo DHCP asigna direcciones IP mediante DORA, cómo administrar las concesiones y cómo diagnosticar fallos de red en Windows.">
+    <link rel="canonical" href="https://revistacompilando.com/articulos/articulo-009.html">
+    <link rel="icon" type="image/png" sizes="192x192" href="../img/compilando-icono-192.png">
+    <link rel="apple-touch-icon" href="../img/compilando-icono-192.png">
+    <link rel="manifest" href="../site.webmanifest?v=compilando-1">
+    <meta name="theme-color" content="#0f172a">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Compilando">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:title" content="Servidor DHCP: la clave de la automatización en redes informáticas">
+    <meta property="og:description" content="Aprende cómo DHCP asigna direcciones IP mediante DORA, cómo administrar las concesiones y cómo diagnosticar fallos de red en Windows.">
+    <meta property="og:url" content="https://revistacompilando.com/articulos/articulo-009.html">
+    <meta property="og:image" content="https://revistacompilando.com/articulos/imagenes/dhcp-portada.png">
+    <meta property="og:image:alt" content="Configuración del servidor DHCP en un router">
+    <link rel="stylesheet" href="../css/style.css?v=ip-1">
+    <script defer src="../js/site.js?v=dhcp-1"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Servidor DHCP: la clave de la automatización en redes informáticas","datePublished":"2026-12-13","mainEntityOfPage":"https://revistacompilando.com/articulos/articulo-009.html"}</script>
+
+    <noscript><style>.imagen-portada-articulo[data-portada-cargando] { visibility: visible; }</style></noscript>
+<script type="module" src="/js/correcciones.js?v=traducciones-originales-1"></script>
+</head>
+<body>
+<header class="site-header">
+    <nav class="menu" aria-label="Navegación principal">
+        <div class="menu-container">
+            <a class="logo-text" href="../index.html"><img src="../img/compilando-logo.png" alt="Compilando · JHH" width="980" height="204"></a>
+            <button hidden class="menu-toggle" type="button" aria-label="Abrir menú de navegación" aria-controls="menuLinks" aria-expanded="false">☰</button>
+            <div class="menu-links" id="menuLinks">
+                <a href="../index.html">Inicio</a>
+                <a href="../articulos/index.html" aria-current="location">Artículos</a>
+                <a href="../sobre-el-autor.html">Sobre la revista</a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="pagina-con-portada"><article class="articulo-detalle" data-articulo="articulo-009"><header class="cabecera-articulo cabecera-con-portada"><img class="imagen-portada-articulo" data-portada-cargando src="imagenes/dhcp-portada.png" width="1106" height="537" fetchpriority="high" alt="Pantalla de configuración DHCP del router con el rango de direcciones, el tiempo de concesión, la puerta de enlace y los servidores DNS."><div class="texto-portada-articulo"><span class="etiqueta">Comunicaciones</span><h1>Servidor DHCP: la clave de la automatización en redes informáticas</h1><h2 class="bajada-articulo">Aprende cómo DHCP asigna direcciones IP mediante DORA, cómo administrar las concesiones y cómo diagnosticar fallos de red en Windows.</h2><div class="meta-publicacion"><a href="index.html?autor=jaime-hernandez-hernandez" rel="author">Ing. Jaime Hernández Hernández</a><span><time datetime="2026-12-13">13 dic 2026</time></span><span>8 min de lectura</span></div></div></header>
+<p>En una oficina con cientos de equipos, configurar a mano cada dirección IP, máscara, puerta de enlace y servidor DNS requiere tiempo y aumenta el riesgo de duplicados. DHCP centraliza esas asignaciones para que los equipos reciban la configuración al conectarse.</p>
+<nav class="indice-articulo indice-guia" aria-labelledby="indice-dhcp"><p id="indice-dhcp">En este artículo</p><ol><li><a href="#que-es-dhcp">Qué es DHCP</a></li>
+<li><a href="#dora">Proceso DORA</a></li>
+<li><a href="#opciones">Opciones y concesiones</a></li>
+<li><a href="#arquitectura">Ámbitos, reservas y retransmisión</a></li>
+<li><a href="#diagnostico">Diagnóstico y seguridad</a></li>
+<li><a href="#infografia-dhcp">Infografía de servidor DHCP</a></li>
+<li><a href="#conclusion">Conclusión</a></li></ol></nav>
+<h2 id="que-es-dhcp">Qué es un servidor DHCP</h2>
+<p>El <strong>Protocolo de Configuración Dinámica de Host</strong>, definido para IPv4 en la RFC 2131, entrega una dirección IP y otros parámetros a los clientes que lo solicitan. El servidor escucha en el puerto <strong>UDP 67</strong> y el cliente recibe respuestas en el <strong>UDP 68</strong>.</p>
+<p>Puede ejecutarse en un router, un firewall o un servidor con Windows Server o Linux, por ejemplo con Kea DHCP. La elección depende del tamaño de la red y de si se desea administrar varias subredes desde un punto central.</p>
+<h2 id="dora">El proceso DORA paso a paso</h2>
+<ol><li><strong>Discover.</strong> El cliente busca servidores DHCP. Si todavía carece de dirección, suele enviar una difusión desde <code>0.0.0.0</code> a <code>255.255.255.255</code>.</li><li><strong>Offer.</strong> Un servidor ofrece una IP disponible y los parámetros de la subred. La respuesta puede llegar por difusión o unidifusión, según el caso.</li><li><strong>Request.</strong> El cliente solicita la configuración de la oferta que eligió.</li><li><strong>ACK.</strong> El servidor confirma la concesión y envía los parámetros definitivos.</li></ol>
+<figure class="infografia-articulo"><img src="imagenes/dhcp-dora.png" width="548" height="714" loading="lazy" alt="Cliente y servidor DHCP intercambian Discover, Offer, Request y ACK."><figcaption>Intercambio DORA para la asignación inicial de una dirección IPv4.</figcaption></figure>
+<h2 id="opciones">Opciones DHCP y tiempos de concesión</h2>
+<div class="tabla-comparativa"><table class="tabla-carrera"><caption>Opciones habituales de DHCPv4</caption><thead><tr><th scope="col">Opción</th><th scope="col">Parámetro</th><th scope="col">Función</th></tr></thead><tbody><tr><th scope="row">1</th><td>Máscara de subred</td><td>Define el prefijo de la red local.</td></tr>
+<tr><th scope="row">3</th><td>Router o puerta de enlace</td><td>Indica el router para llegar a otras redes.</td></tr>
+<tr><th scope="row">6</th><td>Servidores DNS</td><td>Permiten resolver nombres de dominio.</td></tr>
+<tr><th scope="row">15</th><td>Nombre de dominio</td><td>Proporciona el sufijo DNS.</td></tr>
+<tr><th scope="row">42</th><td>Servidores NTP</td><td>Permiten sincronizar la hora.</td></tr>
+<tr><th scope="row">51</th><td>Tiempo de concesión</td><td>Indica cuánto tiempo puede usarse la dirección.</td></tr></tbody></table></div>
+<p>La concesión tiene una vigencia. Salvo que el servidor indique otros valores, en <strong>T1</strong> (50 % del plazo) el cliente intenta renovar con el servidor original. En <strong>T2</strong> (87,5 %), intenta renovar con cualquier servidor que pueda atenderlo. Si vence la concesión, el cliente deja de usar la dirección y vuelve a solicitar configuración.</p>
+<p>Como punto de partida, una red de visitantes puede usar entre una y cuatro horas, una oficina puede usar 24 horas y una red con equipos estables puede usar de uno a siete días. Ajusta el plazo según la rotación de equipos y la disponibilidad de direcciones.</p>
+<h2 id="arquitectura">Ámbitos, reservas, VLAN y DHCP Relay</h2>
+<ul><li><strong>Ámbito.</strong> Configuración de una subred, con sus rangos y opciones.</li><li><strong>Rango dinámico o pool.</strong> Direcciones que el servidor puede asignar, por ejemplo de <code>192.168.10.100</code> a <code>192.168.10.200</code>.</li><li><strong>Exclusión.</strong> Dirección o intervalo del ámbito que se deja fuera de la asignación dinámica.</li><li><strong>Reserva.</strong> Asocia una dirección a un cliente, normalmente mediante su MAC o su identificador DHCP. Si usa una MAC aleatoria en Wi-Fi, verifica qué identificador recibe el servidor antes de reservar.</li></ul>
+<p>Los routers no reenvían las difusiones locales entre VLAN. Un <strong>agente de retransmisión DHCP</strong> recibe la solicitud en la subred del cliente y la reenvía al servidor central. En Cisco IOS, este ejemplo se configura en la interfaz de capa 3 que recibe las solicitudes:</p>
+<pre class="ejemplo-powershell"><code>interface GigabitEthernet0/1
+ ip helper-address 192.168.30.10</code></pre>
+<h2 id="diagnostico">Diagnóstico y seguridad</h2>
+<h3>Qué significa una dirección 169.254.x.x</h3>
+<p>En Windows, una dirección <code>169.254.x.x</code> puede indicar que el equipo se autoconfiguró mediante <strong>APIPA</strong> al no obtener una concesión. Estas direcciones son de enlace local. Revisa el cable o Wi-Fi, la VLAN, el retransmisor, el estado del servidor y si quedan direcciones en el rango.</p>
+<h3>Cómo prevenir servidores DHCP no autorizados</h3>
+<p>Un servidor DHCP no autorizado puede entregar una puerta de enlace o un DNS incorrectos. Si tus switches admiten <strong>DHCP Snooping</strong>, habilítalo en las VLAN correspondientes y marca como confiables únicamente los puertos por los que deben entrar respuestas del servidor o retransmisor autorizado. Supervisa el rango y respalda la configuración.</p>
+<h3>Comandos en Windows</h3>
+<p>Consulta primero la configuración, la concesión y el servidor DHCP:</p>
+<pre class="ejemplo-powershell"><code>ipconfig /all</code></pre>
+<p>En un adaptador que ya usa DHCP, puedes liberar y renovar su concesión. La liberación interrumpe la conexión hasta que se recupere una configuración válida. Evita hacerlo desde una sesión remota que dependa de ese adaptador.</p>
+<pre class="ejemplo-powershell"><code>ipconfig /release "Ethernet"
+ipconfig /renew "Ethernet"</code></pre>
+<p>Para volver a DHCP desde una configuración estática, usa estos comandos en CMD como administrador y sustituye <code>Ethernet</code> por el nombre de tu adaptador:</p>
+<pre class="ejemplo-powershell"><code>netsh interface ipv4 set address name="Ethernet" source=dhcp
+netsh interface ipv4 set dnsservers name="Ethernet" source=dhcp</code></pre>
+<aside class="banner-publicitario" aria-label="Publicidad" data-banner="articulo-009"><span class="banner-publicitario-etiqueta">Publicidad</span><div data-banner-contenido><strong>Espacio publicitario</strong></div></aside>
+<section class="recurso-infografia" aria-labelledby="infografia-dhcp">
+    <h2 id="infografia-dhcp">Infografía de servidor DHCP</h2>
+    <p>Reúne el proceso DORA, las opciones de configuración y los comandos de diagnóstico en una sola vista.</p>
+    <a class="vista-infografia" href="/articulos/imagenes/infografia-servidor-dhcp.png" data-abrir-infografia aria-label="Ver a tamaño completo">
+        <img src="/articulos/imagenes/infografia-servidor-dhcp.png" width="1536" height="1024" loading="lazy" decoding="async" alt="Infografía de servidor DHCP">
+    </a>
+    <div class="acciones-articulo">
+        <a class="boton-articulo" href="/articulos/imagenes/infografia-servidor-dhcp.png" data-abrir-infografia>Ver a tamaño completo</a>
+        <a class="boton-articulo" href="/articulos/imagenes/infografia-servidor-dhcp.png" download="Infografía completa sobre servidor DHCP.png">Descargar PNG original</a>
+    </div>
+</section>
+<h2 id="conclusion">Conclusión y conversación</h2>
+<p>DHCP reduce el trabajo de configuración cuando los ámbitos están bien dimensionados, las reservas están documentadas y el acceso al servicio está controlado.</p>
+<p><strong>¿Has encontrado un servidor DHCP no autorizado o direcciones APIPA en tu red? ¿Administras los ámbitos en un servidor central o en tus routers o firewalls?</strong></p>
+<section class="lecturas-relacionadas" aria-labelledby="rel-dhcp"><h2 id="rel-dhcp">Lecturas relacionadas</h2><ul><li><a href="articulo-008.html">Direcciones IP: IPv4, IPv6 y máscaras de subred</a></li></ul></section>
+<nav class="navegacion-articulos" aria-label="Navegación entre artículos"><a href="articulo-008.html">Anterior: Direcciones IP</a><a href="index.html">Ver todos los artículos</a></nav></article></main><footer class="site-footer" data-site-footer></footer>
+<script defer src="../js/copiar-comandos.js?v=1"></script>
+<script type="module" src="../js/participacion.js?v=pruebas-1"></script>
+<script type="module" src="/js/banners.js?v=pruebas-1"></script>
+<dialog class="visor-infografia" aria-labelledby="titulo-visor-dhcp">
+    <div class="controles-infografia">
+        <h2 id="titulo-visor-dhcp">Infografía de servidor DHCP</h2>
+        <div class="zoom-infografia" role="group" aria-label="Zoom de la infografía">
+            <button type="button" class="boton-articulo" data-zoom-menos aria-label="Reducir zoom">−</button>
+            <button type="button" class="boton-articulo" data-zoom-mas aria-label="Aumentar zoom">+</button>
+            <button type="button" class="boton-articulo" data-zoom-ajustar>Ajustar</button>
+            <output role="status" data-nivel-zoom></output>
+        </div>
+        <form method="dialog"><button class="boton-articulo" autofocus>Cerrar</button></form>
+    </div>
+    <div class="lienzo-infografia" tabindex="0" role="region" aria-label="Imagen ampliable. Desplázate para recorrerla.">
+        <img width="1536" height="1024" alt="Infografía de servidor DHCP">
+    </div>
+</dialog>
+<script defer src="/js/visor-infografia.js"></script>
+</body></html>

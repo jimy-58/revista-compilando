@@ -61,7 +61,8 @@
         const [, bandera, nombre] = idiomas.find(([codigo]) => codigo === idioma);
         const original = new URL(pagina);
         original.pathname = original.pathname.replace(/^\/(?:en|fr)(?=\/|$)/, "") || "/";
-        if (!/^\/(?:index\.html|sobre-el-autor\.html|informacion-revista\.html|404\.html|articulos\/(?:index\.html|articulo-00[1-8]\.html)?|admin\/lectura\.html)?$/.test(original.pathname)) {
+        const soloEspanol = original.pathname === "/articulos/articulo-009.html";
+        if (!soloEspanol && !/^\/(?:index\.html|sobre-el-autor\.html|informacion-revista\.html|404\.html|articulos\/(?:index\.html|articulo-00[1-8]\.html)?|admin\/lectura\.html)?$/.test(original.pathname)) {
             original.pathname = "/404.html";
         }
         const parametro = "idioma-compilando";
@@ -77,10 +78,10 @@
         }
         const ruta = codigo => {
             const destino = new URL(original);
-            if (codigo !== "es") destino.pathname = "/" + codigo + destino.pathname;
+            if (codigo !== "es") destino.pathname = "/" + codigo + (soloEspanol ? "/articulos/index.html" : destino.pathname);
             return destino;
         };
-        if (idiomas.some(([codigo]) => codigo === preferencia) && preferencia !== idioma) {
+        if (!soloEspanol && idiomas.some(([codigo]) => codigo === preferencia) && preferencia !== idioma) {
             location.replace(ruta(preferencia).href);
             return;
         }

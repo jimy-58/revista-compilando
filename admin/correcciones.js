@@ -1,6 +1,6 @@
 import { doc, getDocFromServer, runTransaction } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
 import { fragmentosArticulo } from "../js/correcciones.js?v=traducciones-originales-1";
-import { lecturas } from "./plantilla.js?v=ip-1";
+import { lecturas } from "./plantilla.js?v=dhcp-1";
 
 export function iniciarCorrecciones(db, editor = "editor-correcciones") {
     const form = document.getElementById(editor);
@@ -15,7 +15,9 @@ export function iniciarCorrecciones(db, editor = "editor-correcciones") {
     controles.disabled = true;
     estado.textContent = "";
     articulo.options.length = 1;
-    for (const [id, titulo] of lecturas) articulo.add(new Option(titulo, "articulo-" + id));
+    for (const [id, titulo] of lecturas) {
+        if (!idioma || id !== "009") articulo.add(new Option(titulo, "articulo-" + id));
+    }
 
     function mostrarFragmento() {
         const indice = fragmento.value;

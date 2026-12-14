@@ -8,7 +8,8 @@ export const lecturas = [
     ["005", "Servidor SMTP"],
     ["006", "Bombas contra incendios: el corazón oculto de la seguridad"],
     ["007", "Sistemas de bombeo contra incendios: criterios esenciales de diseño, selección y normativa"],
-    ["008", "Direcciones IP: el pilar fundamental de las comunicaciones en red"]
+    ["008", "Direcciones IP: el pilar fundamental de las comunicaciones en red"],
+    ["009", "Servidor DHCP: la clave de la automatización en redes informáticas"]
 ];
 
 export function leerPlantilla(contenido) {
