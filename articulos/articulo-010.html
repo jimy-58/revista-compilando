@@ -18,7 +18,7 @@
     <meta property="og:url" content="https://revistacompilando.com/articulos/articulo-010.html">
     <meta property="og:image" content="https://revistacompilando.com/articulos/imagenes/usb-portada.webp">
     <meta property="og:image:alt" content="Panel trasero de una computadora con puertos USB-A azules y negros, junto al conector Ethernet.">
-    <link rel="stylesheet" href="../css/style.css?v=usb-1">
+    <link rel="stylesheet" href="../css/style.css?v=usb-2">
     <script defer src="../js/site.js?v=usb-1"></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Puertos USB: diferencias entre USB 2.0, USB 3.0 y nuevas generaciones","datePublished":"2026-12-23","mainEntityOfPage":"https://revistacompilando.com/articulos/articulo-010.html"}</script>
 
@@ -55,7 +55,7 @@
 <h2 id="estandar">Qué es USB y qué significan los colores</h2>
 <p><strong>USB (Universal Serial Bus)</strong> conecta periféricos, transfiere datos y suministra energía. USB-A y USB-C describen la forma del conector. USB 2.0, USB 3.2 y USB4 describen capacidades de comunicación. Un conector USB-C puede funcionar a velocidad USB 2.0, según lo que admitan el puerto, el cable y el dispositivo.</p>
 <figure class="infografia-articulo">
-    <img src="imagenes/usb-colores.png" width="945" height="370" loading="lazy" decoding="async" alt="Puertos USB-A de color blanco, negro, azul, turquesa, rojo y amarillo.">
+    <img src="imagenes/usb-colores.svg" width="702" height="306" loading="lazy" decoding="async" alt="Puertos USB-A de color blanco, negro, azul, turquesa, rojo y amarillo.">
     <figcaption>Los colores dependen del fabricante. Confirma las capacidades en el manual o en los símbolos del puerto.</figcaption>
 </figure>
 <ul>
@@ -67,12 +67,13 @@
 <p><strong>USB 2.0</strong> usa cuatro contactos. VBUS entrega 5 V nominales, D− y D+ forman el par diferencial de datos y GND es tierra. El par comparte la transmisión y la recepción, por lo que alternan el sentido de comunicación.</p>
 <p><strong>USB 3.0</strong> conserva esos cuatro contactos y añade cinco. Los pares SSRX−/SSRX+ y SSTX−/SSTX+ reciben y transmiten datos respectivamente. GND_DRAIN conecta el blindaje. Las vías separadas permiten transmitir y recibir simultáneamente en SuperSpeed.</p>
 <figure class="infografia-articulo">
-    <img src="imagenes/usb-contactos.png" width="795" height="248" loading="lazy" decoding="async" alt="USB-A 2.0 con cuatro contactos y USB-A 3.0 con nueve, dispuestos en dos filas.">
+    <img src="imagenes/usb-contactos.svg" width="512" height="167" loading="lazy" decoding="async" alt="USB-A 2.0 con cuatro contactos y USB-A 3.0 con nueve, dispuestos en dos filas.">
     <figcaption>Los cinco contactos adicionales de SuperSpeed conservan la compatibilidad física con conectores USB-A 2.0.</figcaption>
 </figure>
 <h2 id="comparativa">USB 2.0 frente a USB 3.0</h2>
-<div class="tabla-comparativa" tabindex="0"><table>
-    <caption>Velocidad y alimentación estándar en USB-A</caption>
+<div class="tabla-comparativa" role="region" aria-labelledby="usb-potencia" tabindex="0">
+<table class="tabla-usb">
+    <caption id="usb-potencia">Velocidad y alimentación estándar en USB-A</caption>
     <thead><tr><th scope="col">Característica</th><th scope="col">USB 2.0</th><th scope="col">USB 3.0</th></tr></thead>
     <tbody>
         <tr><th scope="row">Contactos</th><td>4</td><td>9</td></tr>
@@ -83,7 +84,8 @@
         <tr><th scope="row">Corriente estándar</th><td>Hasta 500 mA</td><td>Hasta 900 mA</td></tr>
         <tr><th scope="row">Potencia estándar</th><td>Hasta 2.5 W</td><td>Hasta 4.5 W</td></tr>
     </tbody>
-</table></div>
+</table>
+</div>
 <p>Mbps y Gbps miden bits por segundo. MB/s mide megabytes por segundo. La tasa bruta se obtiene al dividir los bits por ocho, antes de descontar codificación y sobrecarga del protocolo.</p>
 <h2 id="generaciones">Generaciones, alimentación y UASP</h2>
 <ul>
@@ -97,8 +99,9 @@
 <p><strong>BOT (Bulk-Only Transport)</strong> procesa una orden de almacenamiento a la vez. <strong>UASP (USB Attached SCSI Protocol)</strong> permite encolar varias órdenes y puede mejorar el rendimiento de un SSD. Para aprovecharlo se necesita compatibilidad en el sistema y en el dispositivo o puente USB de la carcasa. Un puerto de 5 Gbps por sí solo no garantiza que UASP esté activo.</p>
 <h2 id="respaldo">Respaldo de 100 GB y diagnóstico en Windows</h2>
 <p>Para estimar el tiempo de copia, divide <strong>100,000 MB</strong> entre la velocidad sostenida. Las cifras son ejemplos. El disco de origen, el destino, la cantidad de archivos y la temperatura pueden cambiar el resultado.</p>
-<div class="tabla-comparativa" tabindex="0"><table>
-    <caption>Tiempos estimados para copiar 100 GB</caption>
+<div class="tabla-comparativa" role="region" aria-labelledby="usb-tiempos" tabindex="0">
+<table class="tabla-usb">
+    <caption id="usb-tiempos">Tiempos estimados para copiar 100 GB</caption>
     <thead><tr><th scope="col">Unidad y conexión</th><th scope="col">Velocidad</th><th scope="col">Tiempo</th></tr></thead>
     <tbody>
         <tr><th scope="row">HDD en USB 2.0</th><td>35 MB/s</td><td>47 min 37 s</td></tr>
@@ -106,9 +109,10 @@
         <tr><th scope="row">SSD en USB 2.0</th><td>35 MB/s</td><td>47 min 37 s</td></tr>
         <tr><th scope="row">SSD en USB 3.0</th><td>400 MB/s</td><td>4 min 10 s</td></tr>
     </tbody>
-</table></div>
+</table>
+</div>
 <figure class="infografia-articulo">
-    <img src="imagenes/usb-velocidades.png" width="945" height="346" loading="lazy" decoding="async" alt="Velocidades de ejemplo en MB/s: HDD 35 en USB 2.0 y 130 en USB 3.0, SSD 35 en USB 2.0 y 400 en USB 3.0. La referencia SSD SATA marca 550.">
+    <img src="imagenes/usb-velocidades.svg" width="641" height="321" loading="lazy" decoding="async" alt="Velocidades de ejemplo en MB/s: HDD 35 en USB 2.0 y 130 en USB 3.0, SSD 35 en USB 2.0 y 400 en USB 3.0. La referencia SSD SATA marca 550.">
     <figcaption>El SSD del ejemplo pasa de 35 a 400 MB/s. Eso reduce el tiempo estimado de copia en cerca del 91 %.</figcaption>
 </figure>
 <h3>Comandos de diagnóstico</h3>

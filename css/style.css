@@ -1718,3 +1718,39 @@ html:has(.panel-comentarios[open], .visor-infografia[open]) {
     margin-top: 0.5rem;
     color: #cbd5e1;
 }
+
+.tabla-comparativa > .tabla-usb {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: clamp(0.83rem, 2.6vw, 1rem);
+    line-height: 1.45;
+    background: #142032;
+}
+
+.tabla-usb caption {
+    padding: 0 0 0.65rem;
+    color: #f1f5f9;
+    text-align: left;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.tabla-usb th,
+.tabla-usb td {
+    padding: clamp(0.38rem, 1.4vw, 0.75rem);
+    border: 1px solid #425670;
+    text-align: left;
+    vertical-align: top;
+}
+
+.tabla-usb thead th {
+    background: #263b54;
+}
+
+.tabla-usb tbody tr:nth-child(even) {
+    background: #192a40;
+}
+
+.tabla-usb td {
+    font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="167" viewBox="0 0 512 167">
+  <rect width="512" height="167" rx="18" fill="#f4f8fc"/>
+  <g font-family="system-ui, sans-serif" fill="#132e49">
+    <g transform="translate(35 28)">
+      <rect width="200" height="92" rx="9" fill="#adb9c5" stroke="#566b7d" stroke-width="2"/>
+      <rect x="12" y="12" width="176" height="68" rx="4" fill="#151e28"/>
+      <rect x="21" y="42" width="158" height="31" rx="2" fill="#2e3033"/>
+      <rect x="36" y="46" width="13" height="23" rx="1" fill="#e6b75e"/>
+      <rect x="74" y="46" width="13" height="23" rx="1" fill="#e6b75e"/>
+      <rect x="112" y="46" width="13" height="23" rx="1" fill="#e6b75e"/>
+      <rect x="150" y="46" width="13" height="23" rx="1" fill="#e6b75e"/>
+      <text x="100" y="122" text-anchor="middle" font-size="21" font-weight="700">USB 2.0 · 4 contactos</text>
+    </g>
+    <g transform="translate(277 28)">
+      <rect width="200" height="92" rx="9" fill="#adb9c5" stroke="#566b7d" stroke-width="2"/>
+      <rect x="12" y="12" width="176" height="68" rx="4" fill="#151e28"/>
+      <rect x="21" y="42" width="158" height="31" rx="2" fill="#1768af"/>
+      <rect x="36" y="46" width="13" height="23" rx="1" fill="#e6b75e"/>
+      <rect x="74" y="46" width="13" height="23" rx="1" fill="#e6b75e"/>
+      <rect x="112" y="46" width="13" height="23" rx="1" fill="#e6b75e"/>
+      <rect x="150" y="46" width="13" height="23" rx="1" fill="#e6b75e"/>
+      <rect x="28" y="21" width="10" height="13" rx="1" fill="#e6b75e"/>
+      <rect x="61" y="21" width="10" height="13" rx="1" fill="#e6b75e"/>
+      <rect x="94" y="21" width="10" height="13" rx="1" fill="#e6b75e"/>
+      <rect x="127" y="21" width="10" height="13" rx="1" fill="#e6b75e"/>
+      <rect x="160" y="21" width="10" height="13" rx="1" fill="#e6b75e"/>
+      <text x="100" y="122" text-anchor="middle" font-size="21" font-weight="700">USB 3.0 · 9 contactos</text>
+    </g>
+  </g>
+</svg>
