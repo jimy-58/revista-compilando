@@ -1694,7 +1694,7 @@ html:has(.panel-comentarios[open], .visor-infografia[open]) {
     }
 }
 
-.articulo-detalle:is([data-articulo="articulo-008"], [data-articulo="articulo-009"], [data-articulo="articulo-010"]) .texto-portada-articulo {
+.articulo-detalle:is([data-articulo="articulo-008"], [data-articulo="articulo-009"], [data-articulo="articulo-010"], [data-articulo="articulo-011"]) .texto-portada-articulo {
     margin-top: 0;
 }
 
@@ -1753,4 +1753,40 @@ html:has(.panel-comentarios[open], .visor-infografia[open]) {
 
 .tabla-usb td {
     font-variant-numeric: tabular-nums;
+}
+
+.articulo-detalle .nota-recurso {
+    margin: 0.7rem 0 1.25rem;
+    padding: 0.75rem 0.9rem;
+    border-inline-start: 3px solid #65b9e8;
+    border-radius: 0 6px 6px 0;
+    background: #192a40;
+    color: #eef5ff;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.articulo-detalle .nota-recurso::before {
+    content: "ℹ";
+    margin-inline-end: 0.5em;
+    color: #a8dcff;
+    font-weight: 700;
+}
+
+.articulo-detalle .nota-recurso--consejo {
+    border-inline-start-color: #75d6a4;
+}
+
+.articulo-detalle .nota-recurso--consejo::before {
+    content: "💡";
+}
+
+.articulo-detalle .nota-recurso--precaucion {
+    border-inline-start-color: #ffce72;
+}
+
+.articulo-detalle .nota-recurso--precaucion::before {
+    content: "⚠";
+    color: #ffce72;
 }

@@ -18,7 +18,7 @@
     <meta property="og:url" content="https://revistacompilando.com/fr/articulos/articulo-009.html">
     <meta property="og:image" content="https://revistacompilando.com/articulos/imagenes/dhcp-portada-fr.png">
     <meta property="og:image:alt" content="Paramètres du serveur DHCP sur un routeur">
-    <link rel="stylesheet" href="/css/style.css?v=ip-1">
+    <link rel="stylesheet" href="/css/style.css?v=notas-1">
     <script defer src="/js/site.js?v=dhcp-idiomas-1"></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Serveur DHCP : la clé de l’automatisation réseau","datePublished":"2026-12-13","mainEntityOfPage":"https://revistacompilando.com/fr/articulos/articulo-009.html"}</script>
 
@@ -56,6 +56,7 @@
 <h2 id="dora">Le processus DORA étape par étape</h2>
 <ol><li><strong>Discover.</strong> Le client recherche des serveurs DHCP. S’il n’a pas encore d’adresse, il envoie généralement une diffusion de <code>0.0.0.0</code> à <code>255.255.255.255</code>.</li><li><strong>Offer.</strong> Un serveur propose une adresse IP disponible et les paramètres du sous-réseau. La réponse peut être envoyée en diffusion ou en monodiffusion, selon le cas.</li><li><strong>Request.</strong> Le client demande la configuration de l’offre qu’il a sélectionnée.</li><li><strong>ACK.</strong> Le serveur confirme le bail et transmet les paramètres définitifs.</li></ol>
 <figure class="infografia-articulo"><img src="/articulos/imagenes/dhcp-dora-fr.png" width="548" height="714" loading="lazy" alt="Le client et le serveur DHCP échangent les messages Discover, Offer, Request et ACK."><figcaption>Échange DORA lors de l’attribution initiale d’une adresse IPv4.</figcaption></figure>
+<aside class="nota-recurso nota-recurso--precaucion"><strong>Précaution.</strong> La libération d’un bail DHCP interrompt la connexion de l’interface. Évitez cette opération depuis une session distante qui en dépend.</aside>
 <h2 id="opciones">Options DHCP et durées des baux</h2>
 <div class="tabla-comparativa"><table class="tabla-carrera"><caption>Options courantes de DHCPv4</caption><thead><tr><th scope="col">Option</th><th scope="col">Paramètre</th><th scope="col">Fonction</th></tr></thead><tbody><tr><th scope="row">1</th><td>Masque de sous-réseau</td><td>Définit le préfixe du réseau local.</td></tr>
 <tr><th scope="row">3</th><td>Routeur ou passerelle par défaut</td><td>Indique le routeur à utiliser pour joindre d’autres réseaux.</td></tr>

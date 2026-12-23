@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistemas de archivos: funcionamiento en discos HDD y SSD | Compilando</title>
+    <meta name="description" content="Entiende cómo se asigna el espacio, compara FAT32, exFAT y NTFS, y diagnostica tus discos en Windows con una estrategia de respaldo 3-2-1.">
+    <link rel="canonical" href="https://revistacompilando.com/articulos/articulo-011.html">
+    <link rel="icon" type="image/png" sizes="192x192" href="../img/compilando-icono-192.png">
+    <link rel="apple-touch-icon" href="../img/compilando-icono-192.png">
+    <link rel="manifest" href="../site.webmanifest?v=compilando-1">
+    <meta name="theme-color" content="#0f172a">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Compilando">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:title" content="Sistemas de archivos: funcionamiento en discos HDD y SSD">
+    <meta property="og:description" content="Entiende cómo se asigna el espacio, compara FAT32, exFAT y NTFS, y diagnostica tus discos en Windows con una estrategia de respaldo 3-2-1.">
+    <meta property="og:url" content="https://revistacompilando.com/articulos/articulo-011.html">
+    <meta property="og:image" content="https://revistacompilando.com/articulos/imagenes/archivos-portada.webp">
+    <meta property="og:image:alt" content="Explorador de Windows con las propiedades de un volumen FAT y un disco local NTFS.">
+    <link rel="stylesheet" href="../css/style.css?v=notas-1">
+    <script defer src="../js/site.js?v=archivos-1"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Sistemas de archivos: funcionamiento en discos HDD y SSD","datePublished":"2026-12-23","mainEntityOfPage":"https://revistacompilando.com/articulos/articulo-011.html"}</script>
+
+    <noscript><style>.imagen-portada-articulo[data-portada-cargando] { visibility: visible; }</style></noscript>
+</head>
+<body>
+<header class="site-header">
+    <nav class="menu" aria-label="Navegación principal">
+        <div class="menu-container">
+            <a class="logo-text" href="../index.html"><img src="../img/compilando-logo.png" alt="Compilando · JHH" width="980" height="204"></a>
+            <button hidden class="menu-toggle" type="button" aria-label="Abrir menú de navegación" aria-controls="menuLinks" aria-expanded="false">☰</button>
+            <div class="menu-links" id="menuLinks">
+                <a href="../index.html">Inicio</a>
+                <a href="../articulos/index.html" aria-current="location">Artículos</a>
+                <a href="../sobre-el-autor.html">Sobre la revista</a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="pagina-con-portada"><article class="articulo-detalle" data-articulo="articulo-011"><header class="cabecera-articulo cabecera-con-portada"><img class="imagen-portada-articulo" data-portada-cargando src="imagenes/archivos-portada.webp" width="1014" height="717" fetchpriority="high" alt="Explorador de Windows con las propiedades de un volumen FAT y un disco local NTFS."><div class="texto-portada-articulo"><span class="etiqueta">Ingeniería de sistemas</span><h1>Sistemas de archivos: funcionamiento en discos HDD y SSD</h1><h2 class="bajada-articulo">Entiende cómo se asigna el espacio, compara FAT32, exFAT y NTFS, y diagnostica tus discos en Windows con una estrategia de respaldo 3-2-1.</h2><div class="meta-publicacion"><a href="index.html?autor=jaime-hernandez-hernandez" rel="author">Ing. Jaime Hernández Hernández</a><span><time datetime="2026-12-23">23 dic 2026</time></span><span>9 min de lectura</span></div></div></header>
+<p>Un archivo de <strong>5 KiB</strong> puede ocupar <strong>8 KiB en disco</strong>. También puede fallar la copia de un video de 5 GB a una memoria con espacio de sobra. El primer caso depende de la unidad de asignación y el segundo puede deberse al límite por archivo de FAT32. Ambos se entienden al distinguir el formato lógico del disco físico.</p>
+<nav class="indice-articulo indice-guia" aria-labelledby="indice-archivos">
+    <p id="indice-archivos">En este artículo</p>
+    <ol>
+        <li><a href="#capas">Qué es un sistema de archivos</a></li>
+        <li><a href="#asignacion">Clústeres, HDD, SSD y journaling</a></li>
+        <li><a href="#formatos">FAT32, exFAT y NTFS</a></li>
+        <li><a href="#incidente">Un fallo en una unidad de respaldo</a></li>
+        <li><a href="#diagnostico">Diagnóstico en Windows y respaldo 3-2-1</a></li>
+        <li><a href="#conclusion">Conclusión</a></li>
+    </ol>
+</nav>
+<h2 id="capas">Qué es un sistema de archivos</h2>
+<p>Un <strong>sistema de archivos</strong> define cómo el sistema operativo organiza, localiza y recupera datos en un volumen. Funciona como el catálogo de una biblioteca. Los libros son los archivos, las secciones son los directorios y las fichas equivalen a metadatos como el nombre, el tamaño y las fechas.</p>
+<p>El disco físico almacena los datos. El esquema <strong>MBR o GPT</strong> describe sus particiones. En una configuración básica, una partición delimita el espacio lógico y el sistema de archivos organiza su contenido. Windows puede montar el volumen con una letra, como <code>E:</code>.</p>
+<figure class="infografia-articulo">
+    <img src="/articulos/imagenes/archivos-capas.svg" width="600" height="428" loading="lazy" decoding="async" alt="El sistema operativo accede al sistema de archivos dentro de un volumen, asentado sobre un disco HDD o SSD.">
+    <figcaption class="nota-recurso">Un volumen y el disco físico son capas distintas. Un mismo disco puede contener varias particiones con formatos diferentes.</figcaption>
+</figure>
+<h2 id="asignacion">Clústeres, HDD, SSD y journaling</h2>
+<h3>Por qué cambia el tamaño en disco</h3>
+<p>Un <strong>clúster</strong> es una unidad de asignación. Para un archivo normal sin compresión, con clústeres de 4 KiB, divide su tamaño entre cuatro y redondea hacia arriba. El espacio libre dentro del último clúster asignado es un ejemplo de fragmentación interna.</p>
+<div class="tabla-comparativa" role="region" aria-labelledby="tabla-clusteres" tabindex="0">
+<table class="tabla-usb">
+    <caption id="tabla-clusteres">Asignación con clústeres de 4 KiB</caption>
+    <thead><tr><th scope="col">Tamaño real</th><th scope="col">Clústeres</th><th scope="col">Tamaño en disco</th></tr></thead>
+    <tbody>
+        <tr><th scope="row">1 KiB</th><td>1</td><td>4 KiB</td></tr>
+        <tr><th scope="row">4 KiB</th><td>1</td><td>4 KiB</td></tr>
+        <tr><th scope="row">5 KiB</th><td>2</td><td>8 KiB</td></tr>
+        <tr><th scope="row">10 KiB</th><td>3</td><td>12 KiB</td></tr>
+        <tr><th scope="row">20 KiB</th><td>5</td><td>20 KiB</td></tr>
+        <tr><th scope="row">21 KiB</th><td>6</td><td>24 KiB</td></tr>
+    </tbody>
+</table>
+</div>
+<p class="nota-recurso">Un archivo de 21 KiB deja 3 KiB sin usar dentro de los 24 KiB asignados. La compresión, los archivos dispersos y los datos residentes en NTFS pueden dar resultados distintos.</p>
+<figure class="infografia-articulo">
+    <img src="/articulos/imagenes/archivos-bloques.svg" width="768" height="294" loading="lazy" decoding="async" alt="Ejemplo de clústeres numerados. PDF ocupa 1, 2 y 13, Excel ocupa 3, 8 y 9, y Word ocupa 5, 6 y 11.">
+    <figcaption class="nota-recurso">El gráfico muestra la distribución lógica. Un archivo puede ocupar clústeres separados y su ubicación lógica no describe directamente la posición de las celdas NAND.</figcaption>
+</figure>
+<h3>Diferencias entre HDD y SSD</h3>
+<p>Un <strong>HDD</strong> lee y escribe con un cabezal sobre platos magnéticos. Los archivos dispersos pueden exigir más desplazamientos. Un <strong>SSD</strong> usa memoria flash NAND, con un controlador que traduce direcciones lógicas a físicas, distribuye el desgaste, recolecta bloques y corrige errores. <strong>TRIM</strong> informa qué bloques lógicos quedaron libres.</p>
+<figure class="infografia-articulo">
+    <img src="/articulos/imagenes/archivos-hdd-ssd.svg" width="720" height="286" loading="lazy" decoding="async" alt="Comparación entre el plato y cabezal de un HDD y los chips NAND de un SSD.">
+    <figcaption class="nota-recurso nota-recurso--consejo">Deja que Windows aplique la optimización correspondiente al medio. Evita usar la desfragmentación manual de un HDD como rutina para un SSD.</figcaption>
+</figure>
+<h3>Journaling y tabla maestra de archivos</h3>
+<p>El <strong>journaling</strong> registra cambios de metadatos para recuperar la coherencia del volumen después de un apagado inesperado. En NTFS, la <strong>MFT</strong> mantiene un registro de archivos y carpetas con sus atributos y sus referencias a los datos. El diario protege la estructura del volumen. Para recuperar datos de la aplicación que quedaron sin guardar sigue haciendo falta una copia o un mecanismo propio de la aplicación.</p>
+<h2 id="formatos">FAT32, exFAT y NTFS</h2>
+<div class="tabla-comparativa" role="region" aria-labelledby="tabla-formatos" tabindex="0">
+<table class="tabla-usb">
+    <caption id="tabla-formatos">Comparación de formatos de almacenamiento</caption>
+    <thead><tr><th scope="col">Característica</th><th scope="col">FAT32</th><th scope="col">exFAT</th><th scope="col">NTFS</th></tr></thead>
+    <tbody>
+        <tr><th scope="row">Límite por archivo</th><td>4 GiB menos 1 byte</td><td>Admite más de 4 GiB</td><td>Admite más de 4 GiB</td></tr>
+        <tr><th scope="row">Windows</th><td>Lectura y escritura</td><td>Lectura y escritura</td><td>Lectura y escritura</td></tr>
+        <tr><th scope="row">macOS</th><td>Lectura y escritura</td><td>Lectura y escritura</td><td>Lectura por defecto</td></tr>
+        <tr><th scope="row">Linux moderno</th><td>Disponible</td><td>Disponible</td><td>Disponible según el controlador</td></tr>
+        <tr><th scope="row">Permisos ACL y journaling</th><td>No</td><td>No</td><td>Sí</td></tr>
+        <tr><th scope="row">Compresión y EFS</th><td>No</td><td>No</td><td>Sí, según la edición y configuración</td></tr>
+        <tr><th scope="row">Uso habitual</th><td>Equipos antiguos o embebidos</td><td>Intercambio entre sistemas</td><td>Windows y respaldos dedicados</td></tr>
+    </tbody>
+</table>
+</div>
+<p class="nota-recurso nota-recurso--consejo">Consulta qué formatos admite el equipo de destino antes de formatear. Para mover archivos grandes entre Windows y macOS, exFAT suele ser una opción práctica.</p>
+<p>En Linux también son comunes <strong>ext4, XFS y Btrfs</strong>. En macOS, <strong>APFS</strong> es habitual en equipos actuales y <strong>HFS+</strong> en equipos anteriores. <strong>ReFS</strong> y <strong>ZFS</strong> son opciones para determinados entornos empresariales y de almacenamiento.</p>
+<h2 id="incidente">Un fallo en una unidad de respaldo</h2>
+<p>En un caso de soporte, un SSD externo fallaba al copiar archivos grandes. Se revisaron tres posibilidades: el límite de FAT32, metadatos inconsistentes por desconexiones y rutas demasiado largas para la aplicación. Cada causa requiere una comprobación distinta.</p>
+<p>El equipo reformateó la unidad en NTFS y las pruebas posteriores completaron las copias grandes. El cambio confirmó que el respaldo funcionaba con la nueva configuración. Por sí solo, el resultado no permite aislar cuál de las causas anteriores produjo el fallo inicial.</p>
+<p class="nota-recurso nota-recurso--precaucion">El formateo reconstruye la estructura lógica y deja los archivos anteriores inaccesibles por las vías normales. Confirma la unidad y comprueba que el respaldo puede restaurarse antes de intervenir.</p>
+<h2 id="diagnostico">Diagnóstico en Windows y respaldo 3-2-1</h2>
+<h3>PowerShell</h3>
+<p>Revisa primero el formato, la letra, el estado y el espacio de cada volumen.</p>
+<pre class="ejemplo-powershell"><code>Get-Volume | Select-Object DriveLetter, FileSystemLabel, FileSystem,
+    HealthStatus, OperationalStatus, Size, SizeRemaining</code></pre>
+<p>Después, consulta la conexión y el estilo de partición del disco. El tipo de medio puede aparecer como <code>Unspecified</code> si el dispositivo o el adaptador no lo informa.</p>
+<pre class="ejemplo-powershell"><code>Get-Disk | Select-Object Number, FriendlyName, BusType, PartitionStyle,
+    HealthStatus, OperationalStatus, Size
+Get-PhysicalDisk | Select-Object FriendlyName, MediaType, HealthStatus,
+    OperationalStatus, Size</code></pre>
+<h3>Comprobación desde CMD</h3>
+<p>Sustituye <code>E:</code> por la letra del volumen identificado. El primer comando comprueba y reporta. El segundo solicita reparar errores lógicos y requiere una consola con permisos de administrador.</p>
+<pre class="ejemplo-powershell"><code>chkdsk E:
+chkdsk E: /f</code></pre>
+<p class="nota-recurso nota-recurso--precaucion">Antes de ejecutar <code>chkdsk /f</code>, protege los datos y comprueba que seleccionaste la unidad correcta. Si sospechas un fallo físico, prioriza la recuperación de los archivos antes de escribir en el disco.</p>
+<h3>Regla de respaldo 3-2-1</h3>
+<ul>
+    <li><strong>3 copias.</strong> Los datos de trabajo y dos respaldos.</li>
+    <li><strong>2 medios distintos.</strong> Por ejemplo, almacenamiento local y una unidad externa o un NAS.</li>
+    <li><strong>1 copia fuera del sitio.</strong> En otra ubicación o en un servicio en la nube con restauración comprobada.</li>
+</ul>
+<aside class="banner-publicitario" aria-label="Publicidad" data-banner="articulo-011"><span class="banner-publicitario-etiqueta">Publicidad</span><div data-banner-contenido><strong>Espacio publicitario</strong></div></aside>
+<h2 id="conclusion">Conclusión y conversación</h2>
+<p>Elige el sistema de archivos con base en el tamaño de los archivos, la compatibilidad y el destino de la unidad. <strong>NTFS</strong> suele encajar en respaldos dedicados a Windows y <strong>exFAT</strong> facilita el intercambio multiplataforma.</p>
+<p><strong>¿Qué formato usas para tus discos externos? ¿Alguna vez el límite de FAT32 interrumpió un respaldo?</strong></p>
+<section class="lecturas-relacionadas" aria-labelledby="rel-archivos">
+    <h2 id="rel-archivos">Lecturas relacionadas</h2>
+    <ul>
+        <li><a href="articulo-010.html">Puertos USB y rendimiento en respaldos</a></li>
+        <li><a href="articulo-002.html">Usos de PowerShell para tareas diarias</a></li>
+    </ul>
+</section>
+<nav class="navegacion-articulos" aria-label="Navegación entre artículos">
+    <a href="articulo-010.html">Anterior: Puertos USB</a>
+    <a href="index.html">Ver todos los artículos</a>
+</nav>
+</article></main><footer class="site-footer" data-site-footer></footer>
+<script defer src="../js/copiar-comandos.js?v=1"></script>
+<script type="module" src="../js/participacion.js?v=pruebas-1"></script>
+<script type="module" src="/js/banners.js?v=pruebas-1"></script>
+</body></html>

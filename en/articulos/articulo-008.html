@@ -18,7 +18,7 @@
     <meta property="og:url" content="https://revistacompilando.com/en/articulos/articulo-008.html">
     <meta property="og:image" content="https://revistacompilando.com/articulos/imagenes/ip-portada-en.png">
     <meta property="og:image:alt" content="Windows ipconfig output">
-    <link rel="stylesheet" href="/css/style.css?v=ip-1">
+    <link rel="stylesheet" href="/css/style.css?v=notas-1">
     <script defer src="/js/site.js?v=ip-idiomas-1"></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"IP addresses: the foundation of network communications","datePublished":"2026-12-14","mainEntityOfPage":"https://revistacompilando.com/en/articulos/articulo-008.html"}</script>
 
@@ -93,6 +93,7 @@
 <tr><th scope="row">/30</th><td>255.255.255.252</td><td>2</td></tr></tbody></table></div>
 <p>In <code>192.168.10.0/24</code>, the network address is <code>192.168.10.0</code>, the host addresses range from <code>192.168.10.1</code> to <code>192.168.10.254</code>, and the broadcast address is <code>192.168.10.255</code>.</p>
 <figure class="infografia-articulo"><img src="/articulos/imagenes/ip-cidr-en.png" width="570" height="289" loading="lazy" alt="In 192.168.10.100/24, the first 24 bits identify the network and the last 8 identify the host. The subnet mask is 255.255.255.0."><figcaption>Structure of 192.168.10.100/24: 24 network bits and 8 host bits.</figcaption></figure>
+<aside class="nota-recurso nota-recurso--soporte"><strong>Support note.</strong> The CIDR prefix specifies how many bits identify the network. In the /24 example, the last eight bits are for the host.</aside>
 <h3>How DHCP assigns an address</h3>
 <p>During initial allocation, the client discovers servers (<strong>DISCOVER</strong>), receives an offer (<strong>OFFER</strong>), requests the address (<strong>REQUEST</strong>) and receives confirmation (<strong>ACK</strong>). In this example it receives <code>192.168.10.100/24</code>, uses <code>192.168.10.1</code> as its gateway and receives a 24-hour lease.</p>
 

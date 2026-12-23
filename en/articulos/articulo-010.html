@@ -22,7 +22,7 @@
     <meta property="og:url" content="https://revistacompilando.com/en/articulos/articulo-010.html">
     <meta property="og:image" content="https://revistacompilando.com/articulos/imagenes/usb-portada.webp">
     <meta property="og:image:alt" content="Rear panel of a desktop computer with blue and black USB-A ports beside an Ethernet connector.">
-    <link rel="stylesheet" href="/css/style.css?v=usb-2">
+    <link rel="stylesheet" href="/css/style.css?v=notas-1">
     <script defer src="/js/site.js?v=usb-idiomas-1"></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"USB ports: differences between USB 2.0, USB 3.0 and newer generations","datePublished":"2026-12-23","mainEntityOfPage":"https://revistacompilando.com/en/articulos/articulo-010.html"}</script>
 
@@ -62,7 +62,7 @@
 <p><strong>USB (Universal Serial Bus)</strong> connects peripherals, transfers data and supplies power. USB-A and USB-C describe connector shapes. USB 2.0, USB 3.2 and USB4 describe communication capabilities. A USB-C connection can operate at USB 2.0 speeds, depending on the port, cable and device.</p>
 <figure class="infografia-articulo">
     <img src="/articulos/imagenes/usb-colores-en.svg" width="702" height="306" loading="lazy" decoding="async" alt="White, black, blue, turquoise, red and yellow USB-A ports.">
-    <figcaption>Colors vary by manufacturer. Confirm the port’s capabilities in the manual or by checking its markings.</figcaption>
+    <figcaption class="nota-recurso nota-recurso--consejo">Colors vary by manufacturer. Confirm the port’s capabilities in the manual or by checking its markings.</figcaption>
 </figure>
 <ul>
     <li><strong>White or black.</strong> On older hardware, white has been associated with USB 1.x and black with USB 2.0.</li>
@@ -74,7 +74,7 @@
 <p><strong>USB 3.0</strong> retains those contacts and adds five. SSRX−/SSRX+ receives data and SSTX−/SSTX+ transmits it. GND_DRAIN connects the shield. Separate paths enable simultaneous transmission and reception in SuperSpeed mode.</p>
 <figure class="infografia-articulo">
     <img src="/articulos/imagenes/usb-contactos-en.svg" width="512" height="167" loading="lazy" decoding="async" alt="USB-A 2.0 with four contacts and USB-A 3.0 with nine contacts in two rows.">
-    <figcaption>The five extra SuperSpeed contacts preserve physical compatibility with USB-A 2.0 connectors.</figcaption>
+    <figcaption class="nota-recurso">The five extra SuperSpeed contacts preserve physical compatibility with USB-A 2.0 connectors.</figcaption>
 </figure>
 <h2 id="comparativa">USB 2.0 vs. USB 3.0</h2>
 <div class="tabla-comparativa" role="region" aria-labelledby="usb-potencia" tabindex="0">
@@ -92,6 +92,7 @@
     </tbody>
 </table>
 </div>
+<aside class="nota-recurso"><strong>Support note.</strong> The negotiated speed depends on the port, cable and device.</aside>
 <p>Mbps and Gbps measure bits per second. MB/s measures megabytes per second. Divide the bit rate by eight to obtain the raw byte rate, before accounting for encoding and protocol overhead.</p>
 <h2 id="generaciones">Generations, power and UASP</h2>
 <ul>
@@ -119,7 +120,7 @@
 </div>
 <figure class="infografia-articulo">
     <img src="/articulos/imagenes/usb-velocidades-en.svg" width="641" height="321" loading="lazy" decoding="async" alt="Example speeds in MB/s: HDD at 35 over USB 2.0 and 130 over USB 3.0, SSD at 35 over USB 2.0 and 400 over USB 3.0. The SATA SSD reference is 550.">
-    <figcaption>In this example the SSD goes from 35 to 400 MB/s, cutting the estimated copy time by about 91%.</figcaption>
+    <figcaption class="nota-recurso">In this example the SSD goes from 35 to 400 MB/s, cutting the estimated copy time by about 91%.</figcaption>
 </figure>
 <h3>Diagnostic commands</h3>
 <p>This command lists present USB-class devices and shows their status, name and instance ID:</p>

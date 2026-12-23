@@ -18,7 +18,7 @@
     <meta property="og:url" content="https://revistacompilando.com/fr/articulos/articulo-008.html">
     <meta property="og:image" content="https://revistacompilando.com/articulos/imagenes/ip-portada-fr.png">
     <meta property="og:image:alt" content="Sortie d’ipconfig sous Windows">
-    <link rel="stylesheet" href="/css/style.css?v=ip-1">
+    <link rel="stylesheet" href="/css/style.css?v=notas-1">
     <script defer src="/js/site.js?v=ip-idiomas-1"></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Adresses IP : le fondement des communications réseau","datePublished":"2026-12-14","mainEntityOfPage":"https://revistacompilando.com/fr/articulos/articulo-008.html"}</script>
 
@@ -93,6 +93,7 @@
 <tr><th scope="row">/30</th><td>255.255.255.252</td><td>2</td></tr></tbody></table></div>
 <p>Dans <code>192.168.10.0/24</code>, l’adresse réseau est <code>192.168.10.0</code>, les adresses d’hôte vont de <code>192.168.10.1</code> à <code>192.168.10.254</code> et l’adresse de diffusion est <code>192.168.10.255</code>.</p>
 <figure class="infografia-articulo"><img src="/articulos/imagenes/ip-cidr-fr.png" width="570" height="289" loading="lazy" alt="Dans 192.168.10.100/24, les 24 premiers bits identifient le réseau et les 8 derniers l’hôte. Le masque est 255.255.255.0."><figcaption>Structure de 192.168.10.100/24 : 24 bits de réseau et 8 bits d’hôte.</figcaption></figure>
+<aside class="nota-recurso nota-recurso--soporte"><strong>Note d’assistance.</strong> Le préfixe CIDR indique combien de bits identifient le réseau. Dans l’exemple /24, les huit derniers bits identifient l’hôte.</aside>
 <h3>Comment DHCP attribue une adresse</h3>
 <p>Lors de l’attribution initiale, le client recherche des serveurs (<strong>DISCOVER</strong>), reçoit une offre (<strong>OFFER</strong>), demande l’adresse (<strong>REQUEST</strong>) et reçoit la confirmation (<strong>ACK</strong>). Dans cet exemple, il obtient <code>192.168.10.100/24</code>, utilise <code>192.168.10.1</code> comme passerelle et reçoit un bail de 24 heures.</p>
 

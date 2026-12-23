@@ -18,7 +18,7 @@
     <meta property="og:url" content="https://revistacompilando.com/en/articulos/articulo-009.html">
     <meta property="og:image" content="https://revistacompilando.com/articulos/imagenes/dhcp-portada-en.png">
     <meta property="og:image:alt" content="DHCP server settings on a router">
-    <link rel="stylesheet" href="/css/style.css?v=ip-1">
+    <link rel="stylesheet" href="/css/style.css?v=notas-1">
     <script defer src="/js/site.js?v=dhcp-idiomas-1"></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"DHCP server: the key to network automation","datePublished":"2026-12-13","mainEntityOfPage":"https://revistacompilando.com/en/articulos/articulo-009.html"}</script>
 
@@ -56,6 +56,7 @@
 <h2 id="dora">The DORA process step by step</h2>
 <ol><li><strong>Discover.</strong> The client looks for DHCP servers. If it does not have an address yet, it usually broadcasts from <code>0.0.0.0</code> to <code>255.255.255.255</code>.</li><li><strong>Offer.</strong> A server offers an available IP address and subnet settings. Depending on the case, the reply may be broadcast or unicast.</li><li><strong>Request.</strong> The client requests the configuration from its chosen offer.</li><li><strong>ACK.</strong> The server confirms the lease and sends the final settings.</li></ol>
 <figure class="infografia-articulo"><img src="/articulos/imagenes/dhcp-dora-en.png" width="548" height="714" loading="lazy" alt="DHCP client and server exchange Discover, Offer, Request and ACK messages."><figcaption>The DORA exchange for initial IPv4 address assignment.</figcaption></figure>
+<aside class="nota-recurso nota-recurso--precaucion"><strong>Caution.</strong> Releasing a DHCP lease interrupts the adapter’s connection. Avoid doing so from a remote session that relies on it.</aside>
 <h2 id="opciones">DHCP options and lease durations</h2>
 <div class="tabla-comparativa"><table class="tabla-carrera"><caption>Common DHCPv4 options</caption><thead><tr><th scope="col">Option</th><th scope="col">Parameter</th><th scope="col">Purpose</th></tr></thead><tbody><tr><th scope="row">1</th><td>Subnet mask</td><td>Defines the local network prefix.</td></tr>
 <tr><th scope="row">3</th><td>Router or default gateway</td><td>Identifies the router used to reach other networks.</td></tr>

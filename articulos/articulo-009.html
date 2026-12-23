@@ -18,7 +18,7 @@
     <meta property="og:url" content="https://revistacompilando.com/articulos/articulo-009.html">
     <meta property="og:image" content="https://revistacompilando.com/articulos/imagenes/dhcp-portada.png">
     <meta property="og:image:alt" content="Configuración del servidor DHCP en un router">
-    <link rel="stylesheet" href="../css/style.css?v=ip-1">
+    <link rel="stylesheet" href="../css/style.css?v=notas-1">
     <script defer src="../js/site.js?v=dhcp-idiomas-1"></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Servidor DHCP: la clave de la automatización en redes informáticas","datePublished":"2026-12-13","mainEntityOfPage":"https://revistacompilando.com/articulos/articulo-009.html"}</script>
 
@@ -55,6 +55,7 @@
 <h2 id="dora">El proceso DORA paso a paso</h2>
 <ol><li><strong>Discover.</strong> El cliente busca servidores DHCP. Si todavía carece de dirección, suele enviar una difusión desde <code>0.0.0.0</code> a <code>255.255.255.255</code>.</li><li><strong>Offer.</strong> Un servidor ofrece una IP disponible y los parámetros de la subred. La respuesta puede llegar por difusión o unidifusión, según el caso.</li><li><strong>Request.</strong> El cliente solicita la configuración de la oferta que eligió.</li><li><strong>ACK.</strong> El servidor confirma la concesión y envía los parámetros definitivos.</li></ol>
 <figure class="infografia-articulo"><img src="imagenes/dhcp-dora.png" width="548" height="714" loading="lazy" alt="Cliente y servidor DHCP intercambian Discover, Offer, Request y ACK."><figcaption>Intercambio DORA para la asignación inicial de una dirección IPv4.</figcaption></figure>
+<aside class="nota-recurso nota-recurso--precaucion"><strong>Precaución.</strong> Liberar una concesión DHCP interrumpe la conexión del adaptador. Evita hacerlo desde una sesión remota que dependa de él.</aside>
 <h2 id="opciones">Opciones DHCP y tiempos de concesión</h2>
 <div class="tabla-comparativa"><table class="tabla-carrera"><caption>Opciones habituales de DHCPv4</caption><thead><tr><th scope="col">Opción</th><th scope="col">Parámetro</th><th scope="col">Función</th></tr></thead><tbody><tr><th scope="row">1</th><td>Máscara de subred</td><td>Define el prefijo de la red local.</td></tr>
 <tr><th scope="row">3</th><td>Router o puerta de enlace</td><td>Indica el router para llegar a otras redes.</td></tr>

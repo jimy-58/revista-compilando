@@ -18,7 +18,7 @@
     <meta property="og:url" content="https://revistacompilando.com/articulos/articulo-008.html">
     <meta property="og:image" content="https://revistacompilando.com/articulos/imagenes/ip-portada.png">
     <meta property="og:image:alt" content="Salida de ipconfig en Windows">
-    <link rel="stylesheet" href="../css/style.css?v=ip-1">
+    <link rel="stylesheet" href="../css/style.css?v=notas-1">
     <script defer src="../js/site.js?v=ip-idiomas-1"></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Direcciones IP: el pilar fundamental de las comunicaciones en red","datePublished":"2026-12-14","mainEntityOfPage":"https://revistacompilando.com/articulos/articulo-008.html"}</script>
 
@@ -93,6 +93,7 @@
 <tr><th scope="row">/30</th><td>255.255.255.252</td><td>2</td></tr></tbody></table></div>
 <p>En <code>192.168.10.0/24</code>, la dirección de red es <code>192.168.10.0</code>, las direcciones de host van de <code>192.168.10.1</code> a <code>192.168.10.254</code> y el broadcast es <code>192.168.10.255</code>.</p>
 <figure class="infografia-articulo"><img src="imagenes/ip-cidr.png?v=2" width="570" height="289" loading="lazy" alt="En 192.168.10.100/24, los primeros 24 bits corresponden a la red y los últimos 8 al host. La máscara es 255.255.255.0."><figcaption>Estructura de 192.168.10.100/24, con 24 bits de red y 8 bits de host.</figcaption></figure>
+<aside class="nota-recurso nota-recurso--soporte"><strong>Nota de soporte.</strong> El prefijo CIDR indica cuántos bits identifican la red. En el ejemplo /24, los últimos ocho bits quedan para la parte de host.</aside>
 <h3>Cómo asigna una dirección DHCP</h3>
 <p>En una asignación inicial, el cliente descubre servidores (<strong>DISCOVER</strong>), recibe una oferta (<strong>OFFER</strong>), solicita la dirección (<strong>REQUEST</strong>) y recibe la confirmación (<strong>ACK</strong>). En el ejemplo obtiene <code>192.168.10.100/24</code>, usa <code>192.168.10.1</code> como puerta de enlace y recibe una concesión de 24 horas.</p>
 

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="294" viewBox="0 0 768 294">
+<rect width="768" height="294" rx="18" fill="#f4f8fc"/>
+<g font-family="system-ui, sans-serif" text-anchor="middle">
+<text x="384" y="37" fill="#173c60" font-size="28" font-weight="700">Distribución lógica de archivos</text>
+<rect x="29" y="55" width="79" height="49" rx="7" fill="#a73542"/>
+<text x="68.5" y="88" font-size="23" fill="#fff">1</text>
+<rect x="119" y="55" width="79" height="49" rx="7" fill="#a73542"/>
+<text x="158.5" y="88" font-size="23" fill="#fff">2</text>
+<rect x="209" y="55" width="79" height="49" rx="7" fill="#177552"/>
+<text x="248.5" y="88" font-size="23" fill="#fff">3</text>
+<rect x="299" y="55" width="79" height="49" rx="7" fill="#dce5f0"/>
+<text x="338.5" y="88" font-size="23" fill="#142a42">4</text>
+<rect x="389" y="55" width="79" height="49" rx="7" fill="#2e609e"/>
+<text x="428.5" y="88" font-size="23" fill="#fff">5</text>
+<rect x="479" y="55" width="79" height="49" rx="7" fill="#2e609e"/>
+<text x="518.5" y="88" font-size="23" fill="#fff">6</text>
+<rect x="569" y="55" width="79" height="49" rx="7" fill="#dce5f0"/>
+<text x="608.5" y="88" font-size="23" fill="#142a42">7</text>
+<rect x="659" y="55" width="79" height="49" rx="7" fill="#177552"/>
+<text x="698.5" y="88" font-size="23" fill="#fff">8</text>
+<rect x="29" y="116" width="79" height="49" rx="7" fill="#177552"/>
+<text x="68.5" y="149" font-size="23" fill="#fff">9</text>
+<rect x="119" y="116" width="79" height="49" rx="7" fill="#dce5f0"/>
+<text x="158.5" y="149" font-size="23" fill="#142a42">10</text>
+<rect x="209" y="116" width="79" height="49" rx="7" fill="#2e609e"/>
+<text x="248.5" y="149" font-size="23" fill="#fff">11</text>
+<rect x="299" y="116" width="79" height="49" rx="7" fill="#dce5f0"/>
+<text x="338.5" y="149" font-size="23" fill="#142a42">12</text>
+<rect x="389" y="116" width="79" height="49" rx="7" fill="#a73542"/>
+<text x="428.5" y="149" font-size="23" fill="#fff">13</text>
+<rect x="479" y="116" width="79" height="49" rx="7" fill="#dce5f0"/>
+<text x="518.5" y="149" font-size="23" fill="#142a42">14</text>
+<rect x="569" y="116" width="79" height="49" rx="7" fill="#dce5f0"/>
+<text x="608.5" y="149" font-size="23" fill="#142a42">15</text>
+<rect x="659" y="116" width="79" height="49" rx="7" fill="#dce5f0"/>
+<text x="698.5" y="149" font-size="23" fill="#142a42">16</text>
+<rect x="29" y="177" width="79" height="49" rx="7" fill="#dce5f0"/>
+<text x="68.5" y="210" font-size="23" fill="#142a42">17</text>
+<rect x="119" y="177" width="79" height="49" rx="7" fill="#dce5f0"/>
+<text x="158.5" y="210" font-size="23" fill="#142a42">18</text>
+<rect x="209" y="177" width="79" height="49" rx="7" fill="#dce5f0"/>
+<text x="248.5" y="210" font-size="23" fill="#142a42">19</text>
+<rect x="299" y="177" width="79" height="49" rx="7" fill="#dce5f0"/>
+<text x="338.5" y="210" font-size="23" fill="#142a42">20</text>
+<rect x="389" y="177" width="79" height="49" rx="7" fill="#dce5f0"/>
+<text x="428.5" y="210" font-size="23" fill="#142a42">21</text>
+<rect x="479" y="177" width="79" height="49" rx="7" fill="#dce5f0"/>
+<text x="518.5" y="210" font-size="23" fill="#142a42">22</text>
+<rect x="569" y="177" width="79" height="49" rx="7" fill="#dce5f0"/>
+<text x="608.5" y="210" font-size="23" fill="#142a42">23</text>
+<rect x="659" y="177" width="79" height="49" rx="7" fill="#dce5f0"/>
+<text x="698.5" y="210" font-size="23" fill="#142a42">24</text>
+<rect x="45" y="245" width="24" height="24" rx="4" fill="#a73542"/>
+<text x="81" y="264" text-anchor="start" font-size="21" fill="#173c60">PDF</text>
+<rect x="226" y="245" width="24" height="24" rx="4" fill="#177552"/>
+<text x="262" y="264" text-anchor="start" font-size="21" fill="#173c60">Excel</text>
+<rect x="407" y="245" width="24" height="24" rx="4" fill="#2e609e"/>
+<text x="443" y="264" text-anchor="start" font-size="21" fill="#173c60">Word</text>
+<rect x="588" y="245" width="24" height="24" rx="4" fill="#dce5f0"/>
+<text x="624" y="264" text-anchor="start" font-size="21" fill="#173c60">Libre</text>
+</g>
+</svg>

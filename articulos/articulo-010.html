@@ -22,7 +22,7 @@
     <meta property="og:url" content="https://revistacompilando.com/articulos/articulo-010.html">
     <meta property="og:image" content="https://revistacompilando.com/articulos/imagenes/usb-portada.webp">
     <meta property="og:image:alt" content="Panel trasero de una computadora con puertos USB-A azules y negros, junto al conector Ethernet.">
-    <link rel="stylesheet" href="../css/style.css?v=usb-2">
+    <link rel="stylesheet" href="../css/style.css?v=notas-1">
     <script defer src="../js/site.js?v=usb-idiomas-1"></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Puertos USB: diferencias entre USB 2.0, USB 3.0 y nuevas generaciones","datePublished":"2026-12-23","mainEntityOfPage":"https://revistacompilando.com/articulos/articulo-010.html"}</script>
 
@@ -61,7 +61,7 @@
 <p><strong>USB (Universal Serial Bus)</strong> conecta periféricos, transfiere datos y suministra energía. USB-A y USB-C describen la forma del conector. USB 2.0, USB 3.2 y USB4 describen capacidades de comunicación. Un conector USB-C puede funcionar a velocidad USB 2.0, según lo que admitan el puerto, el cable y el dispositivo.</p>
 <figure class="infografia-articulo">
     <img src="imagenes/usb-colores.svg" width="702" height="306" loading="lazy" decoding="async" alt="Puertos USB-A de color blanco, negro, azul, turquesa, rojo y amarillo.">
-    <figcaption>Los colores dependen del fabricante. Confirma las capacidades en el manual o en los símbolos del puerto.</figcaption>
+    <figcaption class="nota-recurso nota-recurso--consejo">Los colores dependen del fabricante. Confirma las capacidades en el manual o en los símbolos del puerto.</figcaption>
 </figure>
 <ul>
     <li><strong>Blanco o negro.</strong> En equipos antiguos, el blanco se ha asociado a USB 1.x y el negro a USB 2.0.</li>
@@ -73,7 +73,7 @@
 <p><strong>USB 3.0</strong> conserva esos cuatro contactos y añade cinco. Los pares SSRX−/SSRX+ y SSTX−/SSTX+ reciben y transmiten datos respectivamente. GND_DRAIN conecta el blindaje. Las vías separadas permiten transmitir y recibir simultáneamente en SuperSpeed.</p>
 <figure class="infografia-articulo">
     <img src="imagenes/usb-contactos.svg" width="512" height="167" loading="lazy" decoding="async" alt="USB-A 2.0 con cuatro contactos y USB-A 3.0 con nueve, dispuestos en dos filas.">
-    <figcaption>Los cinco contactos adicionales de SuperSpeed conservan la compatibilidad física con conectores USB-A 2.0.</figcaption>
+    <figcaption class="nota-recurso">Los cinco contactos adicionales de SuperSpeed conservan la compatibilidad física con conectores USB-A 2.0.</figcaption>
 </figure>
 <h2 id="comparativa">USB 2.0 frente a USB 3.0</h2>
 <div class="tabla-comparativa" role="region" aria-labelledby="usb-potencia" tabindex="0">
@@ -91,6 +91,7 @@
     </tbody>
 </table>
 </div>
+<aside class="nota-recurso"><strong>Nota de soporte.</strong> La velocidad negociada depende del puerto, el cable y el dispositivo.</aside>
 <p>Mbps y Gbps miden bits por segundo. MB/s mide megabytes por segundo. La tasa bruta se obtiene al dividir los bits por ocho, antes de descontar codificación y sobrecarga del protocolo.</p>
 <h2 id="generaciones">Generaciones, alimentación y UASP</h2>
 <ul>
@@ -118,7 +119,7 @@
 </div>
 <figure class="infografia-articulo">
     <img src="imagenes/usb-velocidades.svg" width="641" height="321" loading="lazy" decoding="async" alt="Velocidades de ejemplo en MB/s: HDD 35 en USB 2.0 y 130 en USB 3.0, SSD 35 en USB 2.0 y 400 en USB 3.0. La referencia SSD SATA marca 550.">
-    <figcaption>El SSD del ejemplo pasa de 35 a 400 MB/s. Eso reduce el tiempo estimado de copia en cerca del 91 %.</figcaption>
+    <figcaption class="nota-recurso">El SSD del ejemplo pasa de 35 a 400 MB/s. Eso reduce el tiempo estimado de copia en cerca del 91 %.</figcaption>
 </figure>
 <h3>Comandos de diagnóstico</h3>
 <p>Este comando enumera los dispositivos presentes de la clase USB y muestra su estado, nombre e identificador:</p>
