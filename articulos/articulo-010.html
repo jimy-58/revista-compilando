@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puertos USB: diferencias entre USB 2.0, USB 3.0 y nuevas generaciones | Compilando</title>
+    <meta name="description" content="Compara velocidades, conectores y alimentación USB, y aprende a elegir un puerto para respaldos y diagnosticar dispositivos en Windows.">
+    <link rel="canonical" href="https://revistacompilando.com/articulos/articulo-010.html">
+    <link rel="icon" type="image/png" sizes="192x192" href="../img/compilando-icono-192.png">
+    <link rel="apple-touch-icon" href="../img/compilando-icono-192.png">
+    <link rel="manifest" href="../site.webmanifest?v=compilando-1">
+    <meta name="theme-color" content="#0f172a">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Compilando">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:title" content="Puertos USB: diferencias entre USB 2.0, USB 3.0 y nuevas generaciones">
+    <meta property="og:description" content="Compara velocidades, conectores y alimentación USB, y aprende a elegir un puerto para respaldos y diagnosticar dispositivos en Windows.">
+    <meta property="og:url" content="https://revistacompilando.com/articulos/articulo-010.html">
+    <meta property="og:image" content="https://revistacompilando.com/articulos/imagenes/usb-portada.webp">
+    <meta property="og:image:alt" content="Panel trasero de una computadora con puertos USB-A azules y negros, junto al conector Ethernet.">
+    <link rel="stylesheet" href="../css/style.css?v=usb-1">
+    <script defer src="../js/site.js?v=usb-1"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Puertos USB: diferencias entre USB 2.0, USB 3.0 y nuevas generaciones","datePublished":"2026-12-23","mainEntityOfPage":"https://revistacompilando.com/articulos/articulo-010.html"}</script>
+
+    <noscript><style>.imagen-portada-articulo[data-portada-cargando] { visibility: visible; }</style></noscript>
+</head>
+<body>
+<header class="site-header">
+    <nav class="menu" aria-label="Navegación principal">
+        <div class="menu-container">
+            <a class="logo-text" href="../index.html"><img src="../img/compilando-logo.png" alt="Compilando · JHH" width="980" height="204"></a>
+            <button hidden class="menu-toggle" type="button" aria-label="Abrir menú de navegación" aria-controls="menuLinks" aria-expanded="false">☰</button>
+            <div class="menu-links" id="menuLinks">
+                <a href="../index.html">Inicio</a>
+                <a href="../articulos/index.html" aria-current="location">Artículos</a>
+                <a href="../sobre-el-autor.html">Sobre la revista</a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="pagina-con-portada"><article class="articulo-detalle" data-articulo="articulo-010"><header class="cabecera-articulo cabecera-con-portada"><img class="imagen-portada-articulo" data-portada-cargando src="imagenes/usb-portada.webp" width="1448" height="1086" fetchpriority="high" alt="Panel trasero de una computadora con puertos USB-A azules y negros, junto al conector Ethernet."><div class="texto-portada-articulo"><span class="etiqueta">Ingeniería de sistemas</span><h1>Puertos USB: diferencias entre USB 2.0, USB 3.0 y nuevas generaciones</h1><h2 class="bajada-articulo">Compara velocidades, conectores y alimentación USB, y aprende a elegir un puerto para respaldos y diagnosticar dispositivos en Windows.</h2><div class="meta-publicacion"><a href="index.html?autor=jaime-hernandez-hernandez" rel="author">Ing. Jaime Hernández Hernández</a><span><time datetime="2026-12-23">23 dic 2026</time></span><span>8 min de lectura</span></div></div></header>
+<p>Un respaldo de 100 GB puede tardar unos cuatro minutos o casi 48 con el mismo SSD. El puerto, el cable y la carcasa externa determinan la velocidad que se negocia. El color del conector puede orientar, pero el manual del equipo y la velocidad negociada son mejores referencias.</p>
+<nav class="indice-articulo indice-guia" aria-labelledby="indice-usb">
+    <p id="indice-usb">En este artículo</p>
+    <ol>
+        <li><a href="#estandar">Qué es USB y qué significan los colores</a></li>
+        <li><a href="#contactos">Anatomía del conector USB-A</a></li>
+        <li><a href="#comparativa">USB 2.0 frente a USB 3.0</a></li>
+        <li><a href="#generaciones">Generaciones, alimentación y UASP</a></li>
+        <li><a href="#respaldo">Respaldo de 100 GB y diagnóstico</a></li>
+        <li><a href="#conclusion">Qué puerto conviene usar</a></li>
+    </ol>
+</nav>
+<h2 id="estandar">Qué es USB y qué significan los colores</h2>
+<p><strong>USB (Universal Serial Bus)</strong> conecta periféricos, transfiere datos y suministra energía. USB-A y USB-C describen la forma del conector. USB 2.0, USB 3.2 y USB4 describen capacidades de comunicación. Un conector USB-C puede funcionar a velocidad USB 2.0, según lo que admitan el puerto, el cable y el dispositivo.</p>
+<figure class="infografia-articulo">
+    <img src="imagenes/usb-colores.png" width="945" height="370" loading="lazy" decoding="async" alt="Puertos USB-A de color blanco, negro, azul, turquesa, rojo y amarillo.">
+    <figcaption>Los colores dependen del fabricante. Confirma las capacidades en el manual o en los símbolos del puerto.</figcaption>
+</figure>
+<ul>
+    <li><strong>Blanco o negro.</strong> En equipos antiguos, el blanco se ha asociado a USB 1.x y el negro a USB 2.0.</li>
+    <li><strong>Azul o turquesa.</strong> Pueden indicar 5 o 10 Gbps, respectivamente.</li>
+    <li><strong>Rojo, naranja o amarillo.</strong> Según el equipo, indican alta velocidad o una función de carga, incluso con el equipo apagado.</li>
+</ul>
+<h2 id="contactos">Anatomía del conector USB-A</h2>
+<p><strong>USB 2.0</strong> usa cuatro contactos. VBUS entrega 5 V nominales, D− y D+ forman el par diferencial de datos y GND es tierra. El par comparte la transmisión y la recepción, por lo que alternan el sentido de comunicación.</p>
+<p><strong>USB 3.0</strong> conserva esos cuatro contactos y añade cinco. Los pares SSRX−/SSRX+ y SSTX−/SSTX+ reciben y transmiten datos respectivamente. GND_DRAIN conecta el blindaje. Las vías separadas permiten transmitir y recibir simultáneamente en SuperSpeed.</p>
+<figure class="infografia-articulo">
+    <img src="imagenes/usb-contactos.png" width="795" height="248" loading="lazy" decoding="async" alt="USB-A 2.0 con cuatro contactos y USB-A 3.0 con nueve, dispuestos en dos filas.">
+    <figcaption>Los cinco contactos adicionales de SuperSpeed conservan la compatibilidad física con conectores USB-A 2.0.</figcaption>
+</figure>
+<h2 id="comparativa">USB 2.0 frente a USB 3.0</h2>
+<div class="tabla-comparativa" tabindex="0"><table>
+    <caption>Velocidad y alimentación estándar en USB-A</caption>
+    <thead><tr><th scope="col">Característica</th><th scope="col">USB 2.0</th><th scope="col">USB 3.0</th></tr></thead>
+    <tbody>
+        <tr><th scope="row">Contactos</th><td>4</td><td>9</td></tr>
+        <tr><th scope="row">Velocidad nominal</th><td>480 Mbps</td><td>5 Gbps</td></tr>
+        <tr><th scope="row">Tasa bruta equivalente</th><td>60 MB/s</td><td>625 MB/s</td></tr>
+        <tr><th scope="row">Copia orientativa</th><td>20–40 MB/s</td><td>300–450 MB/s con almacenamiento rápido</td></tr>
+        <tr><th scope="row">Voltaje nominal</th><td>5 V</td><td>5 V</td></tr>
+        <tr><th scope="row">Corriente estándar</th><td>Hasta 500 mA</td><td>Hasta 900 mA</td></tr>
+        <tr><th scope="row">Potencia estándar</th><td>Hasta 2.5 W</td><td>Hasta 4.5 W</td></tr>
+    </tbody>
+</table></div>
+<p>Mbps y Gbps miden bits por segundo. MB/s mide megabytes por segundo. La tasa bruta se obtiene al dividir los bits por ocho, antes de descontar codificación y sobrecarga del protocolo.</p>
+<h2 id="generaciones">Generaciones, alimentación y UASP</h2>
+<ul>
+    <li><strong>5 Gbps.</strong> USB 3.0, USB 3.1 Gen 1 y USB 3.2 Gen 1 corresponden a esta velocidad de señalización.</li>
+    <li><strong>10 y 20 Gbps.</strong> USB 3.2 Gen 2 alcanza 10 Gbps y Gen 2×2 puede alcanzar 20 Gbps.</li>
+    <li><strong>USB4.</strong> Hay implementaciones de 20 y 40 Gbps. USB4 versión 2.0 admite hasta 80 Gbps en modo simétrico.</li>
+</ul>
+<h3>Alimentación de discos externos</h3>
+<p>La potencia se calcula multiplicando voltaje por corriente. Las cifras de la tabla corresponden a puertos de datos estándar y dispositivos configurados. La carga dedicada y USB Power Delivery pueden negociar otras capacidades. Si un HDD portátil hace clics o se desconecta, comprueba la alimentación, el cable y el estado de la unidad antes de confiarle un respaldo.</p>
+<h3>UASP y BOT</h3>
+<p><strong>BOT (Bulk-Only Transport)</strong> procesa una orden de almacenamiento a la vez. <strong>UASP (USB Attached SCSI Protocol)</strong> permite encolar varias órdenes y puede mejorar el rendimiento de un SSD. Para aprovecharlo se necesita compatibilidad en el sistema y en el dispositivo o puente USB de la carcasa. Un puerto de 5 Gbps por sí solo no garantiza que UASP esté activo.</p>
+<h2 id="respaldo">Respaldo de 100 GB y diagnóstico en Windows</h2>
+<p>Para estimar el tiempo de copia, divide <strong>100,000 MB</strong> entre la velocidad sostenida. Las cifras son ejemplos. El disco de origen, el destino, la cantidad de archivos y la temperatura pueden cambiar el resultado.</p>
+<div class="tabla-comparativa" tabindex="0"><table>
+    <caption>Tiempos estimados para copiar 100 GB</caption>
+    <thead><tr><th scope="col">Unidad y conexión</th><th scope="col">Velocidad</th><th scope="col">Tiempo</th></tr></thead>
+    <tbody>
+        <tr><th scope="row">HDD en USB 2.0</th><td>35 MB/s</td><td>47 min 37 s</td></tr>
+        <tr><th scope="row">HDD en USB 3.0</th><td>130 MB/s</td><td>12 min 49 s</td></tr>
+        <tr><th scope="row">SSD en USB 2.0</th><td>35 MB/s</td><td>47 min 37 s</td></tr>
+        <tr><th scope="row">SSD en USB 3.0</th><td>400 MB/s</td><td>4 min 10 s</td></tr>
+    </tbody>
+</table></div>
+<figure class="infografia-articulo">
+    <img src="imagenes/usb-velocidades.png" width="945" height="346" loading="lazy" decoding="async" alt="Velocidades de ejemplo en MB/s: HDD 35 en USB 2.0 y 130 en USB 3.0, SSD 35 en USB 2.0 y 400 en USB 3.0. La referencia SSD SATA marca 550.">
+    <figcaption>El SSD del ejemplo pasa de 35 a 400 MB/s. Eso reduce el tiempo estimado de copia en cerca del 91 %.</figcaption>
+</figure>
+<h3>Comandos de diagnóstico</h3>
+<p>Este comando enumera los dispositivos presentes de la clase USB y muestra su estado, nombre e identificador:</p>
+<pre class="ejemplo-powershell"><code>Get-PnpDevice -Class USB -PresentOnly |
+    Select-Object Status, FriendlyName, InstanceId |
+    Format-Table -AutoSize</code></pre>
+<p>Este segundo comando muestra los discos que Windows identifica en el bus USB, junto con su tamaño y estado:</p>
+<pre class="ejemplo-powershell"><code>Get-Disk | Where-Object { $_.BusType -eq "USB" } |
+    Select-Object Number, FriendlyName, BusType, HealthStatus, Size</code></pre>
+<p>Para ver la velocidad negociada y la topología, puedes consultar USB Device Tree Viewer. Estos dos comandos de PowerShell sirven para identificar los equipos y discos.</p>
+<aside class="banner-publicitario" aria-label="Publicidad" data-banner="articulo-010"><span class="banner-publicitario-etiqueta">Publicidad</span><div data-banner-contenido><strong>Espacio publicitario</strong></div></aside>
+<h2 id="conclusion">Qué puerto conviene usar</h2>
+<ul>
+    <li><strong>Teclados, ratones e impresoras.</strong> USB 2.0 suele ser suficiente.</li>
+    <li><strong>Memorias rápidas, HDD externos y adaptadores Gigabit Ethernet.</strong> Prueba un puerto USB de 5 Gbps.</li>
+    <li><strong>SSD SATA externos.</strong> Usa USB de 5 Gbps o superior. Para un SSD NVMe considera 10 o 20 Gbps si la carcasa, el cable y el equipo lo admiten.</li>
+</ul>
+<p>Para comparar dos puertos en una computadora de escritorio, conecta el disco directamente a la placa base, usa el mismo cable y repite la copia con el mismo archivo. Comprueba que puedes recuperar los datos del respaldo.</p>
+<p><strong>¿Qué combinación de puerto, cable y disco te ha dado mejores resultados al hacer respaldos?</strong></p>
+<section class="lecturas-relacionadas" aria-labelledby="rel-usb">
+    <h2 id="rel-usb">Lecturas relacionadas</h2>
+    <ul>
+        <li><a href="articulo-002.html">Usos de PowerShell para tareas diarias</a></li>
+        <li><a href="articulo-001.html">Introducción a la Ingeniería en Sistemas Computacionales</a></li>
+    </ul>
+</section>
+<nav class="navegacion-articulos" aria-label="Navegación entre artículos">
+    <a href="articulo-009.html">Anterior: Servidor DHCP</a>
+    <a href="index.html">Ver todos los artículos</a>
+</nav>
+</article></main><footer class="site-footer" data-site-footer></footer>
+<script defer src="../js/copiar-comandos.js?v=1"></script>
+<script type="module" src="../js/participacion.js?v=pruebas-1"></script>
+<script type="module" src="/js/banners.js?v=pruebas-1"></script>
+</body></html>
