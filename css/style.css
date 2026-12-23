@@ -943,7 +943,7 @@ html:has(.panel-comentarios[open], .visor-infografia[open]) {
 }
 
 /* Card shared by article covers and editorial previews. */
-.cabecera-con-portada:has(> .imagen-portada-articulo:not([hidden])) {
+.cabecera-con-portada:has(> [data-abrir-portada] > .imagen-portada-articulo:not([hidden])) {
     display: grid;
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
     grid-template-areas: "titulo imagen";
@@ -964,8 +964,27 @@ html:has(.panel-comentarios[open], .visor-infografia[open]) {
     box-sizing: border-box;
 }
 
-.cabecera-con-portada > .imagen-portada-articulo:not([hidden]) {
+[data-abrir-portada] {
     grid-area: imagen;
+    display: block;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    cursor: zoom-in;
+}
+
+[data-abrir-portada]:has(> img[hidden]) {
+    display: none;
+}
+
+[data-abrir-portada]:focus-visible {
+    outline: 2px solid #a8dcff;
+    outline-offset: 3px;
+}
+
+.cabecera-con-portada [data-abrir-portada] > .imagen-portada-articulo:not([hidden]) {
     display: block;
     width: 100%;
     height: auto;
@@ -992,24 +1011,24 @@ html:has(.panel-comentarios[open], .visor-infografia[open]) {
 }
 
 @media (max-width: 719px) {
-    .cabecera-con-portada:has(> .imagen-portada-articulo:not([hidden])) {
+    .cabecera-con-portada:has(> [data-abrir-portada] > .imagen-portada-articulo:not([hidden])) {
         grid-template-columns: minmax(0, 1fr);
         grid-template-areas: "imagen" "titulo";
         gap: 12px;
     }
 
-    .cabecera-con-portada > .imagen-portada-articulo:not([hidden]) {
+    .cabecera-con-portada [data-abrir-portada] > .imagen-portada-articulo:not([hidden]) {
         max-height: min(136px, 22svh);
     }
 }
 
-.articulo-vista[data-dispositivo="movil"] .cabecera-con-portada:has(> .imagen-portada-articulo:not([hidden])) {
+.articulo-vista[data-dispositivo="movil"] .cabecera-con-portada:has(> [data-abrir-portada] > .imagen-portada-articulo:not([hidden])) {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "imagen" "titulo";
     gap: 12px;
 }
 
-.articulo-vista[data-dispositivo="movil"] .cabecera-con-portada > .imagen-portada-articulo:not([hidden]) {
+.articulo-vista[data-dispositivo="movil"] .cabecera-con-portada [data-abrir-portada] > .imagen-portada-articulo:not([hidden]) {
     max-height: min(136px, 22svh);
 }
 

@@ -6,7 +6,7 @@
     
     <title>Compilando | Compilando</title>
     <link rel="icon" type="image/png" sizes="192x192" href="../img/compilando-icono-192.png">
-    <link rel="stylesheet" href="../css/style.css?v=portada-compacta-1">
+    <link rel="stylesheet" href="../css/style.css?v=portada-zoom-1">
     <link rel="stylesheet" href="../admin/panel.css?v=plantilla-1">
     <script type="module" src="../admin/lectura.js?v=traducciones-1"></script>
     <script defer src="../js/site.js?v=idiomas-6"></script>
@@ -18,7 +18,7 @@
     <p id="estado-lectura" role="status">Comprobando la publicación…</p>
     <article class="articulo-vista" hidden>
         <header class="cabecera-con-portada">
-            <img class="imagen-portada-articulo" data-portada alt="" hidden>
+            <button type="button" data-abrir-portada><img class="imagen-portada-articulo" data-portada alt="" hidden></button>
             <div class="texto-portada-articulo">
                 <p class="etiqueta" data-tema></p>
                 <h1 data-titulo></h1>
@@ -35,5 +35,6 @@
     </article>
 </main>
 <footer class="site-footer" data-site-footer></footer>
+<script defer src="/js/visor-infografia.js?v=portada-zoom-1"></script>
 </body>
 </html>
