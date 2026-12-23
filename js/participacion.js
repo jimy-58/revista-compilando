@@ -90,7 +90,10 @@ const likeStatus = buttons.querySelector("[data-like-status]");
 const openComments = buttons.querySelector("[data-open-comments]");
 const commentsCount = buttons.querySelector("[data-comments-count]");
 select("article-title").textContent = articleHeader.querySelector("h1").textContent.trim();
-openComments.addEventListener("click", () => section.showModal());
+openComments.addEventListener("click", () => {
+    section.showModal();
+    cargarComentarios();
+});
 select("close-comments").addEventListener("click", () => section.close());
 section.addEventListener("click", event => {
     if (event.target === section && event.clientX < section.getBoundingClientRect().left) section.close();
@@ -227,27 +230,38 @@ commentForm.addEventListener("submit", event => {
 });
 
 const output = select("comments");
-getDocs(query(commentsRef, where("estado", "==", "aprobado"), limit(50))).then(snapshot => {
-    const count = snapshot.size === 50 ? "50+" : snapshot.size;
-    commentsCount.textContent = count;
-    openComments.setAttribute("aria-label", `Comentarios, ${count} publicados`);
-    output.textContent = "";
-    if (snapshot.empty) {
-        output.textContent = "Todavía no hay comentarios publicados.";
-        return;
+let revisionComentarios = 0;
+
+async function cargarComentarios() {
+    const revision = ++revisionComentarios;
+    try {
+        const snapshot = await getDocs(query(commentsRef, where("estado", "==", "aprobado"), limit(50)));
+        if (revision !== revisionComentarios) return;
+        const count = snapshot.size === 50 ? "50+" : snapshot.size;
+        commentsCount.textContent = count;
+        openComments.setAttribute("aria-label", `Comentarios, ${count} publicados`);
+        output.textContent = "";
+        if (snapshot.empty) {
+            output.textContent = "Todavía no hay comentarios publicados.";
+            return;
+        }
+        const comments = snapshot.docs.map(item => item.data());
+        comments.sort((first, second) => second.fecha.toMillis() - first.fecha.toMillis());
+        for (const { nombre, texto } of comments) {
+            const comment = document.createElement("div");
+            comment.className = "comentario-publicado";
+            const name = document.createElement("strong");
+            const body = document.createElement("p");
+            name.textContent = nombre;
+            body.textContent = texto;
+            comment.append(name, body);
+            output.append(comment);
+        }
+    } catch {
+        if (revision === revisionComentarios && !commentsCount.textContent) {
+            output.textContent = "No pudimos cargar los comentarios.";
+        }
     }
-    const comments = snapshot.docs.map(item => item.data());
-    comments.sort((first, second) => second.fecha.toMillis() - first.fecha.toMillis());
-    for (const { nombre, texto } of comments) {
-        const comment = document.createElement("div");
-        comment.className = "comentario-publicado";
-        const name = document.createElement("strong");
-        const body = document.createElement("p");
-        name.textContent = nombre;
-        body.textContent = texto;
-        comment.append(name, body);
-        output.append(comment);
-    }
-}).catch(() => {
-    output.textContent = "No pudimos cargar los comentarios.";
-});
+}
+
+cargarComentarios();
