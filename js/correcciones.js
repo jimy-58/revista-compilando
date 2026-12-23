@@ -16,6 +16,11 @@ export function fragmentosArticulo(articulo, traduccion = false) {
     });
     const fragmentos = [];
     while (recorrido.nextNode()) fragmentos.push(recorrido.currentNode);
+    if (articulo.dataset.articulo === "articulo-010") {
+        for (const caption of articulo.querySelectorAll("caption")) {
+            fragmentos.push(...[...caption.childNodes].filter(nodo => nodo.nodeType === Node.TEXT_NODE && nodo.data.trim()));
+        }
+    }
     return fragmentos;
 }
 

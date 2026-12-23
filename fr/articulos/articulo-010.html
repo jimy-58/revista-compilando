@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ports USB : différences entre USB 2.0, USB 3.0 et les générations récentes | Compilando</title>
+    <meta name="description" content="Comparez les débits, les connecteurs et l’alimentation USB, choisissez un port pour vos sauvegardes et diagnostiquez vos périphériques sous Windows.">
+    <link rel="canonical" href="https://revistacompilando.com/fr/articulos/articulo-010.html">
+    <link rel="alternate" hreflang="es" href="https://revistacompilando.com/articulos/articulo-010.html">
+    <link rel="alternate" hreflang="en" href="https://revistacompilando.com/en/articulos/articulo-010.html">
+    <link rel="alternate" hreflang="fr" href="https://revistacompilando.com/fr/articulos/articulo-010.html">
+    <link rel="alternate" hreflang="x-default" href="https://revistacompilando.com/articulos/articulo-010.html">
+    <link rel="icon" type="image/png" sizes="192x192" href="../img/compilando-icono-192.png">
+    <link rel="apple-touch-icon" href="../img/compilando-icono-192.png">
+    <link rel="manifest" href="/site.webmanifest?v=compilando-1">
+    <meta name="theme-color" content="#0f172a">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Compilando">
+    <meta property="og:locale" content="fr_CA">
+    <meta property="og:title" content="Ports USB : différences entre USB 2.0, USB 3.0 et les générations récentes">
+    <meta property="og:description" content="Comparez les débits, les connecteurs et l’alimentation USB, choisissez un port pour vos sauvegardes et diagnostiquez vos périphériques sous Windows.">
+    <meta property="og:url" content="https://revistacompilando.com/fr/articulos/articulo-010.html">
+    <meta property="og:image" content="https://revistacompilando.com/articulos/imagenes/usb-portada.webp">
+    <meta property="og:image:alt" content="Panneau arrière d’un ordinateur de bureau avec des ports USB-A bleus et noirs à côté d’un connecteur Ethernet.">
+    <link rel="stylesheet" href="/css/style.css?v=usb-2">
+    <script defer src="/js/site.js?v=usb-idiomas-1"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Ports USB : différences entre USB 2.0, USB 3.0 et les générations récentes","datePublished":"2026-12-23","mainEntityOfPage":"https://revistacompilando.com/fr/articulos/articulo-010.html"}</script>
+
+    <noscript><style>.imagen-portada-articulo[data-portada-cargando] { visibility: visible; }</style></noscript>
+<script type="module" src="/js/correcciones.js?v=usb-idiomas-1"></script>
+<meta name="google" content="notranslate">
+</head>
+<body>
+<header class="site-header">
+    <nav class="menu" aria-label="Navigation principale">
+        <div class="menu-container">
+            <a class="logo-text" href="../index.html"><img src="../img/compilando-logo.png" alt="Compilando · JHH" width="980" height="204"></a>
+            <button hidden class="menu-toggle" type="button" aria-label="Ouvrir le menu de navigation" aria-controls="menuLinks" aria-expanded="false">☰</button>
+            <div class="menu-links" id="menuLinks">
+                <a href="../index.html">Accueil</a>
+                <a href="../articulos/index.html" aria-current="location">Articles</a>
+                <a href="../sobre-el-autor.html">À propos du magazine</a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="pagina-con-portada"><article class="articulo-detalle" data-articulo="articulo-010"><header class="cabecera-articulo cabecera-con-portada"><img class="imagen-portada-articulo" data-portada-cargando src="/articulos/imagenes/usb-portada.webp" width="1448" height="1086" fetchpriority="high" alt="Panneau arrière d’un ordinateur de bureau avec des ports USB-A bleus et noirs à côté d’un connecteur Ethernet."><div class="texto-portada-articulo"><span class="etiqueta">Ingénierie des systèmes</span><h1>Ports USB : différences entre USB 2.0, USB 3.0 et les générations récentes</h1><h2 class="bajada-articulo">Comparez les débits, les connecteurs et l’alimentation USB, choisissez un port pour vos sauvegardes et diagnostiquez vos périphériques sous Windows.</h2><div class="meta-publicacion"><a href="index.html?autor=jaime-hernandez-hernandez" rel="author">Ing. Jaime Hernández Hernández</a><span><time datetime="2026-12-23">23 déc. 2026</time></span><span>8 min de lecture</span></div></div></header>
+<p>Une sauvegarde de 100 Go peut prendre environ quatre minutes ou presque 48 avec le même SSD. Le port, le câble et le boîtier déterminent le débit négocié. La couleur donne un indice, tandis que le manuel du matériel et le débit négocié offrent des repères plus fiables.</p>
+<nav class="indice-articulo indice-guia" aria-labelledby="indice-usb">
+    <p id="indice-usb">Dans cet article</p>
+    <ol>
+        <li><a href="#estandar">Qu’est-ce que l’USB et que signifient les couleurs des ports ?</a></li>
+        <li><a href="#contactos">Anatomie du connecteur USB-A</a></li>
+        <li><a href="#comparativa">USB 2.0 et USB 3.0 comparés</a></li>
+        <li><a href="#generaciones">Générations, alimentation et UASP</a></li>
+        <li><a href="#respaldo">Sauvegarde de 100 Go et diagnostic</a></li>
+        <li><a href="#conclusion">Quel port choisir ?</a></li>
+    </ol>
+</nav>
+<h2 id="estandar">Qu’est-ce que l’USB et que signifient les couleurs des ports ?</h2>
+<p>L’<strong>USB (Universal Serial Bus)</strong> permet de connecter des périphériques, de transférer des données et de les alimenter. USB-A et USB-C désignent la forme du connecteur. USB 2.0, USB 3.2 et USB4 décrivent des capacités de communication. Une connexion USB-C peut fonctionner au débit de l’USB 2.0 selon le port, le câble et le périphérique.</p>
+<figure class="infografia-articulo">
+    <img src="/articulos/imagenes/usb-colores-fr.svg" width="702" height="306" loading="lazy" decoding="async" alt="Ports USB-A blancs, noirs, bleus, turquoise, rouges et jaunes.">
+    <figcaption>Les couleurs varient selon le fabricant. Vérifiez les capacités du port dans le manuel ou à l’aide des symboles qui l’accompagnent.</figcaption>
+</figure>
+<ul>
+    <li><strong>Blanc ou noir.</strong> Sur le matériel ancien, le blanc était souvent associé à l’USB 1.x et le noir à l’USB 2.0.</li>
+    <li><strong>Bleu ou turquoise.</strong> Ces couleurs peuvent indiquer respectivement 5 ou 10 Gbit/s.</li>
+    <li><strong>Rouge, orange ou jaune.</strong> Selon le matériel, ces couleurs peuvent indiquer un débit élevé ou une fonction de recharge, même lorsque l’ordinateur est éteint.</li>
+</ul>
+<h2 id="contactos">Anatomie du connecteur USB-A</h2>
+<p>L’<strong>USB 2.0</strong> utilise quatre contacts. VBUS fournit une tension nominale de 5 V, D− et D+ forment la paire différentielle de données et GND correspond à la masse. La paire est partagée, donc l’émission et la réception alternent.</p>
+<p>L’<strong>USB 3.0</strong> conserve ces contacts et en ajoute cinq. SSRX−/SSRX+ reçoit les données et SSTX−/SSTX+ les transmet. GND_DRAIN relie le blindage. Les voies séparées permettent l’émission et la réception simultanées en mode SuperSpeed.</p>
+<figure class="infografia-articulo">
+    <img src="/articulos/imagenes/usb-contactos-fr.svg" width="512" height="167" loading="lazy" decoding="async" alt="USB-A 2.0 à quatre contacts et USB-A 3.0 à neuf contacts répartis sur deux rangées.">
+    <figcaption>Les cinq contacts SuperSpeed supplémentaires préservent la compatibilité physique avec les connecteurs USB-A 2.0.</figcaption>
+</figure>
+<h2 id="comparativa">USB 2.0 et USB 3.0 comparés</h2>
+<div class="tabla-comparativa" role="region" aria-labelledby="usb-potencia" tabindex="0">
+<table class="tabla-usb">
+    <caption id="usb-potencia">Débit et alimentation standard de l’USB-A</caption>
+    <thead><tr><th scope="col">Caractéristique</th><th scope="col">USB 2.0</th><th scope="col">USB 3.0</th></tr></thead>
+    <tbody>
+        <tr><th scope="row">Contacts</th><td>4</td><td>9</td></tr>
+        <tr><th scope="row">Débit nominal</th><td>480 Mbit/s</td><td>5 Gbit/s</td></tr>
+        <tr><th scope="row">Débit brut équivalent</th><td>60 Mo/s</td><td>625 Mo/s</td></tr>
+        <tr><th scope="row">Débit de copie indicatif</th><td>20–40 Mo/s</td><td>300–450 Mo/s avec un stockage rapide</td></tr>
+        <tr><th scope="row">Tension nominale</th><td>5 V</td><td>5 V</td></tr>
+        <tr><th scope="row">Intensité standard</th><td>Jusqu’à 500 mA</td><td>Jusqu’à 900 mA</td></tr>
+        <tr><th scope="row">Puissance standard</th><td>Jusqu’à 2,5 W</td><td>Jusqu’à 4,5 W</td></tr>
+    </tbody>
+</table>
+</div>
+<p>Les Mbit/s et Gbit/s mesurent des bits par seconde. Les Mo/s mesurent des mégaoctets par seconde. Divisez le débit en bits par huit pour obtenir le débit brut en octets, avant de tenir compte du codage et du protocole.</p>
+<h2 id="generaciones">Générations, alimentation et UASP</h2>
+<ul>
+    <li><strong>5 Gbit/s.</strong> USB 3.0, USB 3.1 Gen 1 et USB 3.2 Gen 1 correspondent à ce débit de signalisation.</li>
+    <li><strong>10 et 20 Gbit/s.</strong> L’USB 3.2 Gen 2 atteint 10 Gbit/s et la Gen 2×2 peut atteindre 20 Gbit/s.</li>
+    <li><strong>USB4.</strong> Certaines mises en œuvre offrent 20 ou 40 Gbit/s. L’USB4 version 2.0 prend en charge jusqu’à 80 Gbit/s en mode symétrique.</li>
+</ul>
+<h3>Alimentation des disques externes</h3>
+<p>Multipliez la tension par l’intensité pour calculer la puissance. Le tableau concerne les ports de données standard et les périphériques configurés. La recharge dédiée et l’USB Power Delivery peuvent négocier d’autres niveaux de puissance. Si un disque dur portable claque ou se déconnecte, vérifiez son alimentation, le câble et son état avant de lui confier une sauvegarde.</p>
+<h3>UASP et BOT</h3>
+<p>Le <strong>BOT (Bulk-Only Transport)</strong> traite une commande de stockage à la fois. L’<strong>UASP (USB Attached SCSI Protocol)</strong> permet de mettre plusieurs commandes en file d’attente et peut améliorer les performances d’un SSD. Le système et le périphérique ou le pont USB du boîtier doivent le prendre en charge. Un port à 5 Gbit/s ne garantit pas à lui seul que l’UASP est actif.</p>
+<h2 id="respaldo">Sauvegarde de 100 Go et diagnostic sous Windows</h2>
+<p>Pour estimer la durée de copie, divisez <strong>100 000 Mo</strong> par le débit soutenu. Les chiffres sont donnés à titre indicatif. Le disque source, la destination, le nombre de fichiers et la température peuvent modifier le résultat.</p>
+<div class="tabla-comparativa" role="region" aria-labelledby="usb-tiempos" tabindex="0">
+<table class="tabla-usb">
+    <caption id="usb-tiempos">Temps estimés pour copier 100 Go</caption>
+    <thead><tr><th scope="col">Disque et connexion</th><th scope="col">Débit</th><th scope="col">Durée</th></tr></thead>
+    <tbody>
+        <tr><th scope="row">Disque dur en USB 2.0</th><td>35 Mo/s</td><td>47 min 37 s</td></tr>
+        <tr><th scope="row">Disque dur en USB 3.0</th><td>130 Mo/s</td><td>12 min 49 s</td></tr>
+        <tr><th scope="row">SSD en USB 2.0</th><td>35 Mo/s</td><td>47 min 37 s</td></tr>
+        <tr><th scope="row">SSD en USB 3.0</th><td>400 Mo/s</td><td>4 min 10 s</td></tr>
+    </tbody>
+</table>
+</div>
+<figure class="infografia-articulo">
+    <img src="/articulos/imagenes/usb-velocidades-fr.svg" width="641" height="321" loading="lazy" decoding="async" alt="Exemples en Mo/s : disque dur à 35 en USB 2.0 et 130 en USB 3.0, SSD à 35 en USB 2.0 et 400 en USB 3.0. Le SSD SATA de référence atteint 550.">
+    <figcaption>Dans cet exemple, le SSD passe de 35 à 400 Mo/s, ce qui réduit la durée estimée de copie d’environ 91 %.</figcaption>
+</figure>
+<h3>Commandes de diagnostic</h3>
+<p>Cette commande répertorie les périphériques présents de la classe USB et affiche leur état, leur nom et leur identifiant d’instance :</p>
+<pre class="ejemplo-powershell"><code>Get-PnpDevice -Class USB -PresentOnly |
+    Select-Object Status, FriendlyName, InstanceId |
+    Format-Table -AutoSize</code></pre>
+<p>Cette seconde commande affiche les disques que Windows identifie sur le bus USB, ainsi que leur capacité et leur état :</p>
+<pre class="ejemplo-powershell"><code>Get-Disk | Where-Object { $_.BusType -eq "USB" } |
+    Select-Object Number, FriendlyName, BusType, HealthStatus, Size</code></pre>
+<p>Utilisez USB Device Tree Viewer pour consulter le débit négocié et la topologie. Les deux commandes PowerShell permettent d’identifier les périphériques et les disques.</p>
+<aside class="banner-publicitario" aria-label="Publicité" data-banner="articulo-010"><span class="banner-publicitario-etiqueta">Publicité</span><div data-banner-contenido><strong>Espace publicitaire</strong></div></aside>
+<h2 id="conclusion">Quel port choisir ?</h2>
+<ul>
+    <li><strong>Claviers, souris et imprimantes.</strong> L’USB 2.0 suffit généralement.</li>
+    <li><strong>Clés USB rapides, disques durs externes et adaptateurs Gigabit Ethernet.</strong> Essayez un port USB à 5 Gbit/s.</li>
+    <li><strong>SSD SATA externes.</strong> Utilisez l’USB à 5 Gbit/s ou plus. Pour un SSD NVMe, envisagez 10 ou 20 Gbit/s si le boîtier, le câble et l’ordinateur le permettent.</li>
+</ul>
+<p>Pour comparer deux ports d’un ordinateur de bureau, connectez le disque directement à la carte mère, utilisez le même câble et recopiez le même fichier. Vérifiez que vous pouvez restaurer les données sauvegardées.</p>
+<p><strong>Quelle combinaison de port, de câble et de disque vous a donné les meilleurs résultats pour vos sauvegardes ?</strong></p>
+<section class="lecturas-relacionadas" aria-labelledby="rel-usb">
+    <h2 id="rel-usb">À lire aussi</h2>
+    <ul>
+        <li><a href="articulo-002.html">Utiliser PowerShell au quotidien</a></li>
+        <li><a href="articulo-001.html">Introduction à l’ingénierie des systèmes informatiques</a></li>
+    </ul>
+</section>
+<nav class="navegacion-articulos" aria-label="Navigation entre les articles">
+    <a href="articulo-009.html">Précédent : serveur DHCP</a>
+    <a href="index.html">Voir tous les articles</a>
+</nav>
+</article></main><footer class="site-footer" data-site-footer></footer>
+<script defer src="/js/copiar-comandos.js?v=ip-idiomas-1"></script>
+<script type="module" src="/js/participacion.js?v=pruebas-1"></script>
+<script type="module" src="/js/banners.js?v=pruebas-1"></script>
+</body></html>

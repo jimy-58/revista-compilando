@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>USB ports: differences between USB 2.0, USB 3.0 and newer generations | Compilando</title>
+    <meta name="description" content="Compare USB speeds, connectors and power delivery, choose a port for backups and diagnose USB devices in Windows.">
+    <link rel="canonical" href="https://revistacompilando.com/en/articulos/articulo-010.html">
+    <link rel="alternate" hreflang="es" href="https://revistacompilando.com/articulos/articulo-010.html">
+    <link rel="alternate" hreflang="en" href="https://revistacompilando.com/en/articulos/articulo-010.html">
+    <link rel="alternate" hreflang="fr" href="https://revistacompilando.com/fr/articulos/articulo-010.html">
+    <link rel="alternate" hreflang="x-default" href="https://revistacompilando.com/articulos/articulo-010.html">
+    <link rel="icon" type="image/png" sizes="192x192" href="../img/compilando-icono-192.png">
+    <link rel="apple-touch-icon" href="../img/compilando-icono-192.png">
+    <link rel="manifest" href="/site.webmanifest?v=compilando-1">
+    <meta name="theme-color" content="#0f172a">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Compilando">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="USB ports: differences between USB 2.0, USB 3.0 and newer generations">
+    <meta property="og:description" content="Compare USB speeds, connectors and power delivery, choose a port for backups and diagnose USB devices in Windows.">
+    <meta property="og:url" content="https://revistacompilando.com/en/articulos/articulo-010.html">
+    <meta property="og:image" content="https://revistacompilando.com/articulos/imagenes/usb-portada.webp">
+    <meta property="og:image:alt" content="Rear panel of a desktop computer with blue and black USB-A ports beside an Ethernet connector.">
+    <link rel="stylesheet" href="/css/style.css?v=usb-2">
+    <script defer src="/js/site.js?v=usb-idiomas-1"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"USB ports: differences between USB 2.0, USB 3.0 and newer generations","datePublished":"2026-12-23","mainEntityOfPage":"https://revistacompilando.com/en/articulos/articulo-010.html"}</script>
+
+    <noscript><style>.imagen-portada-articulo[data-portada-cargando] { visibility: visible; }</style></noscript>
+<script type="module" src="/js/correcciones.js?v=usb-idiomas-1"></script>
+<meta name="google" content="notranslate">
+</head>
+<body>
+<header class="site-header">
+    <nav class="menu" aria-label="Main navigation">
+        <div class="menu-container">
+            <a class="logo-text" href="../index.html"><img src="../img/compilando-logo.png" alt="Compilando · JHH" width="980" height="204"></a>
+            <button hidden class="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="menuLinks" aria-expanded="false">☰</button>
+            <div class="menu-links" id="menuLinks">
+                <a href="../index.html">Home</a>
+                <a href="../articulos/index.html" aria-current="location">Articles</a>
+                <a href="../sobre-el-autor.html">About the magazine</a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="pagina-con-portada"><article class="articulo-detalle" data-articulo="articulo-010"><header class="cabecera-articulo cabecera-con-portada"><img class="imagen-portada-articulo" data-portada-cargando src="/articulos/imagenes/usb-portada.webp" width="1448" height="1086" fetchpriority="high" alt="Rear panel of a desktop computer with blue and black USB-A ports beside an Ethernet connector."><div class="texto-portada-articulo"><span class="etiqueta">Systems Engineering</span><h1>USB ports: differences between USB 2.0, USB 3.0 and newer generations</h1><h2 class="bajada-articulo">Compare USB speeds, connectors and power delivery, choose a port for backups and diagnose USB devices in Windows.</h2><div class="meta-publicacion"><a href="index.html?autor=jaime-hernandez-hernandez" rel="author">Ing. Jaime Hernández Hernández</a><span><time datetime="2026-12-23">December 23, 2026</time></span><span>8 min read</span></div></div></header>
+<p>A 100 GB backup can take about four minutes or nearly 48 with the same SSD. The port, cable and enclosure determine the negotiated speed. Port color offers a clue, while the hardware manual and negotiated link speed provide better evidence.</p>
+<nav class="indice-articulo indice-guia" aria-labelledby="indice-usb">
+    <p id="indice-usb">In this article</p>
+    <ol>
+        <li><a href="#estandar">What USB is and what port colors mean</a></li>
+        <li><a href="#contactos">Anatomy of the USB-A connector</a></li>
+        <li><a href="#comparativa">USB 2.0 vs. USB 3.0</a></li>
+        <li><a href="#generaciones">Generations, power and UASP</a></li>
+        <li><a href="#respaldo">100 GB backup and diagnostics</a></li>
+        <li><a href="#conclusion">Which port should you use?</a></li>
+    </ol>
+</nav>
+<h2 id="estandar">What USB is and what port colors mean</h2>
+<p><strong>USB (Universal Serial Bus)</strong> connects peripherals, transfers data and supplies power. USB-A and USB-C describe connector shapes. USB 2.0, USB 3.2 and USB4 describe communication capabilities. A USB-C connection can operate at USB 2.0 speeds, depending on the port, cable and device.</p>
+<figure class="infografia-articulo">
+    <img src="/articulos/imagenes/usb-colores-en.svg" width="702" height="306" loading="lazy" decoding="async" alt="White, black, blue, turquoise, red and yellow USB-A ports.">
+    <figcaption>Colors vary by manufacturer. Confirm the port’s capabilities in the manual or by checking its markings.</figcaption>
+</figure>
+<ul>
+    <li><strong>White or black.</strong> On older hardware, white has been associated with USB 1.x and black with USB 2.0.</li>
+    <li><strong>Blue or turquoise.</strong> They may indicate 5 or 10 Gbps, respectively.</li>
+    <li><strong>Red, orange or yellow.</strong> Depending on the hardware, these may indicate high speed or a charging feature that can work even when the computer is off.</li>
+</ul>
+<h2 id="contactos">Anatomy of the USB-A connector</h2>
+<p><strong>USB 2.0</strong> uses four contacts. VBUS supplies a nominal 5 V, D− and D+ form the differential data pair, and GND is ground. The data pair is shared, so transmission and reception alternate.</p>
+<p><strong>USB 3.0</strong> retains those contacts and adds five. SSRX−/SSRX+ receives data and SSTX−/SSTX+ transmits it. GND_DRAIN connects the shield. Separate paths enable simultaneous transmission and reception in SuperSpeed mode.</p>
+<figure class="infografia-articulo">
+    <img src="/articulos/imagenes/usb-contactos-en.svg" width="512" height="167" loading="lazy" decoding="async" alt="USB-A 2.0 with four contacts and USB-A 3.0 with nine contacts in two rows.">
+    <figcaption>The five extra SuperSpeed contacts preserve physical compatibility with USB-A 2.0 connectors.</figcaption>
+</figure>
+<h2 id="comparativa">USB 2.0 vs. USB 3.0</h2>
+<div class="tabla-comparativa" role="region" aria-labelledby="usb-potencia" tabindex="0">
+<table class="tabla-usb">
+    <caption id="usb-potencia">USB-A speed and standard power delivery</caption>
+    <thead><tr><th scope="col">Feature</th><th scope="col">USB 2.0</th><th scope="col">USB 3.0</th></tr></thead>
+    <tbody>
+        <tr><th scope="row">Contacts</th><td>4</td><td>9</td></tr>
+        <tr><th scope="row">Rated speed</th><td>480 Mbps</td><td>5 Gbps</td></tr>
+        <tr><th scope="row">Equivalent raw rate</th><td>60 MB/s</td><td>625 MB/s</td></tr>
+        <tr><th scope="row">Typical copy speed</th><td>20–40 MB/s</td><td>300–450 MB/s with fast storage</td></tr>
+        <tr><th scope="row">Nominal voltage</th><td>5 V</td><td>5 V</td></tr>
+        <tr><th scope="row">Standard current</th><td>Up to 500 mA</td><td>Up to 900 mA</td></tr>
+        <tr><th scope="row">Standard power</th><td>Up to 2.5 W</td><td>Up to 4.5 W</td></tr>
+    </tbody>
+</table>
+</div>
+<p>Mbps and Gbps measure bits per second. MB/s measures megabytes per second. Divide the bit rate by eight to obtain the raw byte rate, before accounting for encoding and protocol overhead.</p>
+<h2 id="generaciones">Generations, power and UASP</h2>
+<ul>
+    <li><strong>5 Gbps.</strong> USB 3.0, USB 3.1 Gen 1 and USB 3.2 Gen 1 refer to this signaling rate.</li>
+    <li><strong>10 and 20 Gbps.</strong> USB 3.2 Gen 2 reaches 10 Gbps and Gen 2×2 can reach 20 Gbps.</li>
+    <li><strong>USB4.</strong> Implementations support 20 or 40 Gbps. USB4 Version 2.0 supports up to 80 Gbps in symmetric mode.</li>
+</ul>
+<h3>Power for external drives</h3>
+<p>Multiply voltage by current to calculate power. The table applies to standard data ports and configured devices. Dedicated charging and USB Power Delivery can negotiate other power levels. If a portable HDD clicks or disconnects, check the power supply, cable and drive health before relying on it for backups.</p>
+<h3>UASP and BOT</h3>
+<p><strong>BOT (Bulk-Only Transport)</strong> handles one storage command at a time. <strong>UASP (USB Attached SCSI Protocol)</strong> supports command queuing and can improve SSD performance. Both the system and the device or enclosure’s USB bridge must support it. A 5 Gbps port alone does not guarantee that UASP is active.</p>
+<h2 id="respaldo">100 GB backup and Windows diagnostics</h2>
+<p>Estimate the copy time by dividing <strong>100,000 MB</strong> by the sustained transfer rate. The figures are illustrative. The source drive, the destination, the number of files and the temperature can affect the result.</p>
+<div class="tabla-comparativa" role="region" aria-labelledby="usb-tiempos" tabindex="0">
+<table class="tabla-usb">
+    <caption id="usb-tiempos">Estimated times to copy 100 GB</caption>
+    <thead><tr><th scope="col">Drive and connection</th><th scope="col">Speed</th><th scope="col">Time</th></tr></thead>
+    <tbody>
+        <tr><th scope="row">HDD over USB 2.0</th><td>35 MB/s</td><td>47 min 37 s</td></tr>
+        <tr><th scope="row">HDD over USB 3.0</th><td>130 MB/s</td><td>12 min 49 s</td></tr>
+        <tr><th scope="row">SSD over USB 2.0</th><td>35 MB/s</td><td>47 min 37 s</td></tr>
+        <tr><th scope="row">SSD over USB 3.0</th><td>400 MB/s</td><td>4 min 10 s</td></tr>
+    </tbody>
+</table>
+</div>
+<figure class="infografia-articulo">
+    <img src="/articulos/imagenes/usb-velocidades-en.svg" width="641" height="321" loading="lazy" decoding="async" alt="Example speeds in MB/s: HDD at 35 over USB 2.0 and 130 over USB 3.0, SSD at 35 over USB 2.0 and 400 over USB 3.0. The SATA SSD reference is 550.">
+    <figcaption>In this example the SSD goes from 35 to 400 MB/s, cutting the estimated copy time by about 91%.</figcaption>
+</figure>
+<h3>Diagnostic commands</h3>
+<p>This command lists present USB-class devices and shows their status, name and instance ID:</p>
+<pre class="ejemplo-powershell"><code>Get-PnpDevice -Class USB -PresentOnly |
+    Select-Object Status, FriendlyName, InstanceId |
+    Format-Table -AutoSize</code></pre>
+<p>This second command lists the drives Windows identifies on the USB bus, along with their size and health:</p>
+<pre class="ejemplo-powershell"><code>Get-Disk | Where-Object { $_.BusType -eq "USB" } |
+    Select-Object Number, FriendlyName, BusType, HealthStatus, Size</code></pre>
+<p>Use USB Device Tree Viewer to check the negotiated link speed and topology. The two PowerShell commands identify devices and drives.</p>
+<aside class="banner-publicitario" aria-label="Advertising" data-banner="articulo-010"><span class="banner-publicitario-etiqueta">Advertising</span><div data-banner-contenido><strong>Advertising space</strong></div></aside>
+<h2 id="conclusion">Which port should you use?</h2>
+<ul>
+    <li><strong>Keyboards, mice and printers.</strong> USB 2.0 is generally sufficient.</li>
+    <li><strong>Fast flash drives, external HDDs and Gigabit Ethernet adapters.</strong> Try a 5 Gbps USB port.</li>
+    <li><strong>External SATA SSDs.</strong> Use USB at 5 Gbps or higher. For an NVMe SSD, consider 10 or 20 Gbps if the enclosure, cable and computer support it.</li>
+</ul>
+<p>To compare two desktop ports, connect the drive directly to the motherboard, use the same cable and copy the same file again. Check that you can restore the backed-up data.</p>
+<p><strong>Which combination of port, cable and drive has worked best for your backups?</strong></p>
+<section class="lecturas-relacionadas" aria-labelledby="rel-usb">
+    <h2 id="rel-usb">Related reading</h2>
+    <ul>
+        <li><a href="articulo-002.html">Using PowerShell for everyday tasks</a></li>
+        <li><a href="articulo-001.html">Introduction to Computer Systems Engineering</a></li>
+    </ul>
+</section>
+<nav class="navegacion-articulos" aria-label="Article navigation">
+    <a href="articulo-009.html">Previous: DHCP server</a>
+    <a href="index.html">Browse all articles</a>
+</nav>
+</article></main><footer class="site-footer" data-site-footer></footer>
+<script defer src="/js/copiar-comandos.js?v=ip-idiomas-1"></script>
+<script type="module" src="/js/participacion.js?v=pruebas-1"></script>
+<script type="module" src="/js/banners.js?v=pruebas-1"></script>
+</body></html>
