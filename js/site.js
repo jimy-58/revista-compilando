@@ -12,6 +12,12 @@
 
     const footer = document.querySelector("[data-site-footer]");
     const articleHeader = document.querySelector(".articulo-detalle .cabecera-articulo");
+    const paginacion = articleHeader?.nextElementSibling;
+    if (paginacion?.matches(".paginacion-articulo") && !paginacion.querySelector('[rel="next"]')) {
+        import("/js/navegacion-editorial.js?v=1").then(({ iniciarNavegacionEditorial }) => {
+            iniciarNavegacionEditorial(articleHeader.closest("article"));
+        }).catch(error => console.warn("Navegación editorial no disponible.", error.message));
+    }
     const portadaArticulo = articleHeader?.querySelector(".imagen-portada-articulo[data-portada-cargando]");
     if (portadaArticulo) {
         portadaArticulo.decode().then(() => {

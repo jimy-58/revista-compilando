@@ -1,3 +1,4 @@
+import { iniciarNavegacionEditorial } from "../js/navegacion-editorial.js?v=1";
 const prefijo = ["en", "fr"].includes(document.documentElement.lang) ? "/" + document.documentElement.lang : "";
 import { claveAutor } from "../js/autores.js?v=1";
 import { doc, getDocFromServer, getFirestore } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
@@ -32,6 +33,7 @@ if (/^[A-Za-z0-9]{20}$/.test(id)) {
         mostrarLecturas(articulo, id);
         mostrarBanner(articulo.querySelector(".banner-publicitario"), id);
         articulo.hidden = false;
+        iniciarNavegacionEditorial(articulo, id);
         estado.hidden = true;
         document.title = (traduccion?.titulo ?? contenido.titulo) + " | Compilando";
     }).catch(() => {
