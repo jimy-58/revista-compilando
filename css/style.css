@@ -1817,3 +1817,67 @@ html:has(.panel-comentarios[open], .visor-infografia[open]) {
     content: "⚠";
     color: #ffce72;
 }
+
+.articulo-detalle .cabecera-articulo:has(+ .paginacion-articulo) {
+    margin-block-end: clamp(12px, 2vw, 20px);
+}
+
+.paginacion-articulo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0 0 clamp(20px, 3vw, 32px);
+}
+
+.paginacion-articulo--inferior {
+    margin: clamp(28px, 5vw, 48px) 0 0;
+}
+
+.paginacion-articulo a {
+    display: grid;
+    align-content: center;
+    min-width: 0;
+    min-height: 48px;
+    padding: 8px 12px;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    background: #131f31;
+    color: #e2e8f0;
+    text-decoration: none;
+    line-height: 1.35;
+}
+
+.paginacion-articulo a:hover,
+.paginacion-articulo a:focus-visible {
+    border-color: #7dd3fc;
+    color: #fff;
+}
+
+.paginacion-articulo a:focus-visible {
+    outline: 2px solid #7dd3fc;
+    outline-offset: 2px;
+}
+
+.paginacion-articulo .paginacion-articulo-siguiente {
+    grid-column: 2;
+    text-align: right;
+}
+
+.paginacion-articulo-etiqueta {
+    color: #7dd3fc;
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+.paginacion-articulo-titulo {
+    font-size: 0.87rem;
+    overflow-wrap: anywhere;
+}
+
+.paginacion-articulo a.paginacion-articulo-catalogo {
+    grid-column: 1 / -1;
+    justify-self: center;
+    border-color: transparent;
+    background: transparent;
+    color: #7dd3fc;
+}
