@@ -6,7 +6,7 @@
     <meta name="robots" content="noindex,nofollow">
     <title>Panel editorial | Compilando</title>
     <link rel="icon" type="image/png" sizes="192x192" href="/img/compilando-icono-192.png">
-    <link rel="stylesheet" href="/css/style.css?v=compilando-1">
+    <link rel="stylesheet" href="/css/style.css?v=portada-compacta-1">
     <link rel="stylesheet" href="/admin/panel.css?v=series-1">
     <script type="module" src="/admin/panel.js?v=archivos-idiomas-1"></script>
 </head>
@@ -177,12 +177,16 @@
         <select id="idioma-vista"><option value="es">Español</option><option value="en">Inglés</option><option value="fr">Francés</option></select>
     </label>
     <article class="articulo-vista" data-dispositivo="escritorio">
-        <img class="portada-editorial-preview" data-portada alt="" hidden>
-        <p class="etiqueta" data-tema></p>
-        <h2 id="vista-titulo" data-titulo></h2>
-        <p data-autor></p>
-        <p data-resumen></p>
-        <p data-meta-editorial></p>
+        <header class="cabecera-con-portada">
+            <img class="imagen-portada-articulo" data-portada alt="" hidden>
+            <div class="texto-portada-articulo">
+                <p class="etiqueta" data-tema></p>
+                <h2 id="vista-titulo" data-titulo></h2>
+                <p data-autor></p>
+                <p data-resumen></p>
+                <p data-meta-editorial></p>
+            </div>
+        </header>
         <div class="cuerpo-editorial" data-contenido></div>
         <aside class="banner-publicitario" aria-label="Publicidad">
             <span class="banner-publicitario-etiqueta">Publicidad</span>
