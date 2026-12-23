@@ -1,6 +1,6 @@
 import { doc, getDocFromServer, runTransaction } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
-import { fragmentosArticulo } from "../js/correcciones.js?v=usb-idiomas-1";
-import { lecturas } from "./plantilla.js?v=usb-idiomas-1";
+import { fragmentosArticulo } from "../js/correcciones.js?v=archivos-idiomas-1";
+import { lecturas } from "./plantilla.js?v=archivos-idiomas-1";
 
 export function iniciarCorrecciones(db, editor = "editor-correcciones") {
     const form = document.getElementById(editor);

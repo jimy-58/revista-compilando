@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Systèmes de fichiers : comment les HDD et SSD organisent les données | Compilando</title>
+    <meta name="description" content="Comprenez comment l’espace disque est alloué, comparez FAT32, exFAT et NTFS et diagnostiquez vos disques sous Windows avec une stratégie de sauvegarde 3-2-1.">
+    <link rel="canonical" href="https://revistacompilando.com/fr/articulos/articulo-011.html">
+    <link rel="alternate" hreflang="es" href="https://revistacompilando.com/articulos/articulo-011.html">
+    <link rel="alternate" hreflang="en" href="https://revistacompilando.com/en/articulos/articulo-011.html">
+    <link rel="alternate" hreflang="fr" href="https://revistacompilando.com/fr/articulos/articulo-011.html">
+    <link rel="alternate" hreflang="x-default" href="https://revistacompilando.com/articulos/articulo-011.html">
+    <link rel="icon" type="image/png" sizes="192x192" href="../img/compilando-icono-192.png">
+    <link rel="apple-touch-icon" href="../img/compilando-icono-192.png">
+    <link rel="manifest" href="/site.webmanifest?v=compilando-1">
+    <meta name="theme-color" content="#0f172a">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Compilando">
+    <meta property="og:locale" content="fr_CA">
+    <meta property="og:title" content="Systèmes de fichiers : comment les HDD et SSD organisent les données">
+    <meta property="og:description" content="Comprenez comment l’espace disque est alloué, comparez FAT32, exFAT et NTFS et diagnostiquez vos disques sous Windows avec une stratégie de sauvegarde 3-2-1.">
+    <meta property="og:url" content="https://revistacompilando.com/fr/articulos/articulo-011.html">
+    <meta property="og:image" content="https://revistacompilando.com/articulos/imagenes/archivos-portada.webp">
+    <meta property="og:image:alt" content="L’Explorateur de fichiers Windows affiche les propriétés d’un volume FAT et d’un disque local NTFS.">
+    <link rel="stylesheet" href="/css/style.css?v=notas-1">
+    <script defer src="/js/site.js?v=archivos-idiomas-1"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Systèmes de fichiers : comment les HDD et SSD organisent les données","datePublished":"2026-12-23","mainEntityOfPage":"https://revistacompilando.com/fr/articulos/articulo-011.html"}</script>
+
+    <noscript><style>.imagen-portada-articulo[data-portada-cargando] { visibility: visible; }</style></noscript>
+<script type="module" src="/js/correcciones.js?v=archivos-idiomas-1"></script>
+<meta name="google" content="notranslate">
+</head>
+<body>
+<header class="site-header">
+    <nav class="menu" aria-label="Navigation principale">
+        <div class="menu-container">
+            <a class="logo-text" href="../index.html"><img src="../img/compilando-logo.png" alt="Compilando · JHH" width="980" height="204"></a>
+            <button hidden class="menu-toggle" type="button" aria-label="Ouvrir le menu de navigation" aria-controls="menuLinks" aria-expanded="false">☰</button>
+            <div class="menu-links" id="menuLinks">
+                <a href="../index.html">Accueil</a>
+                <a href="../articulos/index.html" aria-current="location">Articles</a>
+                <a href="../sobre-el-autor.html">À propos du magazine</a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="pagina-con-portada"><article class="articulo-detalle" data-articulo="articulo-011"><header class="cabecera-articulo cabecera-con-portada"><img class="imagen-portada-articulo" data-portada-cargando src="/articulos/imagenes/archivos-portada.webp" width="1014" height="717" fetchpriority="high" alt="L’Explorateur de fichiers Windows affiche les propriétés d’un volume FAT et d’un disque local NTFS."><div class="texto-portada-articulo"><span class="etiqueta">Ingénierie des systèmes</span><h1>Systèmes de fichiers : comment les HDD et SSD organisent les données</h1><h2 class="bajada-articulo">Comprenez comment l’espace disque est alloué, comparez FAT32, exFAT et NTFS et diagnostiquez vos disques sous Windows avec une stratégie de sauvegarde 3-2-1.</h2><div class="meta-publicacion"><a href="index.html?autor=jaime-hernandez-hernandez" rel="author">Ing. Jaime Hernández Hernández</a><span><time datetime="2026-12-23">23 déc. 2026</time></span><span>9 min de lecture</span></div></div></header>
+<p>Un fichier de <strong>5 Kio</strong> peut occuper <strong>8 Kio sur le disque</strong>. La copie d’une vidéo de 5 Go peut aussi échouer sur une clé USB qui dispose de suffisamment d’espace. Le premier cas dépend de l’unité d’allocation. Le second peut s’expliquer par la taille maximale d’un fichier FAT32. Dans les deux cas, il faut distinguer le format logique du disque physique.</p>
+<nav class="indice-articulo indice-guia" aria-labelledby="indice-archivos">
+    <p id="indice-archivos">Dans cet article</p>
+    <ol>
+        <li><a href="#capas">Qu’est-ce qu’un système de fichiers ?</a></li>
+        <li><a href="#asignacion">Clusters, HDD, SSD et journalisation</a></li>
+        <li><a href="#formatos">FAT32, exFAT et NTFS</a></li>
+        <li><a href="#incidente">Incident sur un disque de sauvegarde</a></li>
+        <li><a href="#diagnostico">Diagnostic sous Windows et sauvegarde 3-2-1</a></li>
+        <li><a href="#conclusion">Conclusion</a></li>
+    </ol>
+</nav>
+<h2 id="capas">Qu’est-ce qu’un système de fichiers ?</h2>
+<p>Un <strong>système de fichiers</strong> définit comment le système d’exploitation organise, localise et récupère les données sur un volume. Prenons l’exemple d’une bibliothèque. Les livres sont les fichiers, les sections sont les répertoires et les fiches représentent les métadonnées, comme le nom, la taille et les dates.</p>
+<p>Le disque physique stocke les données. Une table de partitionnement <strong>MBR ou GPT</strong> décrit ses partitions. Dans une configuration simple, une partition délimite un espace logique et le système de fichiers en organise le contenu. Windows peut monter le volume sous une lettre, par exemple <code>E:</code>.</p>
+<figure class="infografia-articulo">
+    <img src="/articulos/imagenes/archivos-capas-fr.svg" width="600" height="428" loading="lazy" decoding="async" alt="Le système d’exploitation accède au système de fichiers d’un volume situé sur un HDD ou un SSD.">
+    <figcaption class="nota-recurso">Le volume et le disque physique appartiennent à des couches distinctes. Un même disque peut contenir plusieurs partitions utilisant différents formats.</figcaption>
+</figure>
+<h2 id="asignacion">Clusters, HDD, SSD et journalisation</h2>
+<h3>Pourquoi la taille sur le disque peut varier</h3>
+<p>Un <strong>cluster</strong> est une unité d’allocation. Pour un fichier ordinaire non compressé sur un volume à clusters de 4 Kio, divisez sa taille par quatre et arrondissez à l’entier supérieur. L’espace inutilisé dans le dernier cluster alloué illustre la fragmentation interne.</p>
+<div class="tabla-comparativa" role="region" aria-labelledby="tabla-clusteres" tabindex="0">
+<table class="tabla-usb">
+    <caption id="tabla-clusteres">Allocation par clusters de 4 Kio</caption>
+    <thead><tr><th scope="col">Taille réelle</th><th scope="col">Clusters</th><th scope="col">Taille sur le disque</th></tr></thead>
+    <tbody>
+        <tr><th scope="row">1 Kio</th><td>1</td><td>4 Kio</td></tr>
+        <tr><th scope="row">4 Kio</th><td>1</td><td>4 Kio</td></tr>
+        <tr><th scope="row">5 Kio</th><td>2</td><td>8 Kio</td></tr>
+        <tr><th scope="row">10 Kio</th><td>3</td><td>12 Kio</td></tr>
+        <tr><th scope="row">20 Kio</th><td>5</td><td>20 Kio</td></tr>
+        <tr><th scope="row">21 Kio</th><td>6</td><td>24 Kio</td></tr>
+    </tbody>
+</table>
+</div>
+<p class="nota-recurso">Un fichier de 21 Kio laisse 3 Kio inutilisés sur les 24 Kio alloués. La compression, les fichiers clairsemés et les données résidentes dans NTFS peuvent donner des résultats différents.</p>
+<figure class="infografia-articulo">
+    <img src="/articulos/imagenes/archivos-bloques-fr.svg" width="768" height="294" loading="lazy" decoding="async" alt="Clusters numérotés. Le PDF occupe les clusters 1, 2 et 13, Excel les clusters 3, 8 et 9 et Word les clusters 5, 6 et 11.">
+    <figcaption class="nota-recurso">Le schéma représente la répartition logique. Un fichier peut occuper des clusters non contigus. Leur adresse logique ne désigne pas directement leur emplacement dans la mémoire NAND.</figcaption>
+</figure>
+<h3>Différences entre HDD et SSD</h3>
+<p>Un <strong>HDD</strong> lit et écrit sur des plateaux magnétiques au moyen d’une tête mobile. Des fichiers dispersés peuvent multiplier les déplacements de cette tête. Un <strong>SSD</strong> utilise une mémoire flash NAND. Son contrôleur traduit les adresses logiques en adresses physiques, répartit l’usure, récupère les blocs et corrige les erreurs. <strong>TRIM</strong> indique quels blocs logiques ne sont plus utilisés.</p>
+<figure class="infografia-articulo">
+    <img src="/articulos/imagenes/archivos-hdd-ssd-fr.svg" width="720" height="286" loading="lazy" decoding="async" alt="Comparaison entre le plateau et la tête d’un HDD et les puces NAND d’un SSD.">
+    <figcaption class="nota-recurso nota-recurso--consejo">Laissez Windows appliquer l’optimisation adaptée au support. Évitez de traiter la défragmentation manuelle d’un HDD comme une opération d’entretien courante pour un SSD.</figcaption>
+</figure>
+<h3>Journalisation et table maîtresse des fichiers</h3>
+<p>La <strong>journalisation</strong> enregistre les modifications de métadonnées pour rétablir la cohérence du volume après un arrêt imprévu. En NTFS, la <strong>table maîtresse des fichiers (MFT)</strong> recense les fichiers et répertoires, leurs attributs et des références à leurs données. Le journal protège la structure du volume. La récupération des données non enregistrées dépend toujours d’une sauvegarde ou d’une fonction de récupération de l’application.</p>
+<h2 id="formatos">FAT32, exFAT et NTFS</h2>
+<div class="tabla-comparativa" role="region" aria-labelledby="tabla-formatos" tabindex="0">
+<table class="tabla-usb">
+    <caption id="tabla-formatos">Comparaison des formats de stockage</caption>
+    <thead><tr><th scope="col">Caractéristique</th><th scope="col">FAT32</th><th scope="col">exFAT</th><th scope="col">NTFS</th></tr></thead>
+    <tbody>
+        <tr><th scope="row">Limite par fichier</th><td>4 Gio moins 1 octet</td><td>Prend en charge plus de 4 Gio</td><td>Prend en charge plus de 4 Gio</td></tr>
+        <tr><th scope="row">Windows</th><td>Lecture et écriture</td><td>Lecture et écriture</td><td>Lecture et écriture</td></tr>
+        <tr><th scope="row">macOS</th><td>Lecture et écriture</td><td>Lecture et écriture</td><td>Lecture seule par défaut</td></tr>
+        <tr><th scope="row">Linux moderne</th><td>Disponible</td><td>Disponible</td><td>Disponible selon le pilote</td></tr>
+        <tr><th scope="row">Autorisations ACL et journalisation</th><td>Non</td><td>Non</td><td>Oui</td></tr>
+        <tr><th scope="row">Compression et EFS</th><td>Non</td><td>Non</td><td>Oui, selon l’édition et la configuration</td></tr>
+        <tr><th scope="row">Usage courant</th><td>Appareils anciens ou embarqués</td><td>Échange entre systèmes</td><td>Windows et sauvegardes dédiées</td></tr>
+    </tbody>
+</table>
+</div>
+<p class="nota-recurso nota-recurso--consejo">Avant le formatage, vérifiez les systèmes de fichiers pris en charge par l’appareil de destination. exFAT est souvent pratique pour transférer de gros fichiers entre Windows et macOS.</p>
+<p>Linux utilise également <strong>ext4, XFS et Btrfs</strong>. Les Mac récents utilisent souvent <strong>APFS</strong> et les modèles plus anciens peuvent utiliser <strong>HFS+</strong>. <strong>ReFS</strong> et <strong>ZFS</strong> sont des options pour certains environnements d’entreprise et de stockage.</p>
+<h2 id="incidente">Incident sur un disque de sauvegarde</h2>
+<p>Dans un cas d’assistance, un SSD externe ne parvenait pas à copier de gros fichiers. L’équipe a examiné trois hypothèses : la limite de FAT32, des métadonnées incohérentes après des déconnexions et des chemins trop longs pour l’application. Chaque hypothèse nécessite une vérification différente.</p>
+<p>L’équipe a reformaté le disque en NTFS. Les copies volumineuses ont réussi lors des essais suivants. La sauvegarde fonctionnait avec cette nouvelle configuration, mais l’essai n’a pas permis d’isoler la cause initiale.</p>
+<p class="nota-recurso nota-recurso--precaucion">Le formatage reconstruit la structure logique et rend les anciens fichiers inaccessibles par les moyens habituels. Identifiez le disque et vérifiez que la sauvegarde peut être restaurée avant d’intervenir.</p>
+<h2 id="diagnostico">Diagnostic sous Windows et sauvegarde 3-2-1</h2>
+<h3>PowerShell</h3>
+<p>Vérifiez d’abord le format, la lettre, l’état et l’espace disponible de chaque volume.</p>
+<pre class="ejemplo-powershell"><code>Get-Volume | Select-Object DriveLetter, FileSystemLabel, FileSystem,
+    HealthStatus, OperationalStatus, Size, SizeRemaining</code></pre>
+<p>Vérifiez ensuite la connexion et le style de partition du disque. Le type de support peut apparaître comme <code>Unspecified</code> si le périphérique ou l’adaptateur ne le communique pas.</p>
+<pre class="ejemplo-powershell"><code>Get-Disk | Select-Object Number, FriendlyName, BusType, PartitionStyle,
+    HealthStatus, OperationalStatus, Size
+Get-PhysicalDisk | Select-Object FriendlyName, MediaType, HealthStatus,
+    OperationalStatus, Size</code></pre>
+<h3>Vérifier un volume depuis l’invite de commandes</h3>
+<p>Remplacez <code>E:</code> par la lettre du volume identifié. La première commande vérifie le volume et affiche un rapport. La seconde demande une réparation logique et nécessite une invite de commandes ouverte en tant qu’administrateur.</p>
+<pre class="ejemplo-powershell"><code>chkdsk E:
+chkdsk E: /f</code></pre>
+<p class="nota-recurso nota-recurso--precaucion">Avant d’exécuter <code>chkdsk /f</code>, protégez les données et vérifiez que vous avez sélectionné le bon volume. Si vous soupçonnez une panne matérielle, privilégiez la récupération des fichiers avant d’écrire sur le disque.</p>
+<h3>La règle de sauvegarde 3-2-1</h3>
+<ul>
+    <li><strong>3 copies.</strong> Les données de travail et deux sauvegardes.</li>
+    <li><strong>2 supports différents.</strong> Par exemple, un stockage local et un disque externe ou un NAS.</li>
+    <li><strong>1 copie hors site.</strong> Conservez-la dans un autre lieu ou dans le cloud et testez sa restauration.</li>
+</ul>
+<aside class="banner-publicitario" aria-label="Publicité" data-banner="articulo-011"><span class="banner-publicitario-etiqueta">Publicité</span><div data-banner-contenido><strong>Espace publicitaire</strong></div></aside>
+<h2 id="conclusion">Conclusion et discussion</h2>
+<p>Choisissez le système de fichiers selon la taille des fichiers, la compatibilité et l’usage du disque. <strong>NTFS</strong> convient souvent aux sauvegardes dédiées à Windows et <strong>exFAT</strong> facilite les échanges entre plateformes.</p>
+<p><strong>Quel système de fichiers utilisez-vous sur vos disques externes ? La limite de FAT32 a-t-elle déjà interrompu une de vos sauvegardes ?</strong></p>
+<section class="lecturas-relacionadas" aria-labelledby="rel-archivos">
+    <h2 id="rel-archivos">À lire aussi</h2>
+    <ul>
+        <li><a href="articulo-010.html">Ports USB et performances de sauvegarde</a></li>
+        <li><a href="articulo-002.html">Utiliser PowerShell au quotidien</a></li>
+    </ul>
+</section>
+<nav class="navegacion-articulos" aria-label="Navigation entre les articles">
+    <a href="articulo-010.html">Précédent : ports USB</a>
+    <a href="index.html">Voir tous les articles</a>
+</nav>
+</article></main><footer class="site-footer" data-site-footer></footer>
+<script defer src="/js/copiar-comandos.js?v=ip-idiomas-1"></script>
+<script type="module" src="/js/participacion.js?v=pruebas-1"></script>
+<script type="module" src="/js/banners.js?v=pruebas-1"></script>
+</body></html>

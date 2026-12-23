@@ -10,7 +10,8 @@ export const lecturas = [
     ["007", "Sistemas de bombeo contra incendios: criterios esenciales de diseño, selección y normativa"],
     ["008", "Direcciones IP: el pilar fundamental de las comunicaciones en red"],
     ["009", "Servidor DHCP: la clave de la automatización en redes informáticas"],
-    ["010", "Puertos USB: diferencias entre USB 2.0, USB 3.0 y nuevas generaciones"]
+    ["010", "Puertos USB: diferencias entre USB 2.0, USB 3.0 y nuevas generaciones"],
+    ["011", "Sistemas de archivos: funcionamiento en discos HDD y SSD"]
 ];
 
 export function leerPlantilla(contenido) {

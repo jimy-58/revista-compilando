@@ -64,7 +64,6 @@
         if (!/^\/(?:index\.html|sobre-el-autor\.html|informacion-revista\.html|404\.html|articulos\/(?:index\.html|articulo-(?:00[1-9]|01[01])\.html)?|admin\/lectura\.html)?$/.test(original.pathname)) {
             original.pathname = "/404.html";
         }
-        const soloEspanol = original.pathname === "/articulos/articulo-011.html";
         const parametro = "idioma-compilando";
         const eleccion = original.searchParams.get(parametro);
         original.searchParams.delete(parametro);
@@ -78,10 +77,10 @@
         }
         const ruta = codigo => {
             const destino = new URL(original);
-            if (codigo !== "es") destino.pathname = "/" + codigo + (soloEspanol ? "/articulos/index.html" : destino.pathname);
+            if (codigo !== "es") destino.pathname = "/" + codigo + destino.pathname;
             return destino;
         };
-        if (!soloEspanol && idiomas.some(([codigo]) => codigo === preferencia) && preferencia !== idioma) {
+        if (idiomas.some(([codigo]) => codigo === preferencia) && preferencia !== idioma) {
             location.replace(ruta(preferencia).href);
             return;
         }

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File systems: how HDDs and SSDs organize data | Compilando</title>
+    <meta name="description" content="Learn how disk space is allocated, compare FAT32, exFAT and NTFS, and diagnose drives in Windows with a 3-2-1 backup strategy.">
+    <link rel="canonical" href="https://revistacompilando.com/en/articulos/articulo-011.html">
+    <link rel="alternate" hreflang="es" href="https://revistacompilando.com/articulos/articulo-011.html">
+    <link rel="alternate" hreflang="en" href="https://revistacompilando.com/en/articulos/articulo-011.html">
+    <link rel="alternate" hreflang="fr" href="https://revistacompilando.com/fr/articulos/articulo-011.html">
+    <link rel="alternate" hreflang="x-default" href="https://revistacompilando.com/articulos/articulo-011.html">
+    <link rel="icon" type="image/png" sizes="192x192" href="../img/compilando-icono-192.png">
+    <link rel="apple-touch-icon" href="../img/compilando-icono-192.png">
+    <link rel="manifest" href="/site.webmanifest?v=compilando-1">
+    <meta name="theme-color" content="#0f172a">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Compilando">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="File systems: how HDDs and SSDs organize data">
+    <meta property="og:description" content="Learn how disk space is allocated, compare FAT32, exFAT and NTFS, and diagnose drives in Windows with a 3-2-1 backup strategy.">
+    <meta property="og:url" content="https://revistacompilando.com/en/articulos/articulo-011.html">
+    <meta property="og:image" content="https://revistacompilando.com/articulos/imagenes/archivos-portada.webp">
+    <meta property="og:image:alt" content="Windows File Explorer showing the properties of a FAT volume and an NTFS local drive.">
+    <link rel="stylesheet" href="/css/style.css?v=notas-1">
+    <script defer src="/js/site.js?v=archivos-idiomas-1"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"File systems: how HDDs and SSDs organize data","datePublished":"2026-12-23","mainEntityOfPage":"https://revistacompilando.com/en/articulos/articulo-011.html"}</script>
+
+    <noscript><style>.imagen-portada-articulo[data-portada-cargando] { visibility: visible; }</style></noscript>
+<script type="module" src="/js/correcciones.js?v=archivos-idiomas-1"></script>
+<meta name="google" content="notranslate">
+</head>
+<body>
+<header class="site-header">
+    <nav class="menu" aria-label="Main navigation">
+        <div class="menu-container">
+            <a class="logo-text" href="../index.html"><img src="../img/compilando-logo.png" alt="Compilando · JHH" width="980" height="204"></a>
+            <button hidden class="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="menuLinks" aria-expanded="false">☰</button>
+            <div class="menu-links" id="menuLinks">
+                <a href="../index.html">Home</a>
+                <a href="../articulos/index.html" aria-current="location">Articles</a>
+                <a href="../sobre-el-autor.html">About the magazine</a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="pagina-con-portada"><article class="articulo-detalle" data-articulo="articulo-011"><header class="cabecera-articulo cabecera-con-portada"><img class="imagen-portada-articulo" data-portada-cargando src="/articulos/imagenes/archivos-portada.webp" width="1014" height="717" fetchpriority="high" alt="Windows File Explorer showing the properties of a FAT volume and an NTFS local drive."><div class="texto-portada-articulo"><span class="etiqueta">Systems Engineering</span><h1>File systems: how HDDs and SSDs organize data</h1><h2 class="bajada-articulo">Learn how disk space is allocated, compare FAT32, exFAT and NTFS, and diagnose drives in Windows with a 3-2-1 backup strategy.</h2><div class="meta-publicacion"><a href="index.html?autor=jaime-hernandez-hernandez" rel="author">Ing. Jaime Hernández Hernández</a><span><time datetime="2026-12-23">December 23, 2026</time></span><span>9 min read</span></div></div></header>
+<p>A <strong>5 KiB</strong> file can take up <strong>8 KiB on disk</strong>. A 5 GB video can also fail to copy to a flash drive with plenty of free space. The first case depends on the allocation unit. The second can result from FAT32’s per-file limit. Both make sense once you distinguish the logical format from the physical drive.</p>
+<nav class="indice-articulo indice-guia" aria-labelledby="indice-archivos">
+    <p id="indice-archivos">In this article</p>
+    <ol>
+        <li><a href="#capas">What is a file system?</a></li>
+        <li><a href="#asignacion">Clusters, HDDs, SSDs and journaling</a></li>
+        <li><a href="#formatos">FAT32, exFAT and NTFS</a></li>
+        <li><a href="#incidente">Troubleshooting a backup drive</a></li>
+        <li><a href="#diagnostico">Windows diagnostics and 3-2-1 backups</a></li>
+        <li><a href="#conclusion">Conclusion</a></li>
+    </ol>
+</nav>
+<h2 id="capas">What is a file system?</h2>
+<p>A <strong>file system</strong> defines how an operating system organizes, locates and retrieves data on a volume. Think of a library catalog. The books are files, the sections are directories, and the catalog cards are metadata such as names, sizes and dates.</p>
+<p>The physical drive stores the data. An <strong>MBR or GPT</strong> partition table describes its partitions. In a basic setup, a partition defines a region and the file system organizes its contents. Windows can mount the volume under a drive letter such as <code>E:</code>.</p>
+<figure class="infografia-articulo">
+    <img src="/articulos/imagenes/archivos-capas-en.svg" width="600" height="428" loading="lazy" decoding="async" alt="The operating system accesses a file system on a volume backed by an HDD or SSD.">
+    <figcaption class="nota-recurso">A volume and its physical drive are separate layers. One drive can hold several partitions with different formats.</figcaption>
+</figure>
+<h2 id="asignacion">Clusters, HDDs, SSDs and journaling</h2>
+<h3>Why size on disk can differ</h3>
+<p>A <strong>cluster</strong> is an allocation unit. For a regular uncompressed file on a volume with 4 KiB clusters, divide the file size by four and round up. The unused space in the last allocated cluster is an example of internal fragmentation.</p>
+<div class="tabla-comparativa" role="region" aria-labelledby="tabla-clusteres" tabindex="0">
+<table class="tabla-usb">
+    <caption id="tabla-clusteres">Allocation with 4 KiB clusters</caption>
+    <thead><tr><th scope="col">File size</th><th scope="col">Clusters</th><th scope="col">Size on disk</th></tr></thead>
+    <tbody>
+        <tr><th scope="row">1 KiB</th><td>1</td><td>4 KiB</td></tr>
+        <tr><th scope="row">4 KiB</th><td>1</td><td>4 KiB</td></tr>
+        <tr><th scope="row">5 KiB</th><td>2</td><td>8 KiB</td></tr>
+        <tr><th scope="row">10 KiB</th><td>3</td><td>12 KiB</td></tr>
+        <tr><th scope="row">20 KiB</th><td>5</td><td>20 KiB</td></tr>
+        <tr><th scope="row">21 KiB</th><td>6</td><td>24 KiB</td></tr>
+    </tbody>
+</table>
+</div>
+<p class="nota-recurso">A 21 KiB file leaves 3 KiB unused out of the 24 KiB allocated. Compression, sparse files and data stored directly in NTFS records can give different results.</p>
+<figure class="infografia-articulo">
+    <img src="/articulos/imagenes/archivos-bloques-en.svg" width="768" height="294" loading="lazy" decoding="async" alt="Numbered clusters. The PDF occupies 1, 2 and 13, Excel occupies 3, 8 and 9, and Word occupies 5, 6 and 11.">
+    <figcaption class="nota-recurso">The diagram shows logical allocation. A file can occupy separate clusters, and their logical addresses do not directly identify the physical NAND cells.</figcaption>
+</figure>
+<h3>How HDDs and SSDs differ</h3>
+<p>An <strong>HDD</strong> uses a moving head to read and write magnetic platters. Files spread across the drive can require more head movement. An <strong>SSD</strong> uses NAND flash. Its controller maps logical to physical addresses, spreads wear, reclaims blocks and corrects errors. <strong>TRIM</strong> identifies logical blocks that are no longer in use.</p>
+<figure class="infografia-articulo">
+    <img src="/articulos/imagenes/archivos-hdd-ssd-en.svg" width="720" height="286" loading="lazy" decoding="async" alt="An HDD’s platter and head compared with the NAND chips in an SSD.">
+    <figcaption class="nota-recurso nota-recurso--consejo">Let Windows apply the optimization suited to the drive. Avoid using manual HDD defragmentation as routine SSD maintenance.</figcaption>
+</figure>
+<h3>Journaling and the Master File Table</h3>
+<p><strong>Journaling</strong> records changes to metadata so a volume can recover its consistency after an unexpected shutdown. In NTFS, the <strong>Master File Table (MFT)</strong> records files and directories with their attributes and references to their data. The journal protects the volume structure. Recovering unsaved application data still depends on a backup or an application recovery feature.</p>
+<h2 id="formatos">FAT32, exFAT and NTFS</h2>
+<div class="tabla-comparativa" role="region" aria-labelledby="tabla-formatos" tabindex="0">
+<table class="tabla-usb">
+    <caption id="tabla-formatos">Storage format comparison</caption>
+    <thead><tr><th scope="col">Feature</th><th scope="col">FAT32</th><th scope="col">exFAT</th><th scope="col">NTFS</th></tr></thead>
+    <tbody>
+        <tr><th scope="row">Per-file limit</th><td>4 GiB minus 1 byte</td><td>Supports files over 4 GiB</td><td>Supports files over 4 GiB</td></tr>
+        <tr><th scope="row">Windows</th><td>Read and write</td><td>Read and write</td><td>Read and write</td></tr>
+        <tr><th scope="row">macOS</th><td>Read and write</td><td>Read and write</td><td>Read-only by default</td></tr>
+        <tr><th scope="row">Modern Linux</th><td>Available</td><td>Available</td><td>Available depending on the driver</td></tr>
+        <tr><th scope="row">ACL permissions and journaling</th><td>No</td><td>No</td><td>Yes</td></tr>
+        <tr><th scope="row">Compression and EFS</th><td>No</td><td>No</td><td>Yes, depending on edition and configuration</td></tr>
+        <tr><th scope="row">Typical use</th><td>Legacy or embedded devices</td><td>Cross-platform file sharing</td><td>Windows and dedicated backups</td></tr>
+    </tbody>
+</table>
+</div>
+<p class="nota-recurso nota-recurso--consejo">Before formatting, check which file systems the destination device supports. exFAT is often practical for moving large files between Windows and macOS.</p>
+<p>Linux also commonly uses <strong>ext4, XFS and Btrfs</strong>. Modern Macs tend to use <strong>APFS</strong>, while older ones may use <strong>HFS+</strong>. <strong>ReFS</strong> and <strong>ZFS</strong> are options for certain enterprise and storage environments.</p>
+<h2 id="incidente">Troubleshooting a backup drive</h2>
+<p>In one support case, an external SSD failed to copy large files. The team looked at three possibilities: the FAT32 file size limit, inconsistent metadata after disconnections, and paths that were too long for the application. Each explanation requires a different check.</p>
+<p>The team reformatted the drive as NTFS. Large copies succeeded in the follow-up tests. That confirmed that the backup worked with the new setup, although the test did not isolate the original cause.</p>
+<p class="nota-recurso nota-recurso--precaucion">Formatting rebuilds the logical structure and makes existing files inaccessible through normal means. Confirm the target drive and verify that you can restore the backup before proceeding.</p>
+<h2 id="diagnostico">Windows diagnostics and 3-2-1 backups</h2>
+<h3>PowerShell</h3>
+<p>Start by checking each volume’s format, drive letter, health and available space.</p>
+<pre class="ejemplo-powershell"><code>Get-Volume | Select-Object DriveLetter, FileSystemLabel, FileSystem,
+    HealthStatus, OperationalStatus, Size, SizeRemaining</code></pre>
+<p>Then check the disk connection and partition style. The media type can appear as <code>Unspecified</code> if the device or adapter does not report it.</p>
+<pre class="ejemplo-powershell"><code>Get-Disk | Select-Object Number, FriendlyName, BusType, PartitionStyle,
+    HealthStatus, OperationalStatus, Size
+Get-PhysicalDisk | Select-Object FriendlyName, MediaType, HealthStatus,
+    OperationalStatus, Size</code></pre>
+<h3>Check a volume from Command Prompt</h3>
+<p>Replace <code>E:</code> with the drive letter of the volume you identified. The first command checks the volume and reports its status. The second requests logical repairs and requires an elevated Command Prompt.</p>
+<pre class="ejemplo-powershell"><code>chkdsk E:
+chkdsk E: /f</code></pre>
+<p class="nota-recurso nota-recurso--precaucion">Before running <code>chkdsk /f</code>, protect the data and check that you selected the correct volume. If you suspect hardware failure, prioritize data recovery before writing to the drive.</p>
+<h3>The 3-2-1 backup rule</h3>
+<ul>
+    <li><strong>3 copies.</strong> The working data and two backups.</li>
+    <li><strong>2 different media.</strong> For example, local storage and an external disk or a NAS.</li>
+    <li><strong>1 off-site copy.</strong> Keep it in another location or in the cloud, and test the restore.</li>
+</ul>
+<aside class="banner-publicitario" aria-label="Advertising" data-banner="articulo-011"><span class="banner-publicitario-etiqueta">Advertising</span><div data-banner-contenido><strong>Advertising space</strong></div></aside>
+<h2 id="conclusion">Conclusion and discussion</h2>
+<p>Choose a file system based on file size, compatibility and what the drive is for. <strong>NTFS</strong> is often suitable for dedicated Windows backups, and <strong>exFAT</strong> makes it easier to exchange files across platforms.</p>
+<p><strong>Which file system do you use on external drives? Has the FAT32 limit ever interrupted one of your backups?</strong></p>
+<section class="lecturas-relacionadas" aria-labelledby="rel-archivos">
+    <h2 id="rel-archivos">Related reading</h2>
+    <ul>
+        <li><a href="articulo-010.html">USB ports and backup performance</a></li>
+        <li><a href="articulo-002.html">Using PowerShell for everyday tasks</a></li>
+    </ul>
+</section>
+<nav class="navegacion-articulos" aria-label="Article navigation">
+    <a href="articulo-010.html">Previous: USB ports</a>
+    <a href="index.html">Browse all articles</a>
+</nav>
+</article></main><footer class="site-footer" data-site-footer></footer>
+<script defer src="/js/copiar-comandos.js?v=ip-idiomas-1"></script>
+<script type="module" src="/js/participacion.js?v=pruebas-1"></script>
+<script type="module" src="/js/banners.js?v=pruebas-1"></script>
+</body></html>

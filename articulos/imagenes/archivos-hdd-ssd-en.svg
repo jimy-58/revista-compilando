@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="286" viewBox="0 0 720 286">
+<rect width="720" height="286" rx="18" fill="#f4f8fc"/>
+<g font-family="system-ui, sans-serif" text-anchor="middle">
+<rect x="34" y="31" width="299" height="185" rx="12" fill="#dce5ee" stroke="#637890" stroke-width="3"/>
+<circle cx="153" cy="123" r="75" fill="#a9bacb" stroke="#637890" stroke-width="3"/>
+<circle cx="153" cy="123" r="21" fill="#435871"/>
+<path d="M273 178L188 96" stroke="#435871" stroke-width="12" stroke-linecap="round"/>
+<circle cx="273" cy="178" r="15" fill="#637890"/>
+<rect x="387" y="31" width="299" height="185" rx="12" fill="#376357"/>
+<g fill="#172b3d"><rect x="420" y="55" width="99" height="54" rx="6"/><rect x="553" y="55" width="99" height="54" rx="6"/><rect x="420" y="137" width="99" height="54" rx="6"/><rect x="553" y="137" width="99" height="54" rx="6"/></g>
+<g fill="#173c60" font-size="23" font-weight="700"><text x="183" y="253">HDD · platters and head</text><text x="536" y="253">SSD · NAND chips</text></g>
+</g>
+</svg>

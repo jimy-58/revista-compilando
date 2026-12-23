@@ -10,10 +10,10 @@ import {
 } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
 import { conectarFirebase, mostrarArticulo } from "./firebase.js?v=traducciones-1";
 import { cargarBanners } from "./banners.js?v=pruebas-1";
-import { iniciarCorrecciones } from "./correcciones.js?v=usb-idiomas-1";
+import { iniciarCorrecciones } from "./correcciones.js?v=archivos-idiomas-1";
 import { configurarLecturas } from "./lecturas.js?v=pruebas-1";
 import { abrirModeracion } from "./moderacion.js";
-import { camposPlantilla, lecturas, leerPlantilla } from "./plantilla.js?v=usb-idiomas-1";
+import { camposPlantilla, lecturas, leerPlantilla } from "./plantilla.js?v=archivos-idiomas-1";
 
 const app = conectarFirebase("editorial-jhh");
 const auth = getAuth(app);
